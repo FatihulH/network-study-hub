@@ -1,0 +1,51 @@
+# Network Engineering Study Hub
+
+Aplikasi belajar CCNA, CCNP ENCOR, dan CCIE Enterprise dalam bahasa Indonesia dan English: 14 chapter, 280 soal, dan roadmap 30 hari. HTML, CSS, dan JavaScript murni, tanpa proses build.
+
+## Struktur
+
+```
+├── index.html    kerangka halaman, font, dan Tailwind CSS (CDN)
+├── style.css     warna, tema gelap/terang, dan komponen
+├── app.js        navigasi, bahasa, quiz, dan penyimpanan progres
+├── data.js       semua teks: UI, teori, soal, dan roadmap { id, en }
+├── .nojekyll     membuat GitHub Pages menyajikan file apa adanya
+└── README.md
+```
+
+## Deploy ke GitHub Pages
+
+1. Buat repository baru di GitHub, lalu unggah semua file di folder ini ke branch `main` (posisi `index.html` harus di folder paling atas).
+2. Buka **Settings > Pages**.
+3. Pada **Source**, pilih **Deploy from a branch**, lalu branch `main` dan folder `/ (root)`. Klik **Save**.
+4. Setelah satu atau dua menit, situs tersedia di `https://<username>.github.io/<nama-repo>/`.
+
+`.nojekyll` adalah file tersembunyi. Aplikasi tetap berjalan jika file itu tidak ikut terunggah.
+
+## Mencoba di komputer sendiri
+
+Buka `index.html` langsung di browser, atau jalankan `python3 -m http.server` lalu buka `http://localhost:8000`. Koneksi internet dibutuhkan untuk memuat Tailwind CSS dan font.
+
+## Menambah atau mengubah soal
+
+Semua soal ada di `data.js`, di dalam `quiz` milik setiap chapter:
+
+```js
+{
+  q: { id: "Pertanyaan?", en: "Question?" },
+  options: [
+    { id: "Opsi A", en: "Option A" },
+    { id: "Opsi B", en: "Option B" },
+    { id: "Opsi C", en: "Option C" },
+    { id: "Opsi D", en: "Option D" },
+  ],
+  answer: 0, // 0 = A, 1 = B, 2 = C, 3 = D
+  why: { id: "Penjelasan.", en: "Explanation." },
+}
+```
+
+Tambahkan soal di akhir daftar. Jika jumlah soal sebuah chapter berubah, jawaban quiz yang sedang berjalan untuk chapter itu dimulai ulang; skor terbaik tetap tersimpan.
+
+## Progres
+
+Progres disimpan di `localStorage` browser dengan kunci `netstudy.v1`, jadi tidak ikut berpindah ke browser atau perangkat lain.

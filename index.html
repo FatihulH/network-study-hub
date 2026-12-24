@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Network Engineering Study Hub</title>
-  <meta name="description" content="Belajar CCNA, CCNP ENCOR, dan CCIE Enterprise dalam roadmap 30 hari, dalam bahasa Indonesia dan English.">
+  <meta name="description" content="Belajar CCNA, CCNP ENCOR, CCIE Enterprise, dan Juniper dengan roadmap 40 hari, dalam bahasa Indonesia dan English.">
   <meta name="theme-color" content="#e9eef0">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2314232b'/%3E%3Cpath d='M7 9h18v14h-4v-3H11v3H7z' fill='%23e9eef0'/%3E%3Ccircle cx='16' cy='14' r='2.6' fill='%2322a565'/%3E%3C/svg%3E">
 
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" id="appStyle">
 
   <!-- Tailwind CSS v4 via CDN. Warna diambil dari variabel di style.css. -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
@@ -85,8 +85,43 @@
   </dialog>
   <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 
+  <div id="update" class="update" role="status" hidden>
+    <span data-i18n="updateReady"></span>
+    <button type="button" class="btn btn-primary" data-action="reload" data-i18n="updateReload"></button>
+  </div>
+
   <noscript><p style="padding:2rem">Aplikasi ini membutuhkan JavaScript. / This app needs JavaScript.</p></noscript>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <!-- GitHub Pages meminta browser menyimpan file selama 10 menit. Tanya dulu ke server
+       (cache: 'no-cache') agar materi dan soal baru langsung terlihat. File yang tidak
+       berubah tidak diunduh ulang. -->
+  <script>
+    (function () {
+      var stamps = window.APP_STAMPS = {};
+      function fresh(file) {
+        return fetch(file, { cache: 'no-cache' }).then(function (res) {
+          if (!res.ok) throw new Error(file + ': ' + res.status);
+          stamps[file] = res.headers.get('last-modified') || res.headers.get('etag');
+          return res.text();
+        });
+      }
+      function run(file) {
+        return new Promise(function (resolve, reject) {
+          var script = document.createElement('script');
+          script.src = file;
+          script.onload = resolve;
+          script.onerror = reject;
+          document.body.appendChild(script);
+        });
+      }
+      function start() {
+        return run('data.js').then(function () { return run('app.js'); });
+      }
+      Promise.all([fresh('style.css'), fresh('data.js'), fresh('app.js')]).then(function (files) {
+        var style = document.createElement('style');
+        style.textContent = files[0];
+        document.getElementById('appStyle').replaceWith(style);
+      }).catch(function () { /* offline atau dibuka sebagai file lokal: pakai file yang ada */ }).then(start);
+    })();
+  </script>
 </body>
 </html>

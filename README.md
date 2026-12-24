@@ -1,6 +1,6 @@
 # Network Engineering Study Hub
 
-Aplikasi belajar CCNA, CCNP ENCOR, dan CCIE Enterprise dalam bahasa Indonesia dan English: 19 chapter dengan gambar topologi dan contoh konfigurasi, 380 soal, dan roadmap 30 hari. HTML, CSS, dan JavaScript murni, tanpa proses build.
+Aplikasi belajar CCNA, CCNP ENCOR, CCIE Enterprise, dan Juniper (JNCIA-Junos, JNCIS-ENT) dalam bahasa Indonesia dan English: 27 chapter dengan gambar topologi dan contoh konfigurasi, 540 soal, dan roadmap 40 hari. HTML, CSS, dan JavaScript murni, tanpa proses build.
 
 ## Struktur
 
@@ -22,6 +22,10 @@ Aplikasi belajar CCNA, CCNP ENCOR, dan CCIE Enterprise dalam bahasa Indonesia da
 4. Setelah satu atau dua menit, situs tersedia di `https://<username>.github.io/<nama-repo>/`.
 
 `.nojekyll` adalah file tersembunyi. Aplikasi tetap berjalan jika file itu tidak ikut terunggah.
+
+## Pembaruan langsung terlihat
+
+GitHub Pages meminta browser menyimpan file selama 10 menit. Karena itu `index.html` menanyakan versi terbaru `style.css`, `data.js`, dan `app.js` ke server setiap kali halaman dibuka. File yang tidak berubah tidak diunduh ulang. Tab yang sudah lama terbuka menampilkan tombol **Muat ulang** jika ada versi baru.
 
 ## Mencoba di komputer sendiri
 
@@ -49,7 +53,7 @@ Setelah mengubah soal, isi `quizVersion` di awal `data.js` dengan tanggal hari i
 
 ### Mengganti banyak soal sekaligus
 
-Siapkan satu folder berisi `ccna-1.txt` sampai `ccie-5.txt` dengan format berikut, lalu jalankan `node tools/update-quiz.js <folder> <YYYY-MM-DD>`. Tambahkan `--add` untuk menambah soal tanpa menghapus yang lama.
+Siapkan satu folder berisi satu file per chapter, misalnya `ccna-1.txt` atau `juniper-1.txt`, dengan format berikut, lalu jalankan `node tools/update-quiz.js <folder> <YYYY-MM-DD>`. Tambahkan `--add` untuk menambah soal tanpa menghapus yang lama.
 
 ```
 ? Pertanyaan || Question

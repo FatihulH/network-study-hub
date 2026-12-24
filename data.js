@@ -3,8 +3,8 @@
    Struktur:
      quizVersion  tanggal kumpulan soal; ubah jika soal diganti
      ui       teks antarmuka
-     tracks   3 jalur; tiap chapter berisi sections, verify, takeaways, lab, dan quiz
-     roadmap  jadwal 30 hari
+     tracks   4 jalur; tiap chapter berisi sections, verify, takeaways, lab, dan quiz
+     roadmap  jadwal 40 hari (30 Cisco, 10 Juniper)
 
    Lab: "topology" menggambar perangkat (posisi x 0-800) dan kabelnya; "configs"
      berisi konfigurasi per perangkat dengan nama yang sama seperti di gambar.
@@ -16,6 +16,8 @@ window.STUDY_DATA = {
   quizVersion: "2026-12-24",
   ui: {
     skip: { id: "Lewati ke konten", en: "Skip to content" },
+    updateReady: { id: "Ada materi atau soal baru.", en: "New material or questions are available." },
+    updateReload: { id: "Muat ulang", en: "Reload" },
     openMenu: { id: "Buka menu", en: "Open menu" },
     closeMenu: { id: "Tutup menu", en: "Close menu" },
     language: { id: "Pilih bahasa", en: "Choose language" },
@@ -23,12 +25,12 @@ window.STUDY_DATA = {
     toLight: { id: "Ganti ke mode terang", en: "Switch to light mode" },
     toDark: { id: "Ganti ke mode gelap", en: "Switch to dark mode" },
     navDashboard: { id: "Dashboard Progres", en: "Progress Dashboard" },
-    navRoadmap: { id: "Roadmap 30 Hari", en: "30-Day Roadmap" },
+    navRoadmap: { id: "Roadmap Belajar", en: "Study Roadmap" },
     navTrack: { id: "Materi {name}", en: "{name} Material" },
     dashTitle: { id: "Progres belajar", en: "Learning progress" },
     dashLead: {
-      id: "{chapters} chapter, {questions} soal, dan jadwal {days} hari dari CCNA sampai CCIE Enterprise. Progres tersimpan di browser ini.",
-      en: "{chapters} chapters, {questions} questions, and a {days}-day plan from CCNA to CCIE Enterprise. Progress is saved in this browser.",
+      id: "{chapters} chapter, {questions} soal, dan jadwal {days} hari: 30 hari untuk Cisco, lalu 10 hari untuk Juniper. Progres tersimpan di browser ini.",
+      en: "{chapters} chapters, {questions} questions, and a {days}-day plan: 30 days for Cisco, then 10 for Juniper. Progress is saved in this browser.",
     },
     chapterStatus: { id: "Status chapter", en: "Chapter status" },
     overall: { id: "{pct}% selesai", en: "{pct}% complete" },
@@ -67,12 +69,12 @@ window.STUDY_DATA = {
     },
     resetOk: { id: "Hapus progres", en: "Clear progress" },
     roadmapLead: {
-      id: "Satu bulan dengan porsi sekitar 3 sampai 4 jam per hari. Centang setiap hari yang selesai.",
-      en: "One month at roughly 3 to 4 hours a day. Check off each day as you finish it.",
+      id: "Empat puluh hari dengan porsi sekitar 3 sampai 4 jam per hari. Centang setiap hari yang selesai.",
+      en: "Forty days at roughly 3 to 4 hours a day. Check off each day as you finish it.",
     },
     roadmapNote: {
-      id: "Roadmap ini menuntaskan materi dan quiz di aplikasi dalam 30 hari. Untuk lab CCIE yang berdurasi 8 jam, lanjutkan dengan latihan lab langsung selama berbulan-bulan setelah hari ke-30.",
-      en: "This roadmap completes the material and quizzes in this app in 30 days. For the 8-hour CCIE lab, continue with months of hands-on lab practice after day 30.",
+      id: "Roadmap ini menuntaskan materi Cisco dalam 30 hari dan Juniper dalam 10 hari berikutnya. Jika hanya belajar Juniper, mulai dari hari ke-31. Untuk lab CCIE yang berdurasi 8 jam, lanjutkan dengan latihan lab langsung selama berbulan-bulan setelah hari ke-30.",
+      en: "This roadmap covers the Cisco material in 30 days and Juniper in the next 10. If you study only Juniper, start at day 31. For the 8-hour CCIE lab, continue with months of hands-on lab practice after day 30.",
     },
     daysDone: { id: "{done} dari {total} hari selesai", en: "{done} of {total} days done" },
     dayDone: { id: "Selesai", en: "Done" },
@@ -18168,6 +18170,6897 @@ window.STUDY_DATA = {
         },
       ],
     },
+    {
+      id: "juniper",
+      name: "Juniper",
+      exam: "JNCIA-Junos (JN0-106), JNCIS-ENT (JN0-352)",
+      title: { id: "Juniper: Junos, routing, dan switching", en: "Juniper: Junos, routing, and switching" },
+      summary: {
+        id: "Dari CLI Junos dan commit sampai OSPF, IS-IS, BGP, switching EX, dan high availability.",
+        en: "From the Junos CLI and commits to OSPF, IS-IS, BGP, EX switching, and high availability.",
+      },
+      note: {
+        id: "Chapter 1 sampai 3 mengikuti topik **JNCIA-Junos**, dan Chapter 4 sampai 8 mengikuti **JNCIS-ENT**. Ujian JNCIS-ENT memakai kode **JN0-352** sejak 8 Juni 2026. Ujian JNCIA-Junos memakai kode **JN0-106** sejak April 2026, menurut panduan belajar pihak ketiga. JNCIP-ENT dan JNCIE-ENT belum dibahas. Cek halaman resmi HPE Juniper sebelum mendaftar ujian.",
+        en: "Chapters 1 to 3 follow the **JNCIA-Junos** topics, and Chapters 4 to 8 follow **JNCIS-ENT**. The JNCIS-ENT exam has used code **JN0-352** since June 8, 2026. The JNCIA-Junos exam has used code **JN0-106** since April 2026, according to a third-party study guide. JNCIP-ENT and JNCIE-ENT are not covered yet. Check the official HPE Juniper pages before you register.",
+      },
+      chapters: [
+        {
+          id: "juniper-1",
+          title: { id: "Junos OS: arsitektur, CLI, dan commit", en: "Junos OS: architecture, CLI, and commits" },
+          summary: {
+            id: "Cara Junos memisahkan control plane dan forwarding plane, cara memakai CLI, candidate configuration, commit, dan rollback, serta padanannya dengan Cisco IOS.",
+            en: "How Junos separates the control and forwarding planes, how to use the CLI, candidate configurations, commits, and rollbacks, and how it maps to Cisco IOS.",
+          },
+          sections: [
+            {
+              title: { id: "Arsitektur Junos", en: "Junos architecture" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Junos OS** berjalan di router, switch, dan firewall Juniper. Perangkatnya dibagi dua: **Routing Engine (RE)** sebagai otak, dan **Packet Forwarding Engine (PFE)** yang meneruskan paket di hardware. RE menghitung rute, lalu menyalin **forwarding table** ke PFE.",
+                    en: "**Junos OS** runs on Juniper routers, switches, and firewalls. The device has two parts: the **Routing Engine (RE)** as the brain, and the **Packet Forwarding Engine (PFE)**, which forwards packets in hardware. The RE computes routes and copies the **forwarding table** to the PFE.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Tugas RE dan PFE", en: "RE and PFE roles" },
+                  head: [
+                    { id: "Bagian", en: "Part" },
+                    { id: "Tugas", en: "Role" },
+                    { id: "Contoh", en: "Example" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Routing Engine", en: "Routing Engine" },
+                      { id: "Control plane dan management plane", en: "Control and management planes" },
+                      { id: "Routing protocol, CLI, SNMP", en: "Routing protocol, CLI, SNMP" },
+                    ],
+                    [
+                      { id: "Packet Forwarding Engine", en: "Packet Forwarding Engine" },
+                      { id: "Forwarding plane", en: "Forwarding plane" },
+                      { id: "Lookup rute, filter, CoS", en: "Route lookups, filters, CoS" },
+                    ],
+                    [
+                      { id: "Link internal", en: "Internal link" },
+                      { id: "Menghubungkan RE dan PFE", en: "Connects RE and PFE" },
+                      { id: "Dibatasi rate-nya untuk melindungi RE", en: "Rate-limited to protect the RE" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Transit traffic** masuk dari satu port dan keluar lewat port lain, cukup diproses PFE. **Exception traffic** butuh pemrosesan tambahan, misalnya paket yang ditujukan ke router, paket dengan IP options, atau paket yang memicu pesan ICMP.",
+                    en: "**Transit traffic** enters one port and leaves another, and the PFE handles it alone. **Exception traffic** needs extra processing, such as packets addressed to the router, packets with IP options, or packets that trigger an ICMP message.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Daemon penting di Junos", en: "Key Junos daemons" },
+                  head: [
+                    { id: "Daemon", en: "Daemon" },
+                    { id: "Fungsi", en: "Purpose" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`rpd`", en: "`rpd`" },
+                      { id: "Menjalankan routing protocol dan tabel routing", en: "Runs routing protocols and the routing table" },
+                    ],
+                    [
+                      { id: "`mgd`", en: "`mgd`" },
+                      { id: "Mengelola CLI, konfigurasi, dan commit", en: "Manages the CLI, configuration, and commits" },
+                    ],
+                    [
+                      { id: "`dcd`", en: "`dcd`" },
+                      { id: "Mengatur interface", en: "Configures interfaces" },
+                    ],
+                    [
+                      { id: "`chassisd`", en: "`chassisd`" },
+                      { id: "Memantau hardware, kipas, dan daya", en: "Monitors hardware, fans, and power" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Setiap daemon berjalan di memori terpisah. Jika satu daemon bermasalah, daemon lain tetap berjalan. Junos OS klasik memakai kernel **FreeBSD**, sedangkan **Junos OS Evolved** memakai **Linux**.",
+                    en: "Each daemon runs in its own protected memory. If one fails, the others keep running. Classic Junos OS uses a **FreeBSD** kernel, while **Junos OS Evolved** runs on **Linux**.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Mode dan navigasi CLI", en: "CLI modes and navigation" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "CLI punya dua mode. **Operational mode** (prompt `>`) untuk memantau. **Configuration mode** (prompt `#`) untuk mengubah konfigurasi, dibuka dengan `configure`. Jika masuk sebagai `root`, Anda mulai di shell dan harus menjalankan `cli`.",
+                    en: "The CLI has two modes. **Operational mode** (`>` prompt) is for monitoring. **Configuration mode** (`#` prompt) is for changes, and you enter it with `configure`. If you log in as `root`, you start in the shell and must run `cli`.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Berpindah mode dan level hierarki", en: "Moving between modes and hierarchy levels" },
+                  code: [
+                    "admin@R1> configure",
+                    "admin@R1# edit protocols ospf",
+                    "admin@R1# set area 0.0.0.0 interface ge-0/0/0.0",
+                    "admin@R1# up",
+                    "admin@R1# top",
+                    "admin@R1# run show ospf neighbor",
+                    "admin@R1# exit",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "`edit` masuk ke satu level, `up` naik satu level, dan `top` kembali ke `[edit]`.",
+                      en: "`edit` enters a level, `up` moves up one level, and `top` returns to `[edit]`.",
+                    },
+                    {
+                      id: "`run` menjalankan perintah operational dari configuration mode, seperti `do` di Cisco.",
+                      en: "`run` executes an operational command from configuration mode, like `do` on Cisco.",
+                    },
+                    {
+                      id: "Tombol spasi melengkapi perintah. Tombol tab juga melengkapi nama yang Anda buat sendiri, misalnya nama policy.",
+                      en: "The space bar completes commands. The tab key also completes names you created, such as policy names.",
+                    },
+                    {
+                      id: "`help topic` menjelaskan konsep, `help reference` menampilkan sintaks, dan `help apropos` mencari perintah berdasarkan kata.",
+                      en: "`help topic` explains a concept, `help reference` shows syntax, and `help apropos` finds commands by keyword.",
+                    },
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Output bisa disaring dengan pipe. Contohnya `show configuration | display set`, `show interfaces terse | match up`, `show log messages | last 20`, dan `show route | no-more`.",
+                    en: "You can filter output with a pipe. Examples are `show configuration | display set`, `show interfaces terse | match up`, `show log messages | last 20`, and `show route | no-more`.",
+                  },
+                },
+              ],
+            },
+            {
+              title: {
+                id: "Candidate configuration, commit, dan rollback",
+                en: "Candidate configuration, commits, and rollbacks",
+              },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Perubahan masuk ke **candidate configuration** dan belum berlaku sampai Anda menjalankan `commit`. Setelah itu, konfigurasi menjadi **active configuration** dan yang lama disimpan sebagai rollback.",
+                    en: "Changes go into the **candidate configuration** and do nothing until you run `commit`. The result then becomes the **active configuration**, and the previous one is kept for rollback.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Pilihan commit", en: "Commit options" },
+                  head: [
+                    { id: "Perintah", en: "Command" },
+                    { id: "Fungsi", en: "Purpose" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`commit check`", en: "`commit check`" },
+                      { id: "Memeriksa tanpa mengaktifkan", en: "Validates without activating" },
+                    ],
+                    [
+                      { id: "`commit confirmed 5`", en: "`commit confirmed 5`" },
+                      {
+                        id: "Kembali otomatis dalam 5 menit jika tidak dikonfirmasi",
+                        en: "Rolls back after 5 minutes unless confirmed",
+                      },
+                    ],
+                    [
+                      { id: "`commit comment \"teks\"`", en: "`commit comment \"teks\"`" },
+                      { id: "Menyimpan catatan di riwayat commit", en: "Stores a note in the commit history" },
+                    ],
+                    [
+                      { id: "`commit at \"22:00\"`", en: "`commit at \"22:00\"`" },
+                      { id: "Menjadwalkan commit", en: "Schedules the commit" },
+                    ],
+                    [
+                      { id: "`commit and-quit`", en: "`commit and-quit`" },
+                      { id: "Commit lalu keluar dari configuration mode", en: "Commits, then leaves configuration mode" },
+                    ],
+                    [
+                      { id: "`commit synchronize`", en: "`commit synchronize`" },
+                      { id: "Commit di kedua RE", en: "Commits on both REs" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Tanpa angka, `commit confirmed` menunggu **10 menit**. Jalankan `commit` sekali lagi untuk mempertahankan perubahan. Ini penting saat Anda mengubah perangkat dari jarak jauh.",
+                    en: "Without a number, `commit confirmed` waits **10 minutes**. Run `commit` again to keep the change. This matters when you change a remote device.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Memeriksa, menguji, dan membatalkan perubahan", en: "Reviewing, testing, and undoing a change" },
+                  code: [
+                    "admin@R1# show | compare",
+                    "admin@R1# commit check",
+                    "admin@R1# commit confirmed 5 comment \"OSPF ke R2\"",
+                    "admin@R1# commit",
+                    "admin@R1# rollback 1",
+                    "admin@R1# show | compare",
+                    "admin@R1# commit",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Junos menyimpan rollback 0 sampai 49. **Rollback 0** adalah konfigurasi aktif, jadi `rollback 0` membuang perubahan yang belum di-commit.",
+                      en: "Junos keeps rollbacks 0 through 49. **Rollback 0** is the active configuration, so `rollback 0` discards uncommitted changes.",
+                    },
+                    {
+                      id: "`rollback` hanya mengisi candidate configuration. Anda tetap harus menjalankan `commit`.",
+                      en: "`rollback` only loads the candidate configuration. You still have to run `commit`.",
+                    },
+                    {
+                      id: "**Rescue configuration** adalah konfigurasi darurat yang Anda simpan dengan `request system configuration rescue save` dan muat dengan `rollback rescue`.",
+                      en: "The **rescue configuration** is an emergency configuration that you save with `request system configuration rescue save` and load with `rollback rescue`.",
+                    },
+                    {
+                      id: "`configure exclusive` mengunci konfigurasi untuk satu orang. `configure private` memberi setiap orang salinan sendiri.",
+                      en: "`configure exclusive` locks the configuration for one user. `configure private` gives each user a separate copy.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Mengubah konfigurasi", en: "Editing the configuration" },
+              blocks: [
+                {
+                  type: "table",
+                  caption: { id: "Perintah edit", en: "Editing commands" },
+                  head: [
+                    { id: "Perintah", en: "Command" },
+                    { id: "Fungsi", en: "Purpose" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`set`", en: "`set`" },
+                      { id: "Menambah atau mengganti nilai", en: "Adds or replaces a value" },
+                    ],
+                    [
+                      { id: "`delete`", en: "`delete`" },
+                      { id: "Menghapus, seperti `no` di Cisco", en: "Removes, like `no` on Cisco" },
+                    ],
+                    [
+                      { id: "`deactivate`", en: "`deactivate`" },
+                      { id: "Menonaktifkan tanpa menghapus", en: "Disables without removing" },
+                    ],
+                    [
+                      { id: "`rename`", en: "`rename`" },
+                      { id: "Mengganti nama objek", en: "Renames an object" },
+                    ],
+                    [
+                      { id: "`copy`", en: "`copy`" },
+                      { id: "Menyalin objek", en: "Copies an object" },
+                    ],
+                    [
+                      { id: "`insert`", en: "`insert`" },
+                      { id: "Mengubah urutan term", en: "Changes the order of terms" },
+                    ],
+                    [
+                      { id: "`replace pattern`", en: "`replace pattern`" },
+                      { id: "Mencari dan mengganti teks", en: "Finds and replaces text" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "`load merge terminal` menggabungkan teks konfigurasi yang Anda tempel, `load override` mengganti seluruhnya, dan `load set terminal` menerima baris `set`. Ini cara termudah memakai contoh konfigurasi di aplikasi ini.",
+                    en: "`load merge terminal` merges pasted configuration text, `load override` replaces everything, and `load set terminal` accepts `set` lines. The last one is the easiest way to use the sample configurations in this app.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Dari Cisco IOS ke Junos", en: "From Cisco IOS to Junos" },
+              blocks: [
+                {
+                  type: "table",
+                  caption: { id: "Perintah yang setara", en: "Equivalent commands" },
+                  head: [
+                    { id: "Cisco IOS", en: "Cisco IOS" },
+                    { id: "Junos", en: "Junos" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`show ip interface brief`", en: "`show ip interface brief`" },
+                      { id: "`show interfaces terse`", en: "`show interfaces terse`" },
+                    ],
+                    [
+                      { id: "`show ip route`", en: "`show ip route`" },
+                      { id: "`show route`", en: "`show route`" },
+                    ],
+                    [
+                      { id: "`show running-config`", en: "`show running-config`" },
+                      { id: "`show configuration`", en: "`show configuration`" },
+                    ],
+                    [
+                      { id: "`show ip ospf neighbor`", en: "`show ip ospf neighbor`" },
+                      { id: "`show ospf neighbor`", en: "`show ospf neighbor`" },
+                    ],
+                    [
+                      { id: "`show ip bgp summary`", en: "`show ip bgp summary`" },
+                      { id: "`show bgp summary`", en: "`show bgp summary`" },
+                    ],
+                    [
+                      { id: "`show mac address-table`", en: "`show mac address-table`" },
+                      { id: "`show ethernet-switching table`", en: "`show ethernet-switching table`" },
+                    ],
+                    [
+                      { id: "`show version`", en: "`show version`" },
+                      { id: "`show version`", en: "`show version`" },
+                    ],
+                    [
+                      { id: "`copy running-config startup-config`", en: "`copy running-config startup-config`" },
+                      { id: "`commit`", en: "`commit`" },
+                    ],
+                    [
+                      { id: "`reload`", en: "`reload`" },
+                      { id: "`request system reboot`", en: "`request system reboot`" },
+                    ],
+                  ],
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Di Cisco, perintah langsung berlaku. Di Junos, perintah menunggu commit.",
+                      en: "On Cisco, commands take effect immediately. On Junos, they wait for a commit.",
+                    },
+                    {
+                      id: "Di Cisco, port router biasanya mati sampai `no shutdown`. Di Junos, port aktif kecuali Anda menulis `disable`.",
+                      en: "On Cisco, router ports are usually off until `no shutdown`. On Junos, ports are on unless you configure `disable`.",
+                    },
+                    {
+                      id: "Istilah **preference** di Junos sama fungsinya dengan administrative distance, tetapi nilai default-nya berbeda.",
+                      en: "Junos **preference** does the job of administrative distance, but its default values differ.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show system commit",
+              note: { id: "Riwayat commit: siapa, kapan, dan catatannya.", en: "Commit history: who, when, and the comment." },
+            },
+            {
+              cmd: "show configuration | display set",
+              note: { id: "Konfigurasi aktif dalam bentuk baris `set`.", en: "The active configuration as `set` lines." },
+            },
+            {
+              cmd: "show | compare",
+              note: {
+                id: "Selisih candidate dan active configuration, dari configuration mode.",
+                en: "The difference between the candidate and active configurations, from configuration mode.",
+              },
+            },
+            {
+              cmd: "show system processes extensive",
+              note: {
+                id: "Daemon yang berjalan beserta CPU dan memorinya.",
+                en: "Running daemons with their CPU and memory use.",
+              },
+            },
+          ],
+          takeaways: [
+            {
+              id: "RE menjalankan control plane, PFE meneruskan paket.",
+              en: "The RE runs the control plane and the PFE forwards packets.",
+            },
+            { id: "Tidak ada perubahan yang berlaku sebelum `commit`.", en: "No change takes effect before `commit`." },
+            {
+              id: "Pakai `commit confirmed` saat bekerja dari jarak jauh.",
+              en: "Use `commit confirmed` when working remotely.",
+            },
+            { id: "`rollback` harus diikuti `commit`.", en: "`rollback` must be followed by `commit`." },
+            {
+              id: "`show | compare` sebelum commit mencegah banyak kesalahan.",
+              en: "Running `show | compare` before a commit prevents many mistakes.",
+            },
+          ],
+          lab: {
+            title: {
+              id: "Commit, rollback, dan commit confirmed di dua router",
+              en: "Commit, rollback, and commit confirmed on two routers",
+            },
+            goal: {
+              id: "Latih alur kerja Junos: ubah candidate, periksa dengan `show | compare`, lalu commit. PC-ADMIN mengelola R1 lewat SSH. Isi password root dengan `set system root-authentication plain-text-password` sebelum commit pertama, lalu tempel konfigurasi lewat `load set terminal`.",
+              en: "Practice the Junos workflow: change the candidate, review it with `show | compare`, then commit. PC-ADMIN manages R1 over SSH. Set the root password with `set system root-authentication plain-text-password` before the first commit, then paste the configuration with `load set terminal`.",
+            },
+            topology: {
+              height: 190,
+              nodes: [
+                {
+                  name: "PC-ADMIN",
+                  type: "pc",
+                  x: 105,
+                  y: 95,
+                  notes: ["10.0.99.50/24"],
+                },
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 400,
+                  y: 95,
+                  notes: ["Lo0: 10.255.1.11"],
+                },
+                {
+                  name: "R2",
+                  type: "router",
+                  x: 690,
+                  y: 95,
+                  notes: ["Lo0: 10.255.1.12"],
+                },
+              ],
+              links: [
+                {
+                  a: "PC-ADMIN",
+                  b: "R1",
+                  bPort: "ge-0/0/1",
+                  net: "10.0.99.0/24",
+                },
+                {
+                  a: "R1",
+                  b: "R2",
+                  aPort: "ge-0/0/0",
+                  bPort: "ge-0/0/0",
+                  net: "10.11.12.0/30",
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "R1",
+                code: [
+                  "set system host-name R1",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.1.11/32",
+                  "set interfaces ge-0/0/0 description \"To R2\"",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.11.12.1/30",
+                  "set interfaces ge-0/0/1 description \"Management LAN\"",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.0.99.1/24",
+                  "set routing-options static route 10.255.1.12/32 next-hop 10.11.12.2",
+                ].join('\n'),
+              },
+              {
+                device: "R2",
+                code: [
+                  "set system host-name R2",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.1.12/32",
+                  "set interfaces ge-0/0/0 description \"To R1\"",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.11.12.2/30",
+                  "set routing-options static route 0.0.0.0/0 next-hop 10.11.12.1",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "Dari R1, `ping 10.255.1.12 source 10.255.1.11` berhasil.",
+                en: "From R1, `ping 10.255.1.12 source 10.255.1.11` works.",
+              },
+              {
+                id: "Ubah hostname R1 tanpa commit. `show | compare` menampilkan perubahan, dan `rollback 0` membuangnya.",
+                en: "Change R1's hostname without a commit. `show | compare` shows the change, and `rollback 0` discards it.",
+              },
+              {
+                id: "Di R1, jalankan `set interfaces ge-0/0/0 disable`, lalu `commit confirmed 1`. Ping ke R2 gagal, dan kembali normal sekitar satu menit kemudian.",
+                en: "On R1, run `set interfaces ge-0/0/0 disable`, then `commit confirmed 1`. Pings to R2 fail and recover about a minute later.",
+              },
+              {
+                id: "`show system commit` menampilkan commit dan rollback otomatis itu.",
+                en: "`show system commit` lists the commit and that automatic rollback.",
+              },
+              {
+                id: "Simpan konfigurasi darurat dengan `request system configuration rescue save`.",
+                en: "Save an emergency configuration with `request system configuration rescue save`.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: {
+                id: "Komponen Junos mana yang menjalankan OSPF dan membangun tabel routing?",
+                en: "Which Junos component runs OSPF and builds the routing table?",
+              },
+              options: [
+                { id: "Switch fabric", en: "Switch fabric" },
+                { id: "Packet Forwarding Engine", en: "Packet Forwarding Engine" },
+                { id: "Routing Engine", en: "Routing Engine" },
+                { id: "Line card", en: "Line card" },
+              ],
+              answer: 2,
+              why: {
+                id: "Routing Engine menjalankan `rpd`, yang mengelola routing protocol. PFE hanya memakai hasilnya.",
+                en: "The Routing Engine runs `rpd`, which manages routing protocols. The PFE only uses the result.",
+              },
+            },
+            {
+              q: { id: "Apa arti prompt `admin@R1#`?", en: "What does the prompt `admin@R1#` mean?" },
+              options: [
+                { id: "Anda berada di configuration mode", en: "You are in configuration mode" },
+                { id: "Anda berada di operational mode", en: "You are in operational mode" },
+                { id: "Anda masuk sebagai root di shell", en: "You are root in the shell" },
+                { id: "Commit sedang berjalan", en: "A commit is in progress" },
+              ],
+              answer: 0,
+              why: {
+                id: "Tanda `#` menandakan configuration mode, sedangkan `>` menandakan operational mode.",
+                en: "The `#` sign means configuration mode, while `>` means operational mode.",
+              },
+            },
+            {
+              q: {
+                id: "Anda mengetik `set interfaces ge-0/0/0 disable` tetapi port masih aktif. Mengapa?",
+                en: "You type `set interfaces ge-0/0/0 disable`, but the port stays up. Why?",
+              },
+              options: [
+                { id: "`disable` hanya memblokir IPv6", en: "`disable` only blocks IPv6" },
+                { id: "Perubahan belum di-commit", en: "The change has not been committed" },
+                { id: "Perintahnya hanya berlaku di switch", en: "The command only works on switches" },
+                { id: "Port harus di-reboot dulu", en: "The port must be rebooted first" },
+              ],
+              answer: 1,
+              why: {
+                id: "Perubahan ada di candidate configuration sampai Anda menjalankan `commit`.",
+                en: "The change sits in the candidate configuration until you run `commit`.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa lama `commit confirmed` menunggu jika Anda tidak memberi angka?",
+                en: "How long does `commit confirmed` wait if you give no number?",
+              },
+              options: [
+                { id: "10 menit", en: "10 minutes" },
+                { id: "5 menit", en: "5 minutes" },
+                { id: "60 menit", en: "60 minutes" },
+                { id: "1 menit", en: "1 minute" },
+              ],
+              answer: 0,
+              why: {
+                id: "Default-nya 10 menit. Setelah itu Junos kembali ke konfigurasi sebelumnya.",
+                en: "The default is 10 minutes. After that, Junos returns to the previous configuration.",
+              },
+            },
+            {
+              q: {
+                id: "Perintah mana yang membuang perubahan yang belum di-commit?",
+                en: "Which command discards uncommitted changes?",
+              },
+              options: [
+                { id: "`commit check`", en: "`commit check`" },
+                { id: "`delete`", en: "`delete`" },
+                { id: "`rollback 1`", en: "`rollback 1`" },
+                { id: "`rollback 0`", en: "`rollback 0`" },
+              ],
+              answer: 3,
+              why: {
+                id: "Rollback 0 adalah konfigurasi aktif, jadi candidate kembali sama dengan konfigurasi aktif.",
+                en: "Rollback 0 is the active configuration, so the candidate matches the active configuration again.",
+              },
+            },
+            {
+              q: {
+                id: "Setelah `rollback 2`, apa langkah berikutnya agar konfigurasi itu berlaku?",
+                en: "After `rollback 2`, what must you do to activate that configuration?",
+              },
+              options: [
+                { id: "`request system reboot`", en: "`request system reboot`" },
+                { id: "`load override`", en: "`load override`" },
+                { id: "`commit`", en: "`commit`" },
+                { id: "`rollback 0`", en: "`rollback 0`" },
+              ],
+              answer: 2,
+              why: {
+                id: "Rollback hanya memuat konfigurasi lama ke candidate configuration.",
+                en: "Rollback only loads the old configuration into the candidate configuration.",
+              },
+            },
+            {
+              q: { id: "Paket mana yang termasuk exception traffic?", en: "Which packet is exception traffic?" },
+              options: [
+                { id: "Sesi SSH menuju router itu sendiri", en: "An SSH session to the router itself" },
+                { id: "Backup antar server", en: "A backup between servers" },
+                { id: "Video yang melewati router", en: "Video passing through the router" },
+                { id: "Trafik web antar dua host", en: "Web traffic between two hosts" },
+              ],
+              answer: 0,
+              why: {
+                id: "Paket untuk router itu sendiri dikirim ke Routing Engine. Trafik lainnya transit di PFE.",
+                en: "Packets for the router itself go to the Routing Engine. The others transit the PFE.",
+              },
+            },
+            {
+              q: {
+                id: "Mengapa link internal dari PFE ke RE dibatasi rate-nya?",
+                en: "Why is the internal link from the PFE to the RE rate-limited?",
+              },
+              options: [
+                { id: "Agar commit lebih cepat", en: "To make commits faster" },
+                { id: "Agar RE tidak kewalahan saat serangan", en: "To keep the RE from being overwhelmed in an attack" },
+                { id: "Agar kabelnya awet", en: "To make the cable last longer" },
+                { id: "Agar OSPF memakai jalur lain", en: "To make OSPF use another path" },
+              ],
+              answer: 1,
+              why: {
+                id: "Batas ini menjaga control plane tetap stabil ketika banyak exception traffic datang.",
+                en: "The limit keeps the control plane stable when a lot of exception traffic arrives.",
+              },
+            },
+            {
+              q: {
+                id: "Perintah apa yang menampilkan perbedaan candidate dan active configuration?",
+                en: "Which command shows the difference between the candidate and active configurations?",
+              },
+              options: [
+                { id: "`commit check`", en: "`commit check`" },
+                { id: "`show | display set`", en: "`show | display set`" },
+                { id: "`show system commit`", en: "`show system commit`" },
+                { id: "`show | compare`", en: "`show | compare`" },
+              ],
+              answer: 3,
+              why: {
+                id: "`show | compare` menandai baris yang ditambah dengan `+` dan yang dihapus dengan `-`.",
+                en: "`show | compare` marks added lines with `+` and removed lines with `-`.",
+              },
+            },
+            {
+              q: { id: "Daemon mana yang menangani commit dan CLI?", en: "Which daemon handles commits and the CLI?" },
+              options: [
+                { id: "`dcd`", en: "`dcd`" },
+                { id: "`chassisd`", en: "`chassisd`" },
+                { id: "`rpd`", en: "`rpd`" },
+                { id: "`mgd`", en: "`mgd`" },
+              ],
+              answer: 3,
+              why: {
+                id: "`mgd` adalah management daemon. `rpd` menangani routing dan `dcd` menangani interface.",
+                en: "`mgd` is the management daemon. `rpd` handles routing and `dcd` handles interfaces.",
+              },
+            },
+            {
+              q: {
+                id: "Anda ingin menjalankan `show route` tanpa keluar dari configuration mode. Perintah mana yang benar?",
+                en: "You want to run `show route` without leaving configuration mode. Which command is right?",
+              },
+              options: [
+                { id: "`do show route`", en: "`do show route`" },
+                { id: "`run show route`", en: "`run show route`" },
+                { id: "`exec show route`", en: "`exec show route`" },
+                { id: "`top show route`", en: "`top show route`" },
+              ],
+              answer: 1,
+              why: {
+                id: "`run` di Junos sama fungsinya dengan `do` di Cisco IOS.",
+                en: "`run` on Junos does the same as `do` on Cisco IOS.",
+              },
+            },
+            {
+              q: {
+                id: "Dua engineer mengedit perangkat yang sama. Mode mana yang memberi mereka salinan candidate masing-masing?",
+                en: "Two engineers edit the same device. Which mode gives each of them a separate candidate?",
+              },
+              options: [
+                { id: "`configure exclusive`", en: "`configure exclusive`" },
+                { id: "`configure`", en: "`configure`" },
+                { id: "`configure private`", en: "`configure private`" },
+                { id: "`configure batch`", en: "`configure batch`" },
+              ],
+              answer: 2,
+              why: {
+                id: "Mode private hanya meng-commit perubahan milik orang itu. Mode exclusive mengunci konfigurasi untuk satu orang.",
+                en: "Private mode commits only that user's changes. Exclusive mode locks the configuration for one user.",
+              },
+            },
+            {
+              q: { id: "Apa fungsi `deactivate protocols ospf`?", en: "What does `deactivate protocols ospf` do?" },
+              options: [
+                { id: "Mematikan semua interface", en: "Shuts down all interfaces" },
+                {
+                  id: "Mengabaikan bagian itu saat commit tanpa menghapusnya",
+                  en: "Ignores that section at commit without removing it",
+                },
+                { id: "Menghapus konfigurasi OSPF", en: "Deletes the OSPF configuration" },
+                { id: "Menghentikan daemon `rpd`", en: "Stops the `rpd` daemon" },
+              ],
+              answer: 1,
+              why: {
+                id: "Bagian itu ditandai `inactive:` dan bisa dipulihkan dengan `activate`.",
+                en: "The section is marked `inactive:` and can be restored with `activate`.",
+              },
+            },
+            {
+              q: {
+                id: "Apa padanan `show ip interface brief` di Junos?",
+                en: "What is the Junos equivalent of `show ip interface brief`?",
+              },
+              options: [
+                { id: "`show interfaces terse`", en: "`show interfaces terse`" },
+                { id: "`show ip interfaces`", en: "`show ip interfaces`" },
+                { id: "`show route summary`", en: "`show route summary`" },
+                { id: "`show interfaces brief-ip`", en: "`show interfaces brief-ip`" },
+              ],
+              answer: 0,
+              why: {
+                id: "`show interfaces terse` menampilkan status admin, link, dan alamat setiap interface.",
+                en: "`show interfaces terse` lists the admin state, link state, and addresses of each interface.",
+              },
+            },
+            {
+              q: { id: "Kernel apa yang dipakai Junos OS Evolved?", en: "Which kernel does Junos OS Evolved use?" },
+              options: [
+                { id: "Linux", en: "Linux" },
+                { id: "FreeBSD", en: "FreeBSD" },
+                { id: "IOS XE", en: "IOS XE" },
+                { id: "Windows", en: "Windows" },
+              ],
+              answer: 0,
+              why: {
+                id: "Junos OS klasik berbasis FreeBSD, sedangkan versi Evolved berbasis Linux.",
+                en: "Classic Junos OS is based on FreeBSD, while Evolved is based on Linux.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa jumlah konfigurasi yang bisa dipilih dengan perintah `rollback` bernomor?",
+                en: "How many configurations can you choose with a numbered `rollback`?",
+              },
+              options: [
+                { id: "100, dari 0 sampai 99", en: "100, from 0 to 99" },
+                { id: "10, dari 0 sampai 9", en: "10, from 0 to 9" },
+                { id: "3, dari 1 sampai 3", en: "3, from 1 to 3" },
+                { id: "50, dari 0 sampai 49", en: "50, from 0 to 49" },
+              ],
+              answer: 3,
+              why: {
+                id: "Nomor 0 adalah konfigurasi aktif, lalu 1 sampai 49 adalah versi sebelumnya.",
+                en: "Number 0 is the active configuration, and 1 to 49 are earlier versions.",
+              },
+            },
+            {
+              q: {
+                id: "Anda login sebagai `root` dan melihat prompt `root@%`. Apa yang harus diketik untuk masuk ke CLI Junos?",
+                en: "You log in as `root` and see the prompt `root@%`. What do you type to enter the Junos CLI?",
+              },
+              options: [
+                { id: "`configure`", en: "`configure`" },
+                { id: "`enable`", en: "`enable`" },
+                { id: "`cli`", en: "`cli`" },
+                { id: "`edit`", en: "`edit`" },
+              ],
+              answer: 2,
+              why: {
+                id: "Tanda `%` adalah shell. Perintah `cli` membuka operational mode.",
+                en: "The `%` sign is the shell. The `cli` command opens operational mode.",
+              },
+            },
+            {
+              q: {
+                id: "Anda punya file berisi baris `set`. Perintah mana yang cocok untuk menempelkannya?",
+                en: "You have a file of `set` lines. Which command suits pasting them?",
+              },
+              options: [
+                { id: "`save terminal`", en: "`save terminal`" },
+                { id: "`load factory-default`", en: "`load factory-default`" },
+                { id: "`load override terminal`", en: "`load override terminal`" },
+                { id: "`load set terminal`", en: "`load set terminal`" },
+              ],
+              answer: 3,
+              why: {
+                id: "`load set` membaca baris `set` satu per satu. `load override` mengharapkan konfigurasi lengkap berkurung kurawal.",
+                en: "`load set` reads `set` lines one by one. `load override` expects a full configuration in curly-brace format.",
+              },
+            },
+            {
+              q: { id: "Apa kegunaan `commit check`?", en: "What is `commit check` for?" },
+              options: [
+                { id: "Menyalin konfigurasi ke backup RE", en: "Copying the configuration to the backup RE" },
+                {
+                  id: "Memeriksa kesalahan tanpa mengaktifkan perubahan",
+                  en: "Finding errors without activating the change",
+                },
+                { id: "Mengaktifkan perubahan selama 10 menit", en: "Activating the change for 10 minutes" },
+                { id: "Membandingkan dua rollback", en: "Comparing two rollbacks" },
+              ],
+              answer: 1,
+              why: {
+                id: "`commit check` memvalidasi candidate configuration dan tidak mengubah konfigurasi aktif.",
+                en: "`commit check` validates the candidate configuration and leaves the active one alone.",
+              },
+            },
+            {
+              q: {
+                id: "Term baru di policy muncul di urutan terakhir. Perintah mana yang memindahkannya ke depan?",
+                en: "A new policy term lands at the end. Which command moves it forward?",
+              },
+              options: [
+                { id: "`annotate`", en: "`annotate`" },
+                { id: "`copy`", en: "`copy`" },
+                { id: "`insert`", en: "`insert`" },
+                { id: "`rename`", en: "`rename`" },
+              ],
+              answer: 2,
+              why: {
+                id: "Contohnya `insert term BARU before term LAMA`. Urutan term menentukan hasil evaluasi.",
+                en: "For example, `insert term NEW before term OLD`. Term order decides the evaluation result.",
+              },
+            },
+          ],
+        },
+        {
+          id: "juniper-2",
+          title: { id: "Konfigurasi awal, interface, dan pemeliharaan", en: "Initial setup, interfaces, and maintenance" },
+          summary: {
+            id: "Konfigurasi pertama setelah perangkat dinyalakan, penamaan interface, user dan layanan manajemen, pemantauan, upgrade, serta pemulihan password.",
+            en: "First configuration after power-on, interface naming, users and management services, monitoring, upgrades, and password recovery.",
+          },
+          sections: [
+            {
+              title: { id: "Konfigurasi pertama", en: "First configuration" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Perangkat baru memakai **factory-default configuration**. Junos menolak commit pertama sampai Anda mengisi **root authentication**. Setelah itu, isi hostname, waktu, DNS, akses SSH, dan user.",
+                    en: "A new device uses the **factory-default configuration**. Junos rejects the first commit until you set **root authentication**. Then set the hostname, time, DNS, SSH access, and users.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Konfigurasi dasar sistem", en: "Basic system configuration" },
+                  code: [
+                    "admin@R1# set system host-name R1",
+                    "admin@R1# set system root-authentication plain-text-password",
+                    "admin@R1# set system time-zone Asia/Jakarta",
+                    "admin@R1# set system name-server 10.0.99.53",
+                    "admin@R1# set system ntp server 10.0.99.123",
+                    "admin@R1# set system services ssh root-login deny",
+                    "admin@R1# set system services netconf ssh",
+                    "admin@R1# set system syslog host 10.0.99.10 any notice",
+                    "admin@R1# commit comment \"Konfigurasi awal\"",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "`plain-text-password` meminta Anda mengetik password, lalu menyimpannya sebagai hash. Password tidak pernah disimpan sebagai teks biasa.",
+                    en: "`plain-text-password` prompts for the password and stores it as a hash. The password is never stored as plain text.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Interface dan logical unit", en: "Interfaces and logical units" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Nama interface berbentuk `tipe-fpc/pic/port.unit`. Contohnya `ge-0/0/1.0`: Gigabit Ethernet, FPC 0, PIC 0, port 1, unit 0. **Unit** adalah interface logis, dan alamat IP selalu dipasang di unit.",
+                    en: "Interface names follow `type-fpc/pic/port.unit`. For example, `ge-0/0/1.0` is Gigabit Ethernet, FPC 0, PIC 0, port 1, unit 0. A **unit** is a logical interface, and IP addresses always go on a unit.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Nama interface", en: "Interface names" },
+                  head: [
+                    { id: "Nama", en: "Name" },
+                    { id: "Arti", en: "Meaning" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`ge`", en: "`ge`" },
+                      { id: "Gigabit Ethernet", en: "Gigabit Ethernet" },
+                    ],
+                    [
+                      { id: "`xe`", en: "`xe`" },
+                      { id: "10 Gigabit Ethernet", en: "10 Gigabit Ethernet" },
+                    ],
+                    [
+                      { id: "`et`", en: "`et`" },
+                      { id: "25, 40, 100 Gbps dan lebih", en: "25, 40, 100 Gbps and above" },
+                    ],
+                    [
+                      { id: "`ae0`", en: "`ae0`" },
+                      { id: "Link gabungan (LAG)", en: "Aggregated Ethernet (LAG)" },
+                    ],
+                    [
+                      { id: "`lo0`", en: "`lo0`" },
+                      { id: "Loopback", en: "Loopback" },
+                    ],
+                    [
+                      { id: "`irb`", en: "`irb`" },
+                      { id: "Gateway VLAN, seperti SVI", en: "VLAN gateway, like an SVI" },
+                    ],
+                    [
+                      { id: "`fxp0`, `em0`, `me0`", en: "`fxp0`, `em0`, `me0`" },
+                      { id: "Port manajemen, tergantung model", en: "Management port, depending on the model" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Setiap unit butuh **protocol family**: `inet` untuk IPv4, `inet6` untuk IPv6, `iso` untuk IS-IS, `mpls` untuk MPLS, dan `ethernet-switching` untuk port switch.",
+                    en: "Each unit needs a **protocol family**: `inet` for IPv4, `inet6` for IPv6, `iso` for IS-IS, `mpls` for MPLS, and `ethernet-switching` for switch ports.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Alamat IP, VLAN tagging, dan deskripsi", en: "IP addresses, VLAN tagging, and descriptions" },
+                  code: [
+                    "admin@R1# set interfaces ge-0/0/0 description \"Ke R2\"",
+                    "admin@R1# set interfaces ge-0/0/0 unit 0 family inet address 10.3.12.1/30",
+                    "admin@R1# set interfaces ge-0/0/0 unit 0 family inet6 address 2001:db8:12::1/64",
+                    "admin@R1# set interfaces ge-0/0/1 vlan-tagging",
+                    "admin@R1# set interfaces ge-0/0/1 unit 10 vlan-id 10",
+                    "admin@R1# set interfaces ge-0/0/1 unit 10 family inet address 172.20.10.1/24",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Menulis `set ... address` dengan alamat baru **menambah** alamat, tidak mengganti yang lama. Hapus alamat lama atau pakai `rename`.",
+                      en: "Entering `set ... address` with a new address **adds** it and does not replace the old one. Delete the old address or use `rename`.",
+                    },
+                    {
+                      id: "`preferred` memilih alamat sumber di dalam satu subnet, sedangkan `primary` memilih alamat sumber utama interface.",
+                      en: "`preferred` picks the source address within one subnet, while `primary` picks the interface's main source address.",
+                    },
+                    {
+                      id: "Configuration group (`groups` dan `apply-groups`) menerapkan pengaturan yang sama ke banyak interface.",
+                      en: "Configuration groups (`groups` and `apply-groups`) apply the same settings to many interfaces.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "User dan hak akses", en: "Users and permissions" },
+              blocks: [
+                {
+                  type: "table",
+                  caption: { id: "Login class bawaan", en: "Built-in login classes" },
+                  head: [
+                    { id: "Class", en: "Class" },
+                    { id: "Hak", en: "Rights" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`super-user`", en: "`super-user`" },
+                      { id: "Semua", en: "Everything" },
+                    ],
+                    [
+                      { id: "`operator`", en: "`operator`" },
+                      { id: "Memantau, membersihkan, dan me-restart", en: "Monitor, clear, and restart" },
+                    ],
+                    [
+                      { id: "`read-only`", en: "`read-only`" },
+                      { id: "Hanya melihat", en: "View only" },
+                    ],
+                    [
+                      { id: "`unauthorized`", en: "`unauthorized`" },
+                      { id: "Tidak ada", en: "None" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "User bisa diperiksa secara lokal, lewat **RADIUS**, atau **TACACS+**. Urutannya diatur oleh `authentication-order`. Jika semua server tidak menjawab, Junos tetap memeriksa password lokal.",
+                    en: "Users can be checked locally, through **RADIUS**, or through **TACACS+**. The `authentication-order` statement sets the order. If no server answers, Junos still checks the local password.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "User lokal dan RADIUS", en: "Local users and RADIUS" },
+                  code: [
+                    "admin@R1# set system login user budi class super-user",
+                    "admin@R1# set system login user budi authentication plain-text-password",
+                    "admin@R1# set system login user noc class read-only",
+                    "admin@R1# set system login user noc authentication plain-text-password",
+                    "admin@R1# set system radius-server 10.0.99.20 secret KunciLab",
+                    "admin@R1# set system authentication-order [ radius password ]",
+                  ].join('\n'),
+                },
+              ],
+            },
+            {
+              title: { id: "Pemantauan dan troubleshooting", en: "Monitoring and troubleshooting" },
+              blocks: [
+                {
+                  type: "table",
+                  caption: { id: "Perintah harian", en: "Everyday commands" },
+                  head: [
+                    { id: "Kebutuhan", en: "Need" },
+                    { id: "Perintah", en: "Command" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Status semua port", en: "All port states" },
+                      { id: "`show interfaces terse`", en: "`show interfaces terse`" },
+                    ],
+                    [
+                      { id: "Error dan statistik port", en: "Port errors and statistics" },
+                      { id: "`show interfaces ge-0/0/0 extensive`", en: "`show interfaces ge-0/0/0 extensive`" },
+                    ],
+                    [
+                      { id: "Trafik langsung", en: "Live traffic" },
+                      { id: "`monitor interface traffic`", en: "`monitor interface traffic`" },
+                    ],
+                    [
+                      { id: "Menangkap paket ke atau dari RE", en: "Capture packets to or from the RE" },
+                      { id: "`monitor traffic interface ge-0/0/0`", en: "`monitor traffic interface ge-0/0/0`" },
+                    ],
+                    [
+                      { id: "Alarm", en: "Alarms" },
+                      { id: "`show chassis alarms`, `show system alarms`", en: "`show chassis alarms`, `show system alarms`" },
+                    ],
+                    [
+                      { id: "Nomor seri hardware", en: "Hardware serial numbers" },
+                      { id: "`show chassis hardware`", en: "`show chassis hardware`" },
+                    ],
+                    [
+                      { id: "Log", en: "Log" },
+                      { id: "`show log messages`", en: "`show log messages`" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "`monitor traffic` hanya melihat paket yang diproses RE. Paket transit tidak muncul. Untuk melihat proses protocol secara rinci, pakai **traceoptions**, yang menulis ke file di `/var/log`.",
+                    en: "`monitor traffic` only sees packets the RE handles. Transit packets do not appear. To see protocol processing in detail, use **traceoptions**, which write to a file in `/var/log`.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Traceoptions untuk OSPF", en: "OSPF traceoptions" },
+                  code: [
+                    "admin@R1# set protocols ospf traceoptions file ospf-trace size 1m files 3",
+                    "admin@R1# set protocols ospf traceoptions flag hello detail",
+                    "admin@R1# commit",
+                    "admin@R1# run monitor start ospf-trace",
+                    "admin@R1# run monitor stop",
+                    "admin@R1# delete protocols ospf traceoptions",
+                  ].join('\n'),
+                },
+              ],
+            },
+            {
+              title: { id: "Upgrade dan pemulihan", en: "Upgrades and recovery" },
+              blocks: [
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Periksa ruang disk dengan `show system storage`, lalu bersihkan dengan `request system storage cleanup`.",
+                      en: "Check disk space with `show system storage` and free it with `request system storage cleanup`.",
+                    },
+                    {
+                      id: "Salin paket ke `/var/tmp`, lalu jalankan `request system software add /var/tmp/paket.tgz`. Tambahkan `reboot` agar langsung memakai versi baru.",
+                      en: "Copy the package to `/var/tmp`, then run `request system software add /var/tmp/package.tgz`. Add `reboot` to start the new version right away.",
+                    },
+                    {
+                      id: "`request system software rollback` kembali ke versi sebelumnya.",
+                      en: "`request system software rollback` returns to the previous version.",
+                    },
+                    {
+                      id: "Matikan perangkat dengan `request system halt` atau `request system power-off` agar file system tidak rusak.",
+                      en: "Shut down with `request system halt` or `request system power-off` to protect the file system.",
+                    },
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Password root yang lupa** dipulihkan lewat console: boot ke single-user atau recovery mode, setel password baru, commit, lalu reboot. Cara masuk ke mode itu berbeda untuk setiap model.",
+                    en: "**A forgotten root password** is recovered through the console: boot into single-user or recovery mode, set a new password, commit, and reboot. The way into that mode depends on the model.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Selain CLI, Junos punya **J-Web** (antarmuka web) dan **NETCONF** di TCP port 830, yang dipakai Ansible dan PyEZ untuk otomasi.",
+                    en: "Besides the CLI, Junos offers **J-Web** (a web interface) and **NETCONF** on TCP port 830, which Ansible and PyEZ use for automation.",
+                  },
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show interfaces terse",
+              note: {
+                id: "Semua interface: `up/up` berarti admin dan link aktif.",
+                en: "All interfaces: `up/up` means both admin and link are up.",
+              },
+            },
+            {
+              cmd: "show system uptime",
+              note: {
+                id: "Waktu menyala, commit terakhir, dan jam perangkat.",
+                en: "Uptime, the last commit, and the device clock.",
+              },
+            },
+            {
+              cmd: "show ntp associations",
+              note: { id: "Server NTP; tanda `*` menandai server yang dipakai.", en: "NTP servers; `*` marks the one in use." },
+            },
+            {
+              cmd: "show system users",
+              note: { id: "User yang sedang login.", en: "Users currently logged in." },
+            },
+            {
+              cmd: "show version",
+              note: { id: "Model dan versi Junos.", en: "Model and Junos version." },
+            },
+          ],
+          takeaways: [
+            { id: "Commit pertama butuh root authentication.", en: "The first commit needs root authentication." },
+            {
+              id: "Alamat IP dipasang di unit, bukan di interface fisik.",
+              en: "IP addresses belong on a unit, not on the physical interface.",
+            },
+            {
+              id: "`set address` menambah alamat, bukan mengganti.",
+              en: "`set address` adds an address and does not replace one.",
+            },
+            {
+              id: "`monitor traffic` tidak menampilkan trafik transit.",
+              en: "`monitor traffic` does not show transit traffic.",
+            },
+            {
+              id: "Simpan rescue configuration setelah konfigurasi awal selesai.",
+              en: "Save a rescue configuration once the initial setup works.",
+            },
+          ],
+          lab: {
+            title: {
+              id: "Konfigurasi awal router dengan dua VLAN dan server manajemen",
+              en: "Initial router setup with two VLANs and a management server",
+            },
+            goal: {
+              id: "R1 menjadi gateway dua VLAN lewat satu port, dan mengirim log ke server NOC yang juga melayani NTP dan RADIUS. Isi password root dan user secara interaktif sebelum commit.",
+              en: "R1 is the gateway for two VLANs on one port and sends logs to the NOC server, which also provides NTP and RADIUS. Set the root and user passwords interactively before you commit.",
+            },
+            topology: {
+              height: 400,
+              nodes: [
+                {
+                  name: "NOC",
+                  type: "server",
+                  x: 150,
+                  y: 75,
+                  notes: ["10.0.99.10/24", "Syslog, NTP, RADIUS"],
+                },
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 570,
+                  y: 75,
+                  notes: ["Gateway VLAN 10, 20"],
+                },
+                {
+                  name: "SW1",
+                  type: "switch",
+                  x: 570,
+                  y: 215,
+                  notes: [],
+                },
+                {
+                  name: "PC1",
+                  type: "pc",
+                  x: 400,
+                  y: 345,
+                  notes: ["172.20.10.10/24"],
+                },
+                {
+                  name: "PC2",
+                  type: "pc",
+                  x: 728,
+                  y: 345,
+                  notes: ["172.20.20.10/24"],
+                },
+              ],
+              links: [
+                {
+                  a: "NOC",
+                  b: "R1",
+                  bPort: "ge-0/0/2",
+                  net: "10.0.99.0/24",
+                },
+                {
+                  a: "R1",
+                  b: "SW1",
+                  aPort: "ge-0/0/1",
+                  bPort: "ge-0/0/0",
+                  net: "Trunk VLAN 10, 20",
+                },
+                {
+                  a: "SW1",
+                  b: "PC1",
+                  aPort: "ge-0/0/10",
+                  net: "VLAN 10",
+                },
+                {
+                  a: "SW1",
+                  b: "PC2",
+                  aPort: "ge-0/0/20",
+                  net: "VLAN 20",
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "R1",
+                code: [
+                  "set system host-name R1",
+                  "set system services ssh root-login deny",
+                  "set system time-zone Asia/Jakarta",
+                  "set system ntp server 10.0.99.10",
+                  "set system syslog host 10.0.99.10 any notice",
+                  "set system syslog file messages any notice",
+                  "set system radius-server 10.0.99.10 secret KunciLab",
+                  "set system authentication-order [ radius password ]",
+                  "set system login user budi class super-user",
+                  "set system login user noc class read-only",
+                  "#",
+                  "set interfaces ge-0/0/1 description \"To SW1\"",
+                  "set interfaces ge-0/0/1 vlan-tagging",
+                  "set interfaces ge-0/0/1 unit 10 vlan-id 10",
+                  "set interfaces ge-0/0/1 unit 10 family inet address 172.20.10.1/24",
+                  "set interfaces ge-0/0/1 unit 20 vlan-id 20",
+                  "set interfaces ge-0/0/1 unit 20 family inet address 172.20.20.1/24",
+                  "set interfaces ge-0/0/2 description \"Management LAN\"",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 10.0.99.1/24",
+                ].join('\n'),
+              },
+              {
+                device: "SW1",
+                code: [
+                  "set system host-name SW1",
+                  "set system services ssh root-login deny",
+                  "set vlans STAF vlan-id 10",
+                  "set vlans TAMU vlan-id 20",
+                  "#",
+                  "set interfaces ge-0/0/0 description \"To R1\"",
+                  "set interfaces ge-0/0/0 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ge-0/0/0 unit 0 family ethernet-switching vlan members [ STAF TAMU ]",
+                  "set interfaces ge-0/0/10 unit 0 family ethernet-switching interface-mode access",
+                  "set interfaces ge-0/0/10 unit 0 family ethernet-switching vlan members STAF",
+                  "set interfaces ge-0/0/20 unit 0 family ethernet-switching interface-mode access",
+                  "set interfaces ge-0/0/20 unit 0 family ethernet-switching vlan members TAMU",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show interfaces terse` di R1 menampilkan `ge-0/0/1.10` dan `ge-0/0/1.20` dengan status up.",
+                en: "`show interfaces terse` on R1 shows `ge-0/0/1.10` and `ge-0/0/1.20` up.",
+              },
+              { id: "PC1 bisa ping PC2 lewat R1.", en: "PC1 can ping PC2 through R1." },
+              {
+                id: "`show ntp associations` menandai server NOC dengan `*` setelah beberapa menit.",
+                en: "`show ntp associations` marks the NOC server with `*` after a few minutes.",
+              },
+              {
+                id: "Login sebagai `noc`. Perintah `configure` ditolak karena class-nya read-only.",
+                en: "Log in as `noc`. The `configure` command is refused because the class is read-only.",
+              },
+              {
+                id: "Jalankan `monitor traffic interface ge-0/0/1` saat PC1 ping PC2. Trafik itu tidak muncul, tetapi ping ke R1 muncul.",
+                en: "Run `monitor traffic interface ge-0/0/1` while PC1 pings PC2. That traffic does not appear, but pings to R1 do.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: {
+                id: "Commit pertama di perangkat baru ditolak. Pengaturan apa yang wajib ada?",
+                en: "The first commit on a new device is rejected. Which setting is mandatory?",
+              },
+              options: [
+                { id: "Root authentication", en: "Root authentication" },
+                { id: "Hostname", en: "Hostname" },
+                { id: "Server NTP", en: "An NTP server" },
+                { id: "Alamat loopback", en: "A loopback address" },
+              ],
+              answer: 0,
+              why: {
+                id: "Junos tidak menerima commit tanpa password atau kunci SSH untuk root.",
+                en: "Junos does not accept a commit without a password or SSH key for root.",
+              },
+            },
+            {
+              q: { id: "Apa arti angka 1 di `ge-0/0/1.0`?", en: "What does the 1 mean in `ge-0/0/1.0`?" },
+              options: [
+                { id: "Nomor FPC", en: "FPC number" },
+                { id: "Nomor unit", en: "Unit number" },
+                { id: "Nomor PIC", en: "PIC number" },
+                { id: "Nomor port", en: "Port number" },
+              ],
+              answer: 3,
+              why: { id: "Formatnya `tipe-fpc/pic/port.unit`.", en: "The format is `type-fpc/pic/port.unit`." },
+            },
+            {
+              q: {
+                id: "Anda menjalankan `set interfaces ge-0/0/0 unit 0 family inet address 10.0.0.2/24` padahal sudah ada 10.0.0.1/24. Apa hasilnya setelah commit?",
+                en: "You run `set interfaces ge-0/0/0 unit 0 family inet address 10.0.0.2/24` while 10.0.0.1/24 already exists. What is the result after a commit?",
+              },
+              options: [
+                { id: "Commit gagal karena alamat bentrok", en: "The commit fails because the addresses conflict" },
+                { id: "Alamat baru diabaikan", en: "The new address is ignored" },
+                { id: "Interface memiliki dua alamat", en: "The interface has two addresses" },
+                { id: "Alamat lama diganti", en: "The old address is replaced" },
+              ],
+              answer: 2,
+              why: {
+                id: "Alamat disimpan sebagai daftar. Hapus alamat lama atau pakai `rename`.",
+                en: "Addresses are kept as a list. Delete the old one or use `rename`.",
+              },
+            },
+            {
+              q: {
+                id: "Family mana yang dibutuhkan agar interface bisa menjalankan IS-IS?",
+                en: "Which family does an interface need to run IS-IS?",
+              },
+              options: [
+                { id: "`ethernet-switching`", en: "`ethernet-switching`" },
+                { id: "`inet`", en: "`inet`" },
+                { id: "`mpls`", en: "`mpls`" },
+                { id: "`iso`", en: "`iso`" },
+              ],
+              answer: 3,
+              why: {
+                id: "Paket IS-IS bukan paket IP, sehingga butuh `family iso`.",
+                en: "IS-IS packets are not IP packets, so `family iso` is required.",
+              },
+            },
+            {
+              q: {
+                id: "Interface mana yang berfungsi sebagai gateway VLAN di switch Juniper?",
+                en: "Which interface acts as a VLAN gateway on a Juniper switch?",
+              },
+              options: [
+                { id: "`ae0`", en: "`ae0`" },
+                { id: "`irb`", en: "`irb`" },
+                { id: "`fxp0`", en: "`fxp0`" },
+                { id: "`lo0`", en: "`lo0`" },
+              ],
+              answer: 1,
+              why: {
+                id: "IRB (integrated routing and bridging) setara dengan SVI di Cisco.",
+                en: "IRB (integrated routing and bridging) is the equivalent of a Cisco SVI.",
+              },
+            },
+            {
+              q: {
+                id: "Mengapa `monitor traffic interface ge-0/0/0` tidak menampilkan trafik web antar host?",
+                en: "Why does `monitor traffic interface ge-0/0/0` not show web traffic between hosts?",
+              },
+              options: [
+                { id: "Perintah itu hanya menampilkan IPv6", en: "The command shows only IPv6" },
+                {
+                  id: "Trafik transit tidak melewati Routing Engine",
+                  en: "Transit traffic does not pass through the Routing Engine",
+                },
+                { id: "Interface harus dimatikan dulu", en: "The interface must be disabled first" },
+                { id: "Traceoptions belum aktif", en: "Traceoptions are not enabled" },
+              ],
+              answer: 1,
+              why: {
+                id: "Perintah itu menangkap paket yang masuk ke atau keluar dari RE.",
+                en: "The command captures packets entering or leaving the RE.",
+              },
+            },
+            {
+              q: {
+                id: "User `noc` hanya boleh melihat, tidak boleh mengubah apa pun. Class mana yang tepat?",
+                en: "The user `noc` may look but not change anything. Which class fits?",
+              },
+              options: [
+                { id: "`operator`", en: "`operator`" },
+                { id: "`unauthorized`", en: "`unauthorized`" },
+                { id: "`super-user`", en: "`super-user`" },
+                { id: "`read-only`", en: "`read-only`" },
+              ],
+              answer: 3,
+              why: {
+                id: "Class `operator` masih bisa membersihkan statistik dan me-restart proses.",
+                en: "The `operator` class can still clear statistics and restart processes.",
+              },
+            },
+            {
+              q: { id: "Di mana file log dan trace Junos disimpan?", en: "Where does Junos keep log and trace files?" },
+              options: [
+                { id: "`/etc/config`", en: "`/etc/config`" },
+                { id: "`/config`", en: "`/config`" },
+                { id: "`/var/log`", en: "`/var/log`" },
+                { id: "`/var/tmp`", en: "`/var/tmp`" },
+              ],
+              answer: 2,
+              why: {
+                id: "`/config` menyimpan konfigurasi, sedangkan `/var/tmp` biasa dipakai untuk paket software.",
+                en: "`/config` holds configurations, while `/var/tmp` is commonly used for software packages.",
+              },
+            },
+            {
+              q: { id: "Port TCP berapa yang dipakai NETCONF lewat SSH?", en: "Which TCP port does NETCONF over SSH use?" },
+              options: [
+                { id: "830", en: "830" },
+                { id: "161", en: "161" },
+                { id: "22", en: "22" },
+                { id: "443", en: "443" },
+              ],
+              answer: 0,
+              why: {
+                id: "NETCONF di atas SSH memakai port 830 secara default.",
+                en: "NETCONF over SSH uses port 830 by default.",
+              },
+            },
+            {
+              q: {
+                id: "Bagaimana cara mengirim log ke server syslog 10.0.99.10?",
+                en: "How do you send logs to the syslog server 10.0.99.10?",
+              },
+              options: [
+                { id: "`set logging host 10.0.99.10`", en: "`set logging host 10.0.99.10`" },
+                {
+                  id: "`set system syslog host 10.0.99.10 any notice`",
+                  en: "`set system syslog host 10.0.99.10 any notice`",
+                },
+                { id: "`set snmp trap-group 10.0.99.10`", en: "`set snmp trap-group 10.0.99.10`" },
+                { id: "`set system services log 10.0.99.10`", en: "`set system services log 10.0.99.10`" },
+              ],
+              answer: 1,
+              why: {
+                id: "`any` adalah facility dan `notice` adalah tingkat keparahan minimum.",
+                en: "`any` is the facility and `notice` is the minimum severity.",
+              },
+            },
+            {
+              q: {
+                id: "Anda ingin IPv4 di VLAN 10 dan 20 pada satu port router. Apa yang harus ada di port fisiknya?",
+                en: "You want IPv4 in VLANs 10 and 20 on one router port. What must the physical port have?",
+              },
+              options: [
+                { id: "`vlan-tagging`", en: "`vlan-tagging`" },
+                { id: "`disable`", en: "`disable`" },
+                { id: "`gigether-options 802.3ad`", en: "`gigether-options 802.3ad`" },
+                { id: "`family iso`", en: "`family iso`" },
+              ],
+              answer: 0,
+              why: {
+                id: "`vlan-tagging` mengizinkan beberapa unit, masing-masing dengan `vlan-id` sendiri.",
+                en: "`vlan-tagging` allows several units, each with its own `vlan-id`.",
+              },
+            },
+            {
+              q: {
+                id: "Apa fungsi `authentication-order [ radius password ]`?",
+                en: "What does `authentication-order [ radius password ]` do?",
+              },
+              options: [
+                { id: "Meminta dua password sekaligus", en: "Asks for two passwords at once" },
+                { id: "Mencoba RADIUS dulu, lalu password lokal", en: "Tries RADIUS first, then the local password" },
+                { id: "Mengirim password lokal ke RADIUS", en: "Sends the local password to RADIUS" },
+                { id: "Mencoba password lokal dulu, lalu RADIUS", en: "Tries the local password first, then RADIUS" },
+              ],
+              answer: 1,
+              why: { id: "Metode diperiksa dari kiri ke kanan.", en: "Methods are tried from left to right." },
+            },
+            {
+              q: {
+                id: "Output `ge-0/0/3   up   down` di `show interfaces terse` berarti apa?",
+                en: "What does `ge-0/0/3   up   down` in `show interfaces terse` mean?",
+              },
+              options: [
+                { id: "Port aktif, tetapi belum diberi alamat IP", en: "The port works but has no IP address yet" },
+                {
+                  id: "Port diaktifkan, tetapi link fisiknya mati",
+                  en: "The port is enabled, but its physical link is down",
+                },
+                { id: "OSPF belum berjalan", en: "OSPF is not running" },
+                { id: "Port dimatikan admin", en: "An admin disabled the port" },
+              ],
+              answer: 1,
+              why: {
+                id: "Kolom pertama adalah status admin dan kolom kedua status link. Periksa kabel atau perangkat di ujung lain.",
+                en: "The first column is the admin state and the second is the link state. Check the cable or the far end.",
+              },
+            },
+            {
+              q: { id: "Perintah mana yang mematikan router dengan aman?", en: "Which command shuts a router down safely?" },
+              options: [
+                { id: "`request system halt`", en: "`request system halt`" },
+                { id: "`clear system reboot`", en: "`clear system reboot`" },
+                { id: "`delete system`", en: "`delete system`" },
+                { id: "`restart routing`", en: "`restart routing`" },
+              ],
+              answer: 0,
+              why: {
+                id: "Halt menghentikan proses dan menutup file system sebelum daya dicabut.",
+                en: "Halt stops processes and closes the file system before power is removed.",
+              },
+            },
+            {
+              q: { id: "Port manajemen `fxp0` berada di bagian mana?", en: "Where does the management port `fxp0` belong?" },
+              options: [
+                { id: "Menjadi anggota VLAN default", en: "A member of the default VLAN" },
+                { id: "Terhubung ke PFE", en: "Connected to the PFE" },
+                { id: "Terhubung ke Routing Engine", en: "Connected to the Routing Engine" },
+                { id: "Bagian dari LAG", en: "Part of a LAG" },
+              ],
+              answer: 2,
+              why: {
+                id: "Port ini untuk manajemen out-of-band dan tidak meneruskan trafik transit.",
+                en: "This port is for out-of-band management and does not forward transit traffic.",
+              },
+            },
+            {
+              q: {
+                id: "Anda ingin menonaktifkan port tanpa menghapus konfigurasinya. Apa yang ditulis?",
+                en: "You want to turn a port off without removing its configuration. What do you enter?",
+              },
+              options: [
+                { id: "`delete interfaces ge-0/0/5`", en: "`delete interfaces ge-0/0/5`" },
+                { id: "`set interfaces ge-0/0/5 shutdown`", en: "`set interfaces ge-0/0/5 shutdown`" },
+                { id: "`set interfaces ge-0/0/5 disable`", en: "`set interfaces ge-0/0/5 disable`" },
+                { id: "`clear interfaces ge-0/0/5`", en: "`clear interfaces ge-0/0/5`" },
+              ],
+              answer: 2,
+              why: {
+                id: "Junos memakai `disable`. Hapus dengan `delete interfaces ge-0/0/5 disable` untuk mengaktifkannya lagi.",
+                en: "Junos uses `disable`. Remove it with `delete interfaces ge-0/0/5 disable` to turn the port on again.",
+              },
+            },
+            {
+              q: {
+                id: "Apa yang dilakukan `request system software rollback`?",
+                en: "What does `request system software rollback` do?",
+              },
+              options: [
+                { id: "Mengembalikan konfigurasi ke rollback 1", en: "Restores the configuration to rollback 1" },
+                { id: "Menghapus semua log", en: "Deletes all logs" },
+                { id: "Memuat factory default", en: "Loads the factory default" },
+                { id: "Memasang kembali versi Junos sebelumnya", en: "Restores the previous Junos version" },
+              ],
+              answer: 3,
+              why: {
+                id: "Rollback software berbeda dengan rollback konfigurasi.",
+                en: "Software rollback is different from configuration rollback.",
+              },
+            },
+            {
+              q: {
+                id: "Ruang disk hampir penuh sebelum upgrade. Perintah mana yang paling tepat?",
+                en: "Disk space is nearly full before an upgrade. Which command fits best?",
+              },
+              options: [
+                { id: "`request system storage cleanup`", en: "`request system storage cleanup`" },
+                { id: "`load factory-default`", en: "`load factory-default`" },
+                { id: "`clear log messages`", en: "`clear log messages`" },
+                { id: "`request system zeroize`", en: "`request system zeroize`" },
+              ],
+              answer: 0,
+              why: {
+                id: "Perintah itu menghapus file sementara dan log lama. `request system zeroize` menghapus seluruh konfigurasi.",
+                en: "It removes temporary files and old logs. `request system zeroize` erases the whole configuration.",
+              },
+            },
+            {
+              q: {
+                id: "Di mana password lokal muncul setelah memakai `plain-text-password`?",
+                en: "How does a local password appear after you use `plain-text-password`?",
+              },
+              options: [
+                { id: "Hanya di RAM", en: "Only in RAM" },
+                { id: "Sebagai teks biasa yang bisa dibaca", en: "As readable plain text" },
+                { id: "Di file `/var/log`", en: "In a `/var/log` file" },
+                { id: "Sebagai hash di konfigurasi", en: "As a hash in the configuration" },
+              ],
+              answer: 3,
+              why: {
+                id: "Nama perintahnya menjelaskan cara Anda mengetiknya, bukan cara menyimpannya.",
+                en: "The command name describes how you type it, not how it is stored.",
+              },
+            },
+            {
+              q: {
+                id: "Banyak interface butuh MTU yang sama. Fitur mana yang menghindari pengulangan?",
+                en: "Many interfaces need the same MTU. Which feature avoids repetition?",
+              },
+              options: [
+                { id: "Rescue configuration", en: "Rescue configuration" },
+                { id: "Traceoptions", en: "Traceoptions" },
+                { id: "Configuration group dengan `apply-groups`", en: "A configuration group with `apply-groups`" },
+                { id: "Login class", en: "Login class" },
+              ],
+              answer: 2,
+              why: {
+                id: "Group menyimpan pengaturan sekali, lalu diwarisi oleh bagian yang memakai `apply-groups`.",
+                en: "A group stores the settings once, and sections that use `apply-groups` inherit them.",
+              },
+            },
+          ],
+        },
+        {
+          id: "juniper-3",
+          title: {
+            id: "Routing dasar, routing policy, dan firewall filter",
+            en: "Routing basics, routing policy, and firewall filters",
+          },
+          summary: {
+            id: "Tabel routing Junos, route preference, static route, cara kerja routing policy, firewall filter, pengaman Routing Engine, dan unicast RPF.",
+            en: "Junos routing tables, route preference, static routes, how routing policy works, firewall filters, protecting the Routing Engine, and unicast RPF.",
+          },
+          sections: [
+            {
+              title: { id: "Tabel routing dan preference", en: "Routing tables and preference" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "`rpd` menyimpan rute di beberapa tabel. Rute terbaik ditandai `*` (**active route**) dan disalin ke **forwarding table**.",
+                    en: "`rpd` stores routes in several tables. The best route is marked `*` (the **active route**) and is copied to the **forwarding table**.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Tabel yang sering dipakai", en: "Common tables" },
+                  head: [
+                    { id: "Tabel", en: "Table" },
+                    { id: "Isi", en: "Contents" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`inet.0`", en: "`inet.0`" },
+                      { id: "Rute unicast IPv4", en: "IPv4 unicast routes" },
+                    ],
+                    [
+                      { id: "`inet6.0`", en: "`inet6.0`" },
+                      { id: "Rute unicast IPv6", en: "IPv6 unicast routes" },
+                    ],
+                    [
+                      { id: "`inet.2`", en: "`inet.2`" },
+                      { id: "Rute IPv4 untuk pemeriksaan RPF multicast", en: "IPv4 routes for multicast RPF checks" },
+                    ],
+                    [
+                      { id: "`inet.3`", en: "`inet.3`" },
+                      { id: "Next hop MPLS untuk BGP", en: "MPLS next hops for BGP" },
+                    ],
+                    [
+                      { id: "`iso.0`", en: "`iso.0`" },
+                      { id: "Alamat NET untuk IS-IS", en: "NET addresses for IS-IS" },
+                    ],
+                    [
+                      { id: "`VR-A.inet.0`", en: "`VR-A.inet.0`" },
+                      { id: "Rute IPv4 milik routing instance VR-A", en: "IPv4 routes of the routing instance VR-A" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Jika beberapa sumber mengenal prefix yang sama, Junos memilih **preference terkecil**. Nilainya berbeda dari administrative distance Cisco.",
+                    en: "When several sources know the same prefix, Junos picks the **lowest preference**. The values differ from Cisco administrative distances.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Preference default di Junos dan AD di Cisco", en: "Default Junos preference and Cisco AD" },
+                  head: [
+                    { id: "Sumber rute", en: "Route source" },
+                    { id: "Junos", en: "Junos" },
+                    { id: "Cisco IOS", en: "Cisco IOS" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Direct / connected", en: "Direct / connected" },
+                      { id: "0", en: "0" },
+                      { id: "0", en: "0" },
+                    ],
+                    [
+                      { id: "Static", en: "Static" },
+                      { id: "5", en: "5" },
+                      { id: "1", en: "1" },
+                    ],
+                    [
+                      { id: "OSPF internal", en: "OSPF internal" },
+                      { id: "10", en: "10" },
+                      { id: "110", en: "110" },
+                    ],
+                    [
+                      { id: "IS-IS Level 1 internal", en: "IS-IS Level 1 internal" },
+                      { id: "15", en: "15" },
+                      { id: "115", en: "115" },
+                    ],
+                    [
+                      { id: "IS-IS Level 2 internal", en: "IS-IS Level 2 internal" },
+                      { id: "18", en: "18" },
+                      { id: "115", en: "115" },
+                    ],
+                    [
+                      { id: "RIP", en: "RIP" },
+                      { id: "100", en: "100" },
+                      { id: "120", en: "120" },
+                    ],
+                    [
+                      { id: "Aggregate", en: "Aggregate" },
+                      { id: "130", en: "130" },
+                      { id: "-", en: "-" },
+                    ],
+                    [
+                      { id: "OSPF external", en: "OSPF external" },
+                      { id: "150", en: "150" },
+                      { id: "110", en: "110" },
+                    ],
+                    [
+                      { id: "IS-IS external (L1 / L2)", en: "IS-IS external (L1 / L2)" },
+                      { id: "160 / 165", en: "160 / 165" },
+                      { id: "115", en: "115" },
+                    ],
+                    [
+                      { id: "BGP (EBGP / IBGP)", en: "BGP (EBGP / IBGP)" },
+                      { id: "170 / 170", en: "170 / 170" },
+                      { id: "20 / 200", en: "20 / 200" },
+                    ],
+                  ],
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Lookup di forwarding table tetap memakai **longest prefix match**. Preference hanya membandingkan prefix yang sama persis.",
+                      en: "Forwarding table lookups still use the **longest prefix match**. Preference only compares identical prefixes.",
+                    },
+                    {
+                      id: "Di Junos, rute OSPF external (150) kalah dari IS-IS (15 atau 18). Perhatikan ini saat migrasi antar protocol.",
+                      en: "On Junos, an OSPF external route (150) loses to IS-IS (15 or 18). Keep this in mind when migrating between protocols.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Static route", en: "Static routes" },
+              blocks: [
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Static, floating static, dan rute discard", en: "Static, floating static, and discard routes" },
+                  code: [
+                    "admin@R1# set routing-options static route 0.0.0.0/0 next-hop 203.0.113.1",
+                    "admin@R1# set routing-options static route 0.0.0.0/0 qualified-next-hop 198.51.100.1 preference 20",
+                    "admin@R1# set routing-options static route 172.21.0.0/16 discard",
+                    "admin@R1# set routing-options static route 10.0.99.0/24 next-hop 10.3.12.2 no-readvertise",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "`qualified-next-hop` memberi next hop cadangan preference sendiri, sehingga menjadi floating static route.",
+                      en: "`qualified-next-hop` gives the backup next hop its own preference, which makes it a floating static route.",
+                    },
+                    {
+                      id: "`discard` membuang paket diam-diam, sedangkan `reject` juga mengirim ICMP unreachable.",
+                      en: "`discard` drops packets silently, while `reject` also sends an ICMP unreachable.",
+                    },
+                    {
+                      id: "Next hop harus terhubung langsung. Tambahkan `resolve` jika next hop dicapai lewat rute lain.",
+                      en: "The next hop must be directly connected. Add `resolve` if it is reached through another route.",
+                    },
+                    {
+                      id: "`no-readvertise` mencegah rute itu diiklankan lewat policy. Biasa dipakai untuk rute manajemen.",
+                      en: "`no-readvertise` keeps the route from being advertised through policy. It is common for management routes.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Routing policy", en: "Routing policy" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Routing policy** mengatur rute yang masuk dan keluar dari tabel routing. **Import policy** bekerja saat rute diterima dari protocol. **Export policy** bekerja saat rute aktif diiklankan ke tetangga.",
+                    en: "**Routing policy** controls routes entering and leaving the routing table. **Import policy** acts when a route arrives from a protocol. **Export policy** acts when active routes are advertised to neighbors.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Policy default", en: "Default policies" },
+                  head: [
+                    { id: "Protocol", en: "Protocol" },
+                    { id: "Import", en: "Import" },
+                    { id: "Export", en: "Export" },
+                  ],
+                  rows: [
+                    [
+                      { id: "BGP", en: "BGP" },
+                      { id: "Terima semua rute yang valid", en: "Accept all valid routes" },
+                      { id: "Iklankan rute BGP yang aktif", en: "Advertise active BGP routes" },
+                    ],
+                    [
+                      { id: "OSPF dan IS-IS", en: "OSPF and IS-IS" },
+                      { id: "Terima semua", en: "Accept all" },
+                      { id: "Tolak semua (rute dari protocol lain)", en: "Reject all (routes from other protocols)" },
+                    ],
+                    [
+                      { id: "RIP", en: "RIP" },
+                      { id: "Terima dari tetangga yang dikonfigurasi", en: "Accept from configured neighbors" },
+                      { id: "Tolak semua", en: "Reject all" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Policy terdiri dari **term** yang diperiksa berurutan. Setiap term punya `from` (syarat) dan `then` (aksi). `accept` dan `reject` menghentikan evaluasi. Jika tidak ada term yang cocok, Junos memakai policy berikutnya, dan terakhir policy default.",
+                    en: "A policy is made of **terms** checked in order. Each term has `from` (conditions) and `then` (actions). `accept` and `reject` end the evaluation. If no term matches, Junos moves to the next policy and finally to the default policy.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Mengiklankan static route ke OSPF", en: "Advertising a static route into OSPF" },
+                  code: [
+                    "admin@R1# set policy-options policy-statement STATIC-KE-OSPF term 1 from protocol static",
+                    "admin@R1# set policy-options policy-statement STATIC-KE-OSPF term 1 from route-filter 172.21.0.0/16 orlonger",
+                    "admin@R1# set policy-options policy-statement STATIC-KE-OSPF term 1 then metric 50",
+                    "admin@R1# set policy-options policy-statement STATIC-KE-OSPF term 1 then accept",
+                    "admin@R1# set policy-options policy-statement STATIC-KE-OSPF term 2 then reject",
+                    "admin@R1# set protocols ospf export STATIC-KE-OSPF",
+                  ].join('\n'),
+                },
+                {
+                  type: "table",
+                  caption: { id: "Tipe pencocokan route-filter untuk 10.0.0.0/8", en: "Route-filter match types for 10.0.0.0/8" },
+                  head: [
+                    { id: "Tipe", en: "Type" },
+                    { id: "Cocok dengan", en: "Matches" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`exact`", en: "`exact`" },
+                      { id: "Hanya 10.0.0.0/8", en: "Only 10.0.0.0/8" },
+                    ],
+                    [
+                      { id: "`orlonger`", en: "`orlonger`" },
+                      { id: "10.0.0.0/8 dan semua yang lebih spesifik", en: "10.0.0.0/8 and everything more specific" },
+                    ],
+                    [
+                      { id: "`longer`", en: "`longer`" },
+                      { id: "Hanya yang lebih spesifik", en: "Only more specific prefixes" },
+                    ],
+                    [
+                      { id: "`upto /24`", en: "`upto /24`" },
+                      { id: "Panjang /8 sampai /24", en: "Lengths /8 through /24" },
+                    ],
+                    [
+                      { id: "`prefix-length-range /16-/24`", en: "`prefix-length-range /16-/24`" },
+                      { id: "Panjang /16 sampai /24", en: "Lengths /16 through /24" },
+                    ],
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Firewall filter", en: "Firewall filters" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Firewall filter** bekerja di forwarding plane dan memeriksa paket satu per satu tanpa mengingat sesi (**stateless**), seperti ACL. Trafik balasan harus diizinkan sendiri. Paket yang tidak cocok dengan term mana pun **dibuang** (implicit discard).",
+                    en: "A **firewall filter** works in the forwarding plane and checks each packet without remembering sessions (**stateless**), like an ACL. Return traffic needs its own permission. A packet that matches no term is **dropped** (implicit discard).",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Routing policy dan firewall filter", en: "Routing policy and firewall filters" },
+                  head: [
+                    { id: "Aspek", en: "Aspect" },
+                    { id: "Routing policy", en: "Routing policy" },
+                    { id: "Firewall filter", en: "Firewall filter" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Yang diperiksa", en: "Checks" },
+                      { id: "Rute", en: "Routes" },
+                      { id: "Paket", en: "Packets" },
+                    ],
+                    [
+                      { id: "Tempat bekerja", en: "Works in" },
+                      { id: "Control plane", en: "Control plane" },
+                      { id: "Forwarding plane", en: "Forwarding plane" },
+                    ],
+                    [
+                      { id: "Dipasang di", en: "Applied to" },
+                      { id: "Protocol atau tabel", en: "Protocol or table" },
+                      { id: "Interface (`input` atau `output`)", en: "Interface (`input` or `output`)" },
+                    ],
+                    [
+                      { id: "Jika tidak ada yang cocok", en: "If nothing matches" },
+                      { id: "Policy default", en: "Default policy" },
+                      { id: "Discard", en: "Discard" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Filter pada `lo0` melindungi **Routing Engine**, karena semua trafik menuju router diperiksa di sana, apa pun port masuknya. Pastikan filter mengizinkan SSH dan routing protocol sebelum commit, dan pakai `commit confirmed`.",
+                    en: "A filter on `lo0` protects the **Routing Engine**, because all traffic to the router is checked there, whatever port it arrives on. Make sure the filter permits SSH and routing protocols before you commit, and use `commit confirmed`.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Filter pelindung RE", en: "A filter that protects the RE" },
+                  code: [
+                    "admin@R1# set firewall policer ICMP-1M if-exceeding bandwidth-limit 1m burst-size-limit 15k",
+                    "admin@R1# set firewall policer ICMP-1M then discard",
+                    "admin@R1# set firewall family inet filter LINDUNGI-RE term ssh from source-address 10.0.99.0/24",
+                    "admin@R1# set firewall family inet filter LINDUNGI-RE term ssh from protocol tcp",
+                    "admin@R1# set firewall family inet filter LINDUNGI-RE term ssh from destination-port ssh",
+                    "admin@R1# set firewall family inet filter LINDUNGI-RE term ssh then accept",
+                    "admin@R1# set firewall family inet filter LINDUNGI-RE term ospf from protocol ospf",
+                    "admin@R1# set firewall family inet filter LINDUNGI-RE term ospf then accept",
+                    "admin@R1# set firewall family inet filter LINDUNGI-RE term icmp from protocol icmp",
+                    "admin@R1# set firewall family inet filter LINDUNGI-RE term icmp then policer ICMP-1M",
+                    "admin@R1# set firewall family inet filter LINDUNGI-RE term icmp then accept",
+                    "admin@R1# set firewall family inet filter LINDUNGI-RE term lain then count DITOLAK",
+                    "admin@R1# set firewall family inet filter LINDUNGI-RE term lain then discard",
+                    "admin@R1# set interfaces lo0 unit 0 family inet filter input LINDUNGI-RE",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Aksi seperti `count`, `log`, dan `policer` tanpa aksi akhir berarti paket **diterima**.",
+                      en: "Actions such as `count`, `log`, and `policer` without a terminating action mean the packet is **accepted**.",
+                    },
+                    {
+                      id: "Beberapa nilai di jenis syarat yang sama berarti \"atau\". Jenis syarat yang berbeda berarti \"dan\".",
+                      en: "Several values in the same condition type mean \"or\". Different condition types mean \"and\".",
+                    },
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Unicast RPF** membuang paket dengan alamat sumber palsu. Mode **strict** mengharuskan rute menuju sumber keluar lewat interface yang sama. Mode **loose** hanya mengharuskan rutenya ada.",
+                    en: "**Unicast RPF** drops packets with spoofed source addresses. **Strict** mode requires the route back to the source to use the same interface. **Loose** mode only requires that a route exists.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Unicast RPF", en: "Unicast RPF" },
+                  code: [
+                    "admin@R1# set interfaces ge-0/0/1 unit 0 family inet rpf-check",
+                    "admin@R1# set interfaces ge-0/0/2 unit 0 family inet rpf-check mode loose",
+                  ].join('\n'),
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show route 172.21.0.0/16 exact detail",
+              note: {
+                id: "Semua sumber rute, preference, dan alasan rute tidak aktif.",
+                en: "All sources of the route, preference, and why a route is inactive.",
+              },
+            },
+            {
+              cmd: "show route protocol static",
+              note: { id: "Hanya static route.", en: "Static routes only." },
+            },
+            {
+              cmd: "show route forwarding-table",
+              note: { id: "Isi forwarding table yang dipakai PFE.", en: "The forwarding table the PFE uses." },
+            },
+            {
+              cmd: "show firewall",
+              note: { id: "Nilai counter dan policer dari semua filter.", en: "Counters and policers from all filters." },
+            },
+            {
+              cmd: "test policy STATIC-KE-OSPF 172.21.0.0/16",
+              note: { id: "Menguji policy terhadap rute di tabel.", en: "Tests a policy against routes in the table." },
+            },
+          ],
+          takeaways: [
+            {
+              id: "Preference terkecil menang; BGP bernilai 170 baik EBGP maupun IBGP.",
+              en: "The lowest preference wins; BGP is 170 for both EBGP and IBGP.",
+            },
+            {
+              id: "Policy mengatur rute, filter mengatur paket.",
+              en: "Policies control routes and filters control packets.",
+            },
+            {
+              id: "OSPF dan IS-IS butuh export policy untuk rute dari protocol lain.",
+              en: "OSPF and IS-IS need an export policy for routes from other protocols.",
+            },
+            {
+              id: "Akhir firewall filter adalah discard yang tidak tertulis.",
+              en: "A firewall filter ends with an unwritten discard.",
+            },
+            { id: "Lindungi RE dengan filter input di `lo0`.", en: "Protect the RE with an input filter on `lo0`." },
+          ],
+          lab: {
+            title: {
+              id: "Static route ke OSPF dan filter pelindung RE",
+              en: "A static route into OSPF and an RE protection filter",
+            },
+            goal: {
+              id: "R1 mencapai jaringan lama lewat static route dan mengiklankannya ke R2 dengan export policy. Filter di `lo0` hanya mengizinkan SSH dari LAN manajemen, OSPF, dan ICMP yang dibatasi.",
+              en: "R1 reaches a legacy network through a static route and advertises it to R2 with an export policy. The filter on `lo0` permits only SSH from the management LAN, OSPF, and rate-limited ICMP.",
+            },
+            topology: {
+              height: 330,
+              nodes: [
+                {
+                  name: "LAMA",
+                  type: "router",
+                  x: 105,
+                  y: 75,
+                  notes: ["LAN 172.21.0.0/16"],
+                },
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 410,
+                  y: 75,
+                  notes: ["Filter LINDUNGI-RE"],
+                },
+                {
+                  name: "R2",
+                  type: "router",
+                  x: 700,
+                  y: 75,
+                  notes: ["LAN 172.20.30.0/24"],
+                },
+                {
+                  name: "PC-ADMIN",
+                  type: "pc",
+                  x: 410,
+                  y: 265,
+                  notes: ["10.0.99.50/24"],
+                },
+              ],
+              links: [
+                {
+                  a: "LAMA",
+                  b: "R1",
+                  aPort: "ge-0/0/0",
+                  bPort: "ge-0/0/1",
+                  net: "10.3.19.0/30",
+                },
+                {
+                  a: "R1",
+                  b: "R2",
+                  aPort: "ge-0/0/0",
+                  bPort: "ge-0/0/0",
+                  net: "10.3.12.0/30",
+                },
+                {
+                  a: "R1",
+                  b: "PC-ADMIN",
+                  aPort: "ge-0/0/2",
+                  net: "10.0.99.0/24",
+                },
+              ],
+              zones: [],
+            },
+            configs: [
+              {
+                device: "R1",
+                code: [
+                  "set system host-name R1",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.3.11/32",
+                  "set interfaces lo0 unit 0 family inet filter input LINDUNGI-RE",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.3.12.1/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.3.19.1/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 10.0.99.1/24",
+                  "#",
+                  "set routing-options router-id 10.255.3.11",
+                  "set routing-options static route 172.21.0.0/16 next-hop 10.3.19.2",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p",
+                  "set protocols ospf export STATIC-KE-OSPF",
+                  "#",
+                  "set policy-options policy-statement STATIC-KE-OSPF term 1 from protocol static",
+                  "set policy-options policy-statement STATIC-KE-OSPF term 1 from route-filter 172.21.0.0/16 exact",
+                  "set policy-options policy-statement STATIC-KE-OSPF term 1 then metric 50",
+                  "set policy-options policy-statement STATIC-KE-OSPF term 1 then accept",
+                  "set policy-options policy-statement STATIC-KE-OSPF term 2 then reject",
+                  "#",
+                  "set firewall policer ICMP-1M if-exceeding bandwidth-limit 1m burst-size-limit 15k",
+                  "set firewall policer ICMP-1M then discard",
+                  "set firewall family inet filter LINDUNGI-RE term ssh from source-address 10.0.99.0/24",
+                  "set firewall family inet filter LINDUNGI-RE term ssh from protocol tcp",
+                  "set firewall family inet filter LINDUNGI-RE term ssh from destination-port ssh",
+                  "set firewall family inet filter LINDUNGI-RE term ssh then accept",
+                  "set firewall family inet filter LINDUNGI-RE term ospf from protocol ospf",
+                  "set firewall family inet filter LINDUNGI-RE term ospf then accept",
+                  "set firewall family inet filter LINDUNGI-RE term icmp from protocol icmp",
+                  "set firewall family inet filter LINDUNGI-RE term icmp then policer ICMP-1M",
+                  "set firewall family inet filter LINDUNGI-RE term icmp then accept",
+                  "set firewall family inet filter LINDUNGI-RE term lain then count DITOLAK",
+                  "set firewall family inet filter LINDUNGI-RE term lain then discard",
+                ].join('\n'),
+              },
+              {
+                device: "R2",
+                code: [
+                  "set system host-name R2",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.3.12/32",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.3.12.2/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 172.20.30.1/24",
+                  "#",
+                  "set routing-options router-id 10.255.3.12",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 passive",
+                ].join('\n'),
+              },
+              {
+                device: "LAMA",
+                code: [
+                  "set system host-name LAMA",
+                  "set system services ssh root-login deny",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.3.19.2/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 172.21.0.1/16",
+                  "set routing-options static route 0.0.0.0/0 next-hop 10.3.19.1",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show route 172.21.0.0/16` di R2 menampilkan rute OSPF dengan preference 150 dan metric 50.",
+                en: "`show route 172.21.0.0/16` on R2 shows an OSPF route with preference 150 and metric 50.",
+              },
+              {
+                id: "`ping 172.21.0.1 source 172.20.30.1` dari R2 berhasil.",
+                en: "`ping 172.21.0.1 source 172.20.30.1` from R2 works.",
+              },
+              {
+                id: "SSH dari PC-ADMIN ke R1 berhasil, tetapi SSH dari R2 ke R1 gagal.",
+                en: "SSH from PC-ADMIN to R1 works, but SSH from R2 to R1 fails.",
+              },
+              {
+                id: "`show firewall` di R1 menampilkan counter DITOLAK bertambah.",
+                en: "`show firewall` on R1 shows the DITOLAK counter rising.",
+              },
+              {
+                id: "Hapus `protocols ospf export` di R1. Rute 172.21.0.0/16 hilang dari R2. Kembalikan dengan `rollback 1` dan commit.",
+                en: "Remove `protocols ospf export` on R1. The 172.21.0.0/16 route disappears from R2. Restore it with `rollback 1` and a commit.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: {
+                id: "Prefix yang sama dikenal lewat OSPF internal dan static route. Mana yang aktif di Junos?",
+                en: "The same prefix is known through OSPF internal and a static route. Which one is active on Junos?",
+              },
+              options: [
+                { id: "Static, karena preference 5", en: "Static, because its preference is 5" },
+                { id: "Keduanya, sebagai ECMP", en: "Both, as ECMP" },
+                { id: "OSPF, karena preference 1", en: "OSPF, because its preference is 1" },
+                { id: "OSPF, karena metric lebih kecil", en: "OSPF, because its metric is lower" },
+              ],
+              answer: 0,
+              why: {
+                id: "Static bernilai 5 dan OSPF internal bernilai 10. Nilai terkecil menang.",
+                en: "Static is 5 and OSPF internal is 10. The lowest value wins.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa preference default untuk rute EBGP di Junos?",
+                en: "What is the default preference of EBGP routes on Junos?",
+              },
+              options: [
+                { id: "170", en: "170" },
+                { id: "200", en: "200" },
+                { id: "20", en: "20" },
+                { id: "110", en: "110" },
+              ],
+              answer: 0,
+              why: {
+                id: "Junos memakai 170 untuk EBGP dan IBGP. Angka 20 dan 200 adalah nilai Cisco.",
+                en: "Junos uses 170 for both EBGP and IBGP. The values 20 and 200 are Cisco's.",
+              },
+            },
+            {
+              q: { id: "Tabel mana yang berisi rute unicast IPv6?", en: "Which table holds IPv6 unicast routes?" },
+              options: [
+                { id: "`inet6.0`", en: "`inet6.0`" },
+                { id: "`inet.3`", en: "`inet.3`" },
+                { id: "`iso.0`", en: "`iso.0`" },
+                { id: "`inet.0`", en: "`inet.0`" },
+              ],
+              answer: 0,
+              why: {
+                id: "`inet.0` berisi IPv4 dan `iso.0` berisi alamat IS-IS.",
+                en: "`inet.0` holds IPv4 and `iso.0` holds IS-IS addresses.",
+              },
+            },
+            {
+              q: {
+                id: "Static route tidak muncul di router OSPF lain. Apa yang kurang?",
+                en: "A static route does not appear on other OSPF routers. What is missing?",
+              },
+              options: [
+                { id: "Firewall filter di `lo0`", en: "A firewall filter on `lo0`" },
+                { id: "Export policy di OSPF", en: "An export policy in OSPF" },
+                { id: "Preference yang lebih kecil", en: "A lower preference" },
+                { id: "Import policy di OSPF", en: "An import policy in OSPF" },
+              ],
+              answer: 1,
+              why: {
+                id: "Default export OSPF menolak rute dari protocol lain, jadi redistribusi harus ditulis lewat policy.",
+                en: "OSPF's default export rejects routes from other protocols, so redistribution needs a policy.",
+              },
+            },
+            {
+              q: {
+                id: "Paket tidak cocok dengan satu pun term di firewall filter. Apa yang terjadi?",
+                en: "A packet matches no term in a firewall filter. What happens?",
+              },
+              options: [
+                { id: "Paket diterima", en: "The packet is accepted" },
+                { id: "Policy default BGP dipakai", en: "The BGP default policy applies" },
+                { id: "Paket dibuang", en: "The packet is dropped" },
+                { id: "Paket dikirim ke RE", en: "The packet is sent to the RE" },
+              ],
+              answer: 2,
+              why: { id: "Setiap filter diakhiri dengan discard implisit.", en: "Every filter ends with an implicit discard." },
+            },
+            {
+              q: {
+                id: "`route-filter 10.0.0.0/8 longer` cocok dengan prefix mana?",
+                en: "Which prefix does `route-filter 10.0.0.0/8 longer` match?",
+              },
+              options: [
+                { id: "11.0.0.0/16", en: "11.0.0.0/16" },
+                { id: "10.0.0.0/8", en: "10.0.0.0/8" },
+                { id: "0.0.0.0/0", en: "0.0.0.0/0" },
+                { id: "10.1.0.0/16", en: "10.1.0.0/16" },
+              ],
+              answer: 3,
+              why: {
+                id: "`longer` tidak menyertakan 10.0.0.0/8 itu sendiri. Pakai `orlonger` jika ingin menyertakannya.",
+                en: "`longer` does not include 10.0.0.0/8 itself. Use `orlonger` to include it.",
+              },
+            },
+            {
+              q: {
+                id: "Di mana firewall filter dipasang untuk melindungi Routing Engine dari semua port?",
+                en: "Where do you apply a firewall filter to protect the Routing Engine from every port?",
+              },
+              options: [
+                { id: "Input di `lo0.0`", en: "Input on `lo0.0`" },
+                { id: "Output di setiap interface", en: "Output on every interface" },
+                { id: "Input hanya di `fxp0`", en: "Input on `fxp0` only" },
+                { id: "Export di OSPF", en: "Export in OSPF" },
+              ],
+              answer: 0,
+              why: {
+                id: "Trafik menuju router melewati filter `lo0`, apa pun interface masuknya.",
+                en: "Traffic to the router passes the `lo0` filter, whatever interface it enters.",
+              },
+            },
+            {
+              q: {
+                id: "Term hanya berisi `then count TES`, tanpa accept atau discard. Apa yang terjadi pada paket yang cocok?",
+                en: "A term contains only `then count TES`, with no accept or discard. What happens to matching packets?",
+              },
+              options: [
+                { id: "Dihitung lalu dibuang", en: "Counted, then dropped" },
+                { id: "Dihitung lalu diterima", en: "Counted, then accepted" },
+                { id: "Dihitung lalu ditolak dengan ICMP", en: "Counted, then rejected with ICMP" },
+                { id: "Diteruskan ke term berikutnya", en: "Passed to the next term" },
+              ],
+              answer: 1,
+              why: {
+                id: "Aksi non-terminating membuat accept implisit. Pakai `next term` jika ingin melanjutkan.",
+                en: "A nonterminating action implies accept. Use `next term` to continue.",
+              },
+            },
+            {
+              q: {
+                id: "Apa perbedaan `discard` dan `reject` di firewall filter?",
+                en: "How do `discard` and `reject` differ in a firewall filter?",
+              },
+              options: [
+                { id: "Keduanya sama persis", en: "They are identical" },
+                {
+                  id: "`reject` mengirim pesan ICMP, `discard` tidak",
+                  en: "`reject` sends an ICMP message and `discard` does not",
+                },
+                { id: "`discard` hanya untuk IPv6", en: "`discard` is only for IPv6" },
+                { id: "`reject` hanya mencatat log", en: "`reject` only writes a log entry" },
+              ],
+              answer: 1,
+              why: {
+                id: "`discard` membuang paket diam-diam, sehingga pemindai tidak mendapat jawaban.",
+                en: "`discard` drops silently, so a scanner gets no answer.",
+              },
+            },
+            {
+              q: { id: "Fungsi `qualified-next-hop` adalah...", en: "What is `qualified-next-hop` for?" },
+              options: [
+                { id: "Memaksa next hop lewat MPLS", en: "Forcing the next hop through MPLS" },
+                { id: "Memeriksa next hop dengan ping", en: "Checking the next hop with ping" },
+                { id: "Next hop cadangan dengan preference sendiri", en: "A backup next hop with its own preference" },
+                { id: "Membagi trafik rata ke dua link", en: "Splitting traffic evenly over two links" },
+              ],
+              answer: 2,
+              why: {
+                id: "Jika next hop utama hilang, rute dengan preference lebih besar mengambil alih.",
+                en: "If the main next hop fails, the one with the higher preference takes over.",
+              },
+            },
+            {
+              q: {
+                id: "Dalam satu term ada `from protocol tcp` dan `from destination-port [ ssh http ]`. Paket mana yang cocok?",
+                en: "A term has `from protocol tcp` and `from destination-port [ ssh http ]`. Which packet matches?",
+              },
+              options: [
+                { id: "TCP ke port 443", en: "TCP to port 443" },
+                { id: "TCP ke port 80", en: "TCP to port 80" },
+                { id: "ICMP echo", en: "ICMP echo" },
+                { id: "UDP ke port 22", en: "UDP to port 22" },
+              ],
+              answer: 1,
+              why: {
+                id: "Protocol **dan** port harus cocok. Untuk port, cukup salah satu nilainya.",
+                en: "The protocol **and** the port must match. For the port, any one of the values is enough.",
+              },
+            },
+            {
+              q: {
+                id: "Kapan strict uRPF bisa membuang trafik yang sah?",
+                en: "When can strict uRPF drop legitimate traffic?",
+              },
+              options: [
+                { id: "Saat MTU di atas 1500", en: "When the MTU is above 1500" },
+                { id: "Saat rute dipelajari dari OSPF", en: "When routes come from OSPF" },
+                { id: "Saat paket memakai TCP", en: "When packets use TCP" },
+                { id: "Saat jalur pergi dan pulang berbeda", en: "When forward and return paths differ" },
+              ],
+              answer: 3,
+              why: {
+                id: "Routing asimetris membuat rute balik keluar lewat interface lain. Mode loose lebih cocok di situ.",
+                en: "Asymmetric routing sends the return route out another interface. Loose mode fits better there.",
+              },
+            },
+            {
+              q: { id: "Apa hasil default export policy BGP?", en: "What does BGP's default export policy do?" },
+              options: [
+                { id: "Mengiklankan semua rute di `inet.0`", en: "Advertises every route in `inet.0`" },
+                { id: "Tidak mengiklankan apa pun", en: "Advertises nothing" },
+                { id: "Mengiklankan static dan direct", en: "Advertises static and direct routes" },
+                { id: "Mengiklankan rute BGP yang aktif", en: "Advertises active BGP routes" },
+              ],
+              answer: 3,
+              why: {
+                id: "Rute dari sumber lain butuh export policy sendiri.",
+                en: "Routes from other sources need their own export policy.",
+              },
+            },
+            {
+              q: { id: "Tanda `*` di output `show route` berarti apa?", en: "What does `*` mean in `show route` output?" },
+              options: [
+                { id: "Rute yang disembunyikan", en: "A hidden route" },
+                { id: "Rute baru", en: "A new route" },
+                { id: "Rute aktif", en: "The active route" },
+                { id: "Rute dari BGP", en: "A BGP route" },
+              ],
+              answer: 2,
+              why: {
+                id: "Rute aktif adalah yang dipilih untuk forwarding table.",
+                en: "The active route is the one chosen for the forwarding table.",
+              },
+            },
+            {
+              q: {
+                id: "Next hop static route tidak terhubung langsung, tetapi dikenal lewat OSPF. Opsi mana yang dibutuhkan?",
+                en: "A static route's next hop is not directly connected but is known through OSPF. Which option is needed?",
+              },
+              options: [
+                { id: "`no-readvertise`", en: "`no-readvertise`" },
+                { id: "`passive`", en: "`passive`" },
+                { id: "`resolve`", en: "`resolve`" },
+                { id: "`discard`", en: "`discard`" },
+              ],
+              answer: 2,
+              why: {
+                id: "Tanpa `resolve`, Junos hanya menerima next hop yang terhubung langsung.",
+                en: "Without `resolve`, Junos accepts only a directly connected next hop.",
+              },
+            },
+            {
+              q: {
+                id: "Policy A dan B dipasang dengan `export [ A B ]`. Rute diterima oleh policy A. Apa yang terjadi dengan policy B?",
+                en: "Policies A and B are applied with `export [ A B ]`. Policy A accepts a route. What happens with policy B?",
+              },
+              options: [
+                { id: "Tidak diperiksa", en: "It is not evaluated" },
+                { id: "Mengganti hasil policy A", en: "It replaces policy A's result" },
+                { id: "Diperiksa hanya untuk metric", en: "It is evaluated only for the metric" },
+                { id: "Tetap diperiksa dan bisa menolak", en: "It is still evaluated and can reject" },
+              ],
+              answer: 0,
+              why: {
+                id: "`accept` dan `reject` mengakhiri evaluasi seluruh rantai policy.",
+                en: "`accept` and `reject` end the evaluation of the whole policy chain.",
+              },
+            },
+            {
+              q: {
+                id: "Perintah mana yang menampilkan counter firewall filter?",
+                en: "Which command shows firewall filter counters?",
+              },
+              options: [
+                { id: "`show route`", en: "`show route`" },
+                { id: "`show security policies`", en: "`show security policies`" },
+                { id: "`show policy`", en: "`show policy`" },
+                { id: "`show firewall`", en: "`show firewall`" },
+              ],
+              answer: 3,
+              why: {
+                id: "`show firewall` menampilkan nama counter, jumlah byte, dan jumlah paket.",
+                en: "`show firewall` lists counter names, bytes, and packets.",
+              },
+            },
+            {
+              q: {
+                id: "Firewall filter Junos bersifat stateless. Apa artinya?",
+                en: "Junos firewall filters are stateless. What does that mean?",
+              },
+              options: [
+                { id: "Sesi TCP dicatat di tabel sesi", en: "TCP sessions are recorded in a session table" },
+                { id: "Filter hilang setelah reboot", en: "Filters disappear after a reboot" },
+                { id: "Filter hanya memeriksa paket pertama", en: "Filters check only the first packet" },
+                { id: "Trafik balasan harus diizinkan secara terpisah", en: "Return traffic must be permitted separately" },
+              ],
+              answer: 3,
+              why: {
+                id: "Setiap paket diperiksa sendiri. Pemeriksaan berbasis sesi dilakukan security policy di SRX.",
+                en: "Each packet is checked on its own. Session-based checks are done by security policies on SRX.",
+              },
+            },
+            {
+              q: {
+                id: "Rute dari OSPF external dan IS-IS Level 2 menuju prefix yang sama. Mana yang aktif di Junos?",
+                en: "OSPF external and IS-IS Level 2 both offer the same prefix. Which one is active on Junos?",
+              },
+              options: [
+                { id: "OSPF external, dengan preference 15", en: "OSPF external, with preference 15" },
+                { id: "IS-IS Level 2, dengan preference 18", en: "IS-IS Level 2, with preference 18" },
+                { id: "Yang datang lebih dulu", en: "Whichever arrived first" },
+                { id: "OSPF external, dengan preference 10", en: "OSPF external, with preference 10" },
+              ],
+              answer: 1,
+              why: { id: "OSPF external bernilai 150 di Junos.", en: "OSPF external is 150 on Junos." },
+            },
+            {
+              q: {
+                id: "Apa yang terjadi jika next hop static route ditulis `discard`?",
+                en: "What happens when a static route's next hop is `discard`?",
+              },
+              options: [
+                { id: "Rute hanya berlaku untuk IPv6", en: "The route applies only to IPv6" },
+                { id: "Rute tidak masuk ke tabel", en: "The route is not installed" },
+                { id: "Paket ke prefix itu dibuang tanpa balasan", en: "Packets to that prefix are dropped without a reply" },
+                { id: "Paket dikirim ke default route", en: "Packets go to the default route" },
+              ],
+              answer: 2,
+              why: {
+                id: "Rutenya tetap aktif, sehingga bisa juga diiklankan ke BGP lewat policy.",
+                en: "The route is still active, so a policy can also advertise it into BGP.",
+              },
+            },
+          ],
+        },
+        {
+          id: "juniper-4",
+          title: {
+            id: "Switching: VLAN, IRB, RSTP, dan keamanan Layer 2",
+            en: "Switching: VLANs, IRB, RSTP, and Layer 2 security",
+          },
+          summary: {
+            id: "VLAN dan trunk di switch EX dan QFX, routing antar VLAN dengan IRB, RSTP, serta perlindungan port dari loop, spoofing, dan storm.",
+            en: "VLANs and trunks on EX and QFX switches, inter-VLAN routing with IRB, RSTP, and protecting ports from loops, spoofing, and storms.",
+          },
+          sections: [
+            {
+              title: { id: "VLAN dan port switch", en: "VLANs and switch ports" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Contoh di sini memakai sintaks **ELS (Enhanced Layer 2 Software)**, yang dipakai switch EX dan QFX yang lebih baru. Switch lama tanpa ELS memakai `port-mode` dan interface `vlan`, bukan `interface-mode` dan `irb`.",
+                    en: "The examples here use the **ELS (Enhanced Layer 2 Software)** syntax found on newer EX and QFX switches. Older switches without ELS use `port-mode` and the `vlan` interface instead of `interface-mode` and `irb`.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Istilah switching di Junos dan Cisco", en: "Switching terms in Junos and Cisco" },
+                  head: [
+                    { id: "Junos (ELS)", en: "Junos (ELS)" },
+                    { id: "Cisco IOS XE", en: "Cisco IOS XE" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`family ethernet-switching`", en: "`family ethernet-switching`" },
+                      { id: "`switchport`", en: "`switchport`" },
+                    ],
+                    [
+                      { id: "`interface-mode access`", en: "`interface-mode access`" },
+                      { id: "`switchport mode access`", en: "`switchport mode access`" },
+                    ],
+                    [
+                      { id: "`interface-mode trunk`", en: "`interface-mode trunk`" },
+                      { id: "`switchport mode trunk`", en: "`switchport mode trunk`" },
+                    ],
+                    [
+                      { id: "`vlan members`", en: "`vlan members`" },
+                      {
+                        id: "`switchport access vlan`, `trunk allowed vlan`",
+                        en: "`switchport access vlan`, `trunk allowed vlan`",
+                      },
+                    ],
+                    [
+                      { id: "`native-vlan-id`", en: "`native-vlan-id`" },
+                      { id: "`switchport trunk native vlan`", en: "`switchport trunk native vlan`" },
+                    ],
+                    [
+                      { id: "`irb.10`", en: "`irb.10`" },
+                      { id: "`interface Vlan10`", en: "`interface Vlan10`" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "VLAN, access port, dan trunk", en: "VLANs, access ports, and trunks" },
+                  code: [
+                    "admin@SW1# set vlans STAF vlan-id 10",
+                    "admin@SW1# set vlans TAMU vlan-id 20",
+                    "admin@SW1# set vlans NATIVE vlan-id 99",
+                    "admin@SW1# set interfaces ge-0/0/10 unit 0 family ethernet-switching interface-mode access",
+                    "admin@SW1# set interfaces ge-0/0/10 unit 0 family ethernet-switching vlan members STAF",
+                    "admin@SW1# set interfaces ge-0/0/0 native-vlan-id 99",
+                    "admin@SW1# set interfaces ge-0/0/0 unit 0 family ethernet-switching interface-mode trunk",
+                    "admin@SW1# set interfaces ge-0/0/0 unit 0 family ethernet-switching vlan members [ STAF TAMU NATIVE ]",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Trunk hanya membawa VLAN yang tertulis di `vlan members`. Berbeda dengan Cisco, default-nya **bukan semua VLAN**.",
+                      en: "A trunk carries only the VLANs listed in `vlan members`. Unlike on Cisco, the default is **not all VLANs**.",
+                    },
+                    {
+                      id: "Nama VLAN dan `vlan-id` adalah dua hal berbeda. Port bisa merujuk ke salah satunya.",
+                      en: "The VLAN name and the `vlan-id` are separate things. A port can refer to either.",
+                    },
+                    {
+                      id: "**Voice VLAN** membuat access port menerima frame suara yang di-tag: `set switch-options voip interface ge-0/0/10.0 vlan SUARA`.",
+                      en: "A **voice VLAN** lets an access port accept tagged voice frames: `set switch-options voip interface ge-0/0/10.0 vlan VOICE`.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Routing antar VLAN dengan IRB", en: "Inter-VLAN routing with IRB" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**IRB** adalah interface Layer 3 untuk VLAN. Ada dua langkah: beri alamat pada unit `irb`, lalu hubungkan ke VLAN dengan `l3-interface`. Tanpa langkah kedua, gateway tidak berfungsi.",
+                    en: "**IRB** is a VLAN's Layer 3 interface. There are two steps: give the `irb` unit an address, then bind it to the VLAN with `l3-interface`. Without the second step, the gateway does not work.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Gateway untuk dua VLAN", en: "Gateways for two VLANs" },
+                  code: [
+                    "admin@SW1# set interfaces irb unit 10 family inet address 172.22.10.1/24",
+                    "admin@SW1# set interfaces irb unit 20 family inet address 172.22.20.1/24",
+                    "admin@SW1# set vlans STAF l3-interface irb.10",
+                    "admin@SW1# set vlans TAMU l3-interface irb.20",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "IRB aktif jika minimal satu port di VLAN itu menyala. Nomor unit tidak wajib sama dengan `vlan-id`, tetapi menyamakannya memudahkan pemeriksaan.",
+                    en: "An IRB comes up when at least one port in the VLAN is up. The unit number does not have to match the `vlan-id`, but matching them makes checks easier.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "RSTP", en: "RSTP" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Switch EX menjalankan **RSTP** secara default. Cara memilih root bridge, port, dan statusnya sama dengan standar IEEE. Junos juga mendukung **MSTP** dan **VSTP** (satu instance per VLAN, kompatibel dengan PVST+).",
+                    en: "EX switches run **RSTP** by default. Root bridge election, port roles, and states follow the IEEE standard. Junos also supports **MSTP** and **VSTP** (one instance per VLAN, compatible with PVST+).",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Peran dan status port RSTP", en: "RSTP port roles and states" },
+                  head: [
+                    { id: "Peran", en: "Role" },
+                    { id: "Fungsi", en: "Purpose" },
+                    { id: "Status", en: "State" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Root", en: "Root" },
+                      { id: "Jalur terbaik ke root bridge", en: "Best path to the root bridge" },
+                      { id: "Forwarding", en: "Forwarding" },
+                    ],
+                    [
+                      { id: "Designated", en: "Designated" },
+                      { id: "Port terbaik di satu segmen", en: "Best port on a segment" },
+                      { id: "Forwarding", en: "Forwarding" },
+                    ],
+                    [
+                      { id: "Alternate", en: "Alternate" },
+                      { id: "Cadangan root port", en: "Backup for the root port" },
+                      { id: "Discarding", en: "Discarding" },
+                    ],
+                    [
+                      { id: "Backup", en: "Backup" },
+                      { id: "Cadangan designated port", en: "Backup for the designated port" },
+                      { id: "Discarding", en: "Discarding" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Prioritas, edge port, dan proteksi", en: "Priority, edge ports, and protection" },
+                  code: [
+                    "admin@SW1# set protocols rstp bridge-priority 4k",
+                    "admin@SW1# set protocols rstp interface ge-0/0/10 edge",
+                    "admin@SW1# set protocols rstp bpdu-block-on-edge",
+                    "admin@SW1# set protocols rstp interface ge-0/0/20 no-root-port",
+                    "admin@SW2# set protocols rstp interface ge-0/0/1 bpdu-timeout-action block",
+                  ].join('\n'),
+                },
+                {
+                  type: "table",
+                  caption: { id: "Proteksi spanning tree", en: "Spanning tree protection" },
+                  head: [
+                    { id: "Fitur", en: "Feature" },
+                    { id: "Perintah", en: "Command" },
+                    { id: "Padanan Cisco", en: "Cisco equivalent" },
+                  ],
+                  rows: [
+                    [
+                      { id: "BPDU protection", en: "BPDU protection" },
+                      { id: "`bpdu-block-on-edge`", en: "`bpdu-block-on-edge`" },
+                      { id: "BPDU guard", en: "BPDU guard" },
+                    ],
+                    [
+                      { id: "Root protection", en: "Root protection" },
+                      { id: "`no-root-port`", en: "`no-root-port`" },
+                      { id: "Root guard", en: "Root guard" },
+                    ],
+                    [
+                      { id: "Loop protection", en: "Loop protection" },
+                      { id: "`bpdu-timeout-action block`", en: "`bpdu-timeout-action block`" },
+                      { id: "Loop guard", en: "Loop guard" },
+                    ],
+                  ],
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Port yang diblokir BPDU protection dipulihkan dengan `clear error bpdu interface ge-0/0/10`, atau otomatis dengan `disable-timeout`.",
+                      en: "A port blocked by BPDU protection is restored with `clear error bpdu interface ge-0/0/10`, or automatically with `disable-timeout`.",
+                    },
+                    {
+                      id: "Root protection dan loop protection tidak dipakai bersamaan di satu port.",
+                      en: "Root protection and loop protection are not used together on one port.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Keamanan port", en: "Port security" },
+              blocks: [
+                {
+                  type: "table",
+                  caption: { id: "Fitur keamanan Layer 2", en: "Layer 2 security features" },
+                  head: [
+                    { id: "Fitur", en: "Feature" },
+                    { id: "Mencegah", en: "Prevents" },
+                  ],
+                  rows: [
+                    [
+                      { id: "DHCP snooping", en: "DHCP snooping" },
+                      { id: "Server DHCP palsu", en: "Rogue DHCP servers" },
+                    ],
+                    [
+                      { id: "Dynamic ARP Inspection", en: "Dynamic ARP Inspection" },
+                      { id: "ARP spoofing", en: "ARP spoofing" },
+                    ],
+                    [
+                      { id: "IP source guard", en: "IP source guard" },
+                      { id: "Alamat IP sumber palsu", en: "Spoofed source IP addresses" },
+                    ],
+                    [
+                      { id: "MAC limiting", en: "MAC limiting" },
+                      { id: "Banjir alamat MAC", en: "MAC address flooding" },
+                    ],
+                    [
+                      { id: "Storm control", en: "Storm control" },
+                      { id: "Broadcast storm", en: "Broadcast storm" },
+                    ],
+                    [
+                      { id: "MACsec", en: "MACsec" },
+                      { id: "Penyadapan di kabel", en: "Wiretapping on the cable" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: {
+                    id: "Snooping, DAI, source guard, MAC limit, dan storm control",
+                    en: "Snooping, DAI, source guard, MAC limit, and storm control",
+                  },
+                  code: [
+                    "admin@SW1# set vlans STAF forwarding-options dhcp-security arp-inspection",
+                    "admin@SW1# set vlans STAF forwarding-options dhcp-security ip-source-guard",
+                    "admin@SW1# set switch-options interface ge-0/0/10.0 interface-mac-limit 2",
+                    "admin@SW1# set switch-options interface ge-0/0/10.0 interface-mac-limit packet-action drop",
+                    "admin@SW1# set forwarding-options storm-control-profiles SC-1 all bandwidth-level 10000",
+                    "admin@SW1# set interfaces ge-0/0/10 unit 0 family ethernet-switching storm-control SC-1",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Mengaktifkan salah satu fitur di `dhcp-security` juga menyalakan DHCP snooping di VLAN itu. Access port dianggap **untrusted** dan trunk **trusted** secara default. Jadi server DHCP yang terpasang di access port harus ditandai trusted.",
+                    en: "Turning on any feature under `dhcp-security` also enables DHCP snooping on that VLAN. By default, access ports are **untrusted** and trunks are **trusted**. A DHCP server on an access port must therefore be marked trusted.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**MACsec** (IEEE 802.1AE) mengenkripsi link antar dua perangkat yang terhubung langsung. Kedua sisi memakai kunci yang sama (CAK dan CKN). Dukungannya tergantung model dan lisensi.",
+                    en: "**MACsec** (IEEE 802.1AE) encrypts the link between two directly connected devices. Both ends share the same keys (CAK and CKN). Support depends on the model and license.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Filter Layer 2** ditulis di `family ethernet-switching`. Trafik masuk diperiksa berurutan: filter port, filter VLAN, lalu filter router di IRB. Trafik keluar diperiksa dengan urutan sebaliknya.",
+                    en: "**Layer 2 filters** are written under `family ethernet-switching`. Incoming traffic is checked in this order: port filter, VLAN filter, then the router filter on the IRB. Outgoing traffic is checked in reverse.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Filter port untuk memblokir Telnet", en: "A port filter that blocks Telnet" },
+                  code: [
+                    "admin@SW1# set firewall family ethernet-switching filter BLOK-TELNET term 1 from ip-protocol tcp",
+                    "admin@SW1# set firewall family ethernet-switching filter BLOK-TELNET term 1 from destination-port 23",
+                    "admin@SW1# set firewall family ethernet-switching filter BLOK-TELNET term 1 then discard",
+                    "admin@SW1# set firewall family ethernet-switching filter BLOK-TELNET term 2 then accept",
+                    "admin@SW1# set interfaces ge-0/0/10 unit 0 family ethernet-switching filter input BLOK-TELNET",
+                  ].join('\n'),
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show vlans",
+              note: {
+                id: "VLAN, tag, dan port anggotanya. Tanda `*` berarti port aktif.",
+                en: "VLANs, tags, and member ports. A `*` means the port is active.",
+              },
+            },
+            {
+              cmd: "show ethernet-switching table",
+              note: { id: "Tabel MAC per VLAN.", en: "The MAC table per VLAN." },
+            },
+            {
+              cmd: "show ethernet-switching interface ge-0/0/0",
+              note: {
+                id: "Mode port, VLAN yang dibawa, dan status blokir.",
+                en: "Port mode, VLANs carried, and blocking state.",
+              },
+            },
+            {
+              cmd: "show spanning-tree bridge",
+              note: { id: "Root bridge dan cost menuju root.", en: "The root bridge and the cost to reach it." },
+            },
+            {
+              cmd: "show spanning-tree interface",
+              note: { id: "Peran dan status setiap port.", en: "Role and state of each port." },
+            },
+            {
+              cmd: "show dhcp-security binding",
+              note: {
+                id: "Pasangan IP, MAC, VLAN, dan port hasil snooping.",
+                en: "IP, MAC, VLAN, and port bindings learned by snooping.",
+              },
+            },
+          ],
+          takeaways: [
+            {
+              id: "Trunk Junos hanya membawa VLAN yang Anda tulis.",
+              en: "A Junos trunk carries only the VLANs you list.",
+            },
+            {
+              id: "IRB harus dihubungkan ke VLAN dengan `l3-interface`.",
+              en: "An IRB must be bound to a VLAN with `l3-interface`.",
+            },
+            {
+              id: "RSTP aktif secara default; atur root bridge dengan sengaja.",
+              en: "RSTP is on by default; choose the root bridge on purpose.",
+            },
+            { id: "Edge port sebaiknya memakai BPDU protection.", en: "Edge ports should use BPDU protection." },
+            {
+              id: "DAI dan IP source guard bergantung pada data DHCP snooping.",
+              en: "DAI and IP source guard depend on DHCP snooping data.",
+            },
+          ],
+          lab: {
+            title: {
+              id: "Dua switch EX dengan IRB, RSTP, dan DHCP snooping",
+              en: "Two EX switches with IRB, RSTP, and DHCP snooping",
+            },
+            goal: {
+              id: "SW1 adalah root bridge dan gateway semua VLAN. SW2 adalah switch akses yang memeriksa DHCP, ARP, dan alamat sumber. Server DHCP berada di VLAN STAF pada SW1.",
+              en: "SW1 is the root bridge and the gateway for all VLANs. SW2 is the access switch that checks DHCP, ARP, and source addresses. The DHCP server sits in VLAN STAF on SW1.",
+            },
+            topology: {
+              height: 360,
+              nodes: [
+                {
+                  name: "DHCP",
+                  type: "server",
+                  x: 130,
+                  y: 80,
+                  notes: ["172.22.10.5/24"],
+                },
+                {
+                  name: "SW1",
+                  type: "switch",
+                  x: 450,
+                  y: 80,
+                  notes: ["irb.10: 172.22.10.1", "irb.20: 172.22.20.1"],
+                },
+                {
+                  name: "SW2",
+                  type: "switch",
+                  x: 450,
+                  y: 215,
+                  notes: [],
+                },
+                {
+                  name: "PC1",
+                  type: "pc",
+                  x: 240,
+                  y: 310,
+                  notes: ["STAF"],
+                },
+                {
+                  name: "PC2",
+                  type: "pc",
+                  x: 660,
+                  y: 310,
+                  notes: ["TAMU"],
+                },
+              ],
+              links: [
+                {
+                  a: "DHCP",
+                  b: "SW1",
+                  bPort: "ge-0/0/5",
+                  net: "VLAN 10",
+                },
+                {
+                  a: "SW1",
+                  b: "SW2",
+                  aPort: "ge-0/0/0",
+                  bPort: "ge-0/0/0",
+                  net: "Trunk",
+                },
+                {
+                  a: "SW2",
+                  b: "PC1",
+                  aPort: "ge-0/0/10",
+                  net: "VLAN 10",
+                },
+                {
+                  a: "SW2",
+                  b: "PC2",
+                  aPort: "ge-0/0/20",
+                  net: "VLAN 20",
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "SW1",
+                code: [
+                  "set system host-name SW1",
+                  "set system services ssh root-login deny",
+                  "set vlans STAF vlan-id 10",
+                  "set vlans STAF l3-interface irb.10",
+                  "set vlans TAMU vlan-id 20",
+                  "set vlans TAMU l3-interface irb.20",
+                  "set vlans NATIVE vlan-id 99",
+                  "set interfaces irb unit 10 family inet address 172.22.10.1/24",
+                  "set interfaces irb unit 20 family inet address 172.22.20.1/24",
+                  "#",
+                  "set interfaces ge-0/0/0 description \"To SW2\"",
+                  "set interfaces ge-0/0/0 native-vlan-id 99",
+                  "set interfaces ge-0/0/0 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ge-0/0/0 unit 0 family ethernet-switching vlan members [ STAF TAMU NATIVE ]",
+                  "set interfaces ge-0/0/5 description \"DHCP server\"",
+                  "set interfaces ge-0/0/5 unit 0 family ethernet-switching interface-mode access",
+                  "set interfaces ge-0/0/5 unit 0 family ethernet-switching vlan members STAF",
+                  "#",
+                  "set protocols rstp bridge-priority 4k",
+                  "set protocols rstp interface ge-0/0/0",
+                  "set protocols rstp interface ge-0/0/5 edge",
+                  "set protocols rstp bpdu-block-on-edge",
+                ].join('\n'),
+              },
+              {
+                device: "SW2",
+                code: [
+                  "set system host-name SW2",
+                  "set system services ssh root-login deny",
+                  "set vlans STAF vlan-id 10",
+                  "set vlans STAF forwarding-options dhcp-security arp-inspection",
+                  "set vlans STAF forwarding-options dhcp-security ip-source-guard",
+                  "set vlans TAMU vlan-id 20",
+                  "set vlans NATIVE vlan-id 99",
+                  "#",
+                  "set interfaces ge-0/0/0 description \"To SW1\"",
+                  "set interfaces ge-0/0/0 native-vlan-id 99",
+                  "set interfaces ge-0/0/0 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ge-0/0/0 unit 0 family ethernet-switching vlan members [ STAF TAMU NATIVE ]",
+                  "set interfaces ge-0/0/10 unit 0 family ethernet-switching interface-mode access",
+                  "set interfaces ge-0/0/10 unit 0 family ethernet-switching vlan members STAF",
+                  "set interfaces ge-0/0/10 unit 0 family ethernet-switching storm-control SC-1",
+                  "set interfaces ge-0/0/20 unit 0 family ethernet-switching interface-mode access",
+                  "set interfaces ge-0/0/20 unit 0 family ethernet-switching vlan members TAMU",
+                  "set interfaces ge-0/0/20 unit 0 family ethernet-switching storm-control SC-1",
+                  "#",
+                  "set forwarding-options storm-control-profiles SC-1 all bandwidth-level 10000",
+                  "set switch-options interface ge-0/0/10.0 interface-mac-limit 2",
+                  "set switch-options interface ge-0/0/10.0 interface-mac-limit packet-action drop",
+                  "#",
+                  "set protocols rstp bridge-priority 32k",
+                  "set protocols rstp interface ge-0/0/0",
+                  "set protocols rstp interface ge-0/0/10 edge",
+                  "set protocols rstp interface ge-0/0/20 edge",
+                  "set protocols rstp bpdu-block-on-edge",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show spanning-tree bridge` di SW2 menampilkan SW1 sebagai root dengan prioritas 4096.",
+                en: "`show spanning-tree bridge` on SW2 shows SW1 as the root with priority 4096.",
+              },
+              {
+                id: "PC1 mendapat alamat dari server DHCP, dan `show dhcp-security binding` di SW2 mencatatnya.",
+                en: "PC1 gets an address from the DHCP server, and `show dhcp-security binding` on SW2 records it.",
+              },
+              { id: "PC1 (VLAN 10) bisa ping gateway 172.22.20.1.", en: "PC1 (VLAN 10) can ping the gateway 172.22.20.1." },
+              {
+                id: "Ganti alamat PC1 secara manual ke 172.22.10.77. Trafiknya dibuang karena tidak ada binding.",
+                en: "Change PC1's address to 172.22.10.77 by hand. Its traffic is dropped because there is no binding.",
+              },
+              {
+                id: "Hapus TAMU dari `vlan members` di trunk SW2. PC2 kehilangan gateway. Kembalikan setelahnya.",
+                en: "Remove TAMU from the trunk's `vlan members` on SW2. PC2 loses its gateway. Restore it afterwards.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: {
+                id: "VLAN 30 baru dibuat di dua switch, tetapi tidak lewat trunk. Apa penyebab paling mungkin?",
+                en: "VLAN 30 was just created on two switches, but it does not cross the trunk. What is the most likely cause?",
+              },
+              options: [
+                { id: "`native-vlan-id` di kedua switch harus 30", en: "`native-vlan-id` must be 30 on both switches" },
+                { id: "VLAN 30 belum masuk `vlan members` di trunk", en: "VLAN 30 is not in the trunk's `vlan members`" },
+                { id: "Trunk harus di-reboot", en: "The trunk needs a reboot" },
+                { id: "RSTP belum diaktifkan", en: "RSTP is not enabled" },
+              ],
+              answer: 1,
+              why: {
+                id: "Trunk Junos tidak otomatis membawa semua VLAN.",
+                en: "A Junos trunk does not carry all VLANs automatically.",
+              },
+            },
+            {
+              q: {
+                id: "Interface `irb.10` sudah punya alamat, tetapi host VLAN 10 tidak bisa ping gateway. Perintah apa yang kurang?",
+                en: "`irb.10` has an address, but hosts in VLAN 10 cannot ping the gateway. Which command is missing?",
+              },
+              options: [
+                { id: "`set interfaces irb unit 10 vlan-tagging`", en: "`set interfaces irb unit 10 vlan-tagging`" },
+                { id: "`set vlans STAF l3-interface irb.10`", en: "`set vlans STAF l3-interface irb.10`" },
+                { id: "`set interfaces ge-0/0/10 native-vlan-id 10`", en: "`set interfaces ge-0/0/10 native-vlan-id 10`" },
+                { id: "`set protocols rstp interface irb.10`", en: "`set protocols rstp interface irb.10`" },
+              ],
+              answer: 1,
+              why: {
+                id: "Tanpa `l3-interface`, IRB tidak terhubung ke VLAN mana pun.",
+                en: "Without `l3-interface`, the IRB belongs to no VLAN.",
+              },
+            },
+            {
+              q: {
+                id: "Apa padanan Cisco untuk `family ethernet-switching`?",
+                en: "What is the Cisco equivalent of `family ethernet-switching`?",
+              },
+              options: [
+                { id: "`switchport`", en: "`switchport`" },
+                { id: "`spanning-tree`", en: "`spanning-tree`" },
+                { id: "`channel-group`", en: "`channel-group`" },
+                { id: "`ip routing`", en: "`ip routing`" },
+              ],
+              answer: 0,
+              why: { id: "Family ini menjadikan port sebagai port Layer 2.", en: "This family makes the port a Layer 2 port." },
+            },
+            {
+              q: {
+                id: "Protocol spanning tree mana yang aktif secara default di switch EX?",
+                en: "Which spanning tree protocol runs by default on EX switches?",
+              },
+              options: [
+                { id: "PVST+", en: "PVST+" },
+                { id: "RSTP", en: "RSTP" },
+                { id: "MSTP", en: "MSTP" },
+                { id: "VSTP", en: "VSTP" },
+              ],
+              answer: 1,
+              why: {
+                id: "RSTP adalah default. MSTP dan VSTP harus dikonfigurasi sendiri.",
+                en: "RSTP is the default. MSTP and VSTP must be configured.",
+              },
+            },
+            {
+              q: {
+                id: "Perintah mana yang membuat SW1 lebih mungkin menjadi root bridge?",
+                en: "Which command makes SW1 more likely to become the root bridge?",
+              },
+              options: [
+                { id: "`set protocols rstp bridge-priority 4k`", en: "`set protocols rstp bridge-priority 4k`" },
+                { id: "`set protocols rstp bridge-priority 60k`", en: "`set protocols rstp bridge-priority 60k`" },
+                { id: "`set protocols rstp disable`", en: "`set protocols rstp disable`" },
+                { id: "`set protocols rstp interface all edge`", en: "`set protocols rstp interface all edge`" },
+              ],
+              answer: 0,
+              why: {
+                id: "Nilai prioritas terkecil menang. Default-nya 32k.",
+                en: "The lowest priority wins. The default is 32k.",
+              },
+            },
+            {
+              q: {
+                id: "User memasang switch pribadi di edge port, dan port langsung terblokir. Fitur mana yang bekerja?",
+                en: "A user plugs a personal switch into an edge port, and the port is blocked at once. Which feature acted?",
+              },
+              options: [
+                { id: "MAC limiting", en: "MAC limiting" },
+                { id: "BPDU protection", en: "BPDU protection" },
+                { id: "Storm control", en: "Storm control" },
+                { id: "Root protection", en: "Root protection" },
+              ],
+              answer: 1,
+              why: {
+                id: "`bpdu-block-on-edge` memblokir edge port yang menerima BPDU.",
+                en: "`bpdu-block-on-edge` blocks an edge port that receives a BPDU.",
+              },
+            },
+            {
+              q: {
+                id: "Bagaimana memulihkan port yang diblokir BPDU protection secara manual?",
+                en: "How do you manually restore a port blocked by BPDU protection?",
+              },
+              options: [
+                { id: "`clear error bpdu interface ge-0/0/10`", en: "`clear error bpdu interface ge-0/0/10`" },
+                { id: "`set interfaces ge-0/0/10 enable`", en: "`set interfaces ge-0/0/10 enable`" },
+                { id: "`clear spanning-tree statistics`", en: "`clear spanning-tree statistics`" },
+                { id: "`restart ethernet-switching`", en: "`restart ethernet-switching`" },
+              ],
+              answer: 0,
+              why: {
+                id: "Cabut dulu switch penyebabnya, atau port akan terblokir lagi.",
+                en: "Remove the offending switch first, or the port will be blocked again.",
+              },
+            },
+            {
+              q: {
+                id: "`no-root-port` dipasang di port menuju switch pelanggan. Apa tujuannya?",
+                en: "`no-root-port` is set on a port facing a customer switch. What is the goal?",
+              },
+              options: [
+                { id: "Membatasi jumlah MAC", en: "Limiting the number of MAC addresses" },
+                { id: "Mempercepat port pelanggan menjadi forwarding", en: "Making the customer port forward faster" },
+                { id: "Mematikan spanning tree di port itu", en: "Turning off spanning tree on that port" },
+                {
+                  id: "Mencegah switch pelanggan menjadi root bridge",
+                  en: "Keeping the customer switch from becoming the root bridge",
+                },
+              ],
+              answer: 3,
+              why: {
+                id: "Jika BPDU yang lebih baik datang, port diblokir sampai BPDU itu berhenti.",
+                en: "If superior BPDUs arrive, the port blocks until they stop.",
+              },
+            },
+            {
+              q: {
+                id: "Fitur mana yang memakai data DHCP snooping untuk memeriksa paket ARP?",
+                en: "Which feature uses DHCP snooping data to check ARP packets?",
+              },
+              options: [
+                { id: "Loop protection", en: "Loop protection" },
+                { id: "MACsec", en: "MACsec" },
+                { id: "Storm control", en: "Storm control" },
+                { id: "Dynamic ARP Inspection", en: "Dynamic ARP Inspection" },
+              ],
+              answer: 3,
+              why: {
+                id: "DAI membandingkan IP dan MAC di paket ARP dengan binding hasil snooping.",
+                en: "DAI compares the IP and MAC in an ARP packet with the snooping bindings.",
+              },
+            },
+            {
+              q: {
+                id: "Server DHCP resmi dipasang di access port, dan klien tidak mendapat alamat setelah snooping aktif. Apa solusinya?",
+                en: "The legitimate DHCP server is on an access port, and clients get no address once snooping is on. What is the fix?",
+              },
+              options: [
+                { id: "Jadikan semua port klien trusted", en: "Make all client ports trusted" },
+                { id: "Matikan RSTP di port server DHCP", en: "Turn off RSTP on the DHCP server's port" },
+                { id: "Tandai port server sebagai trusted", en: "Mark the server's port as trusted" },
+                { id: "Naikkan MAC limit", en: "Raise the MAC limit" },
+              ],
+              answer: 2,
+              why: {
+                id: "Access port bersifat untrusted secara default, sehingga jawaban DHCP dari sana dibuang.",
+                en: "Access ports are untrusted by default, so DHCP replies from them are dropped.",
+              },
+            },
+            {
+              q: {
+                id: "Urutan filter untuk trafik masuk yang akan di-routing adalah...",
+                en: "In which order are filters applied to incoming traffic that will be routed?",
+              },
+              options: [
+                { id: "Router, VLAN, lalu port", en: "Router, VLAN, then port" },
+                { id: "Hanya filter port yang diperiksa", en: "Only the port filter is checked" },
+                { id: "Port, VLAN, lalu router", en: "Port, VLAN, then router" },
+                { id: "VLAN, router, lalu port", en: "VLAN, router, then port" },
+              ],
+              answer: 2,
+              why: { id: "Untuk trafik keluar, urutannya dibalik.", en: "For outgoing traffic, the order is reversed." },
+            },
+            {
+              q: {
+                id: "Peran port RSTP mana yang menjadi cadangan untuk root port?",
+                en: "Which RSTP port role backs up the root port?",
+              },
+              options: [
+                { id: "Edge", en: "Edge" },
+                { id: "Alternate", en: "Alternate" },
+                { id: "Backup", en: "Backup" },
+                { id: "Designated", en: "Designated" },
+              ],
+              answer: 1,
+              why: {
+                id: "Alternate port punya jalur lain ke root bridge dan mengambil alih dengan cepat.",
+                en: "An alternate port has another path to the root bridge and takes over quickly.",
+              },
+            },
+            {
+              q: { id: "Apa yang dienkripsi oleh MACsec?", en: "What does MACsec encrypt?" },
+              options: [
+                { id: "Password di file konfigurasi", en: "Passwords in the configuration file" },
+                { id: "Trafik dari host ke host melewati internet", en: "Host-to-host traffic across the internet" },
+                {
+                  id: "Trafik di link antar perangkat yang terhubung langsung",
+                  en: "Traffic on the link between directly connected devices",
+                },
+                { id: "Hanya paket routing protocol", en: "Only routing protocol packets" },
+              ],
+              answer: 2,
+              why: { id: "MACsec bekerja di Layer 2, per link.", en: "MACsec works at Layer 2, link by link." },
+            },
+            {
+              q: {
+                id: "Perintah mana yang menampilkan alamat MAC yang dipelajari switch EX?",
+                en: "Which command shows the MAC addresses an EX switch has learned?",
+              },
+              options: [
+                { id: "`show route forwarding-table`", en: "`show route forwarding-table`" },
+                { id: "`show interfaces terse`", en: "`show interfaces terse`" },
+                { id: "`show ethernet-switching table`", en: "`show ethernet-switching table`" },
+                { id: "`show arp`", en: "`show arp`" },
+              ],
+              answer: 2,
+              why: {
+                id: "Tabel itu berisi VLAN, MAC, dan port. `show arp` menampilkan pasangan IP dan MAC.",
+                en: "The table lists VLAN, MAC, and port. `show arp` shows IP and MAC pairs.",
+              },
+            },
+            {
+              q: {
+                id: "`interface-mac-limit 2` dengan `packet-action drop` terpasang. Apa yang terjadi pada perangkat ketiga?",
+                en: "`interface-mac-limit 2` with `packet-action drop` is set. What happens to a third device?",
+              },
+              options: [
+                { id: "Port dimatikan sampai di-commit ulang", en: "The port is shut down until the next commit" },
+                { id: "Perangkat pertama dikeluarkan", en: "The first device is removed" },
+                { id: "VLAN dipindahkan", en: "The VLAN is changed" },
+                { id: "Paketnya dibuang, port tetap aktif", en: "Its packets are dropped and the port stays up" },
+              ],
+              answer: 3,
+              why: {
+                id: "Pilihan `shutdown` tersedia jika Anda ingin port dinonaktifkan.",
+                en: "The `shutdown` option exists if you want the port disabled.",
+              },
+            },
+            {
+              q: {
+                id: "Protocol mana di Junos yang kompatibel dengan PVST+ milik Cisco?",
+                en: "Which Junos protocol is compatible with Cisco's PVST+?",
+              },
+              options: [
+                { id: "RSTP", en: "RSTP" },
+                { id: "LACP", en: "LACP" },
+                { id: "MSTP", en: "MSTP" },
+                { id: "VSTP", en: "VSTP" },
+              ],
+              answer: 3,
+              why: {
+                id: "VSTP menjalankan satu instance spanning tree per VLAN.",
+                en: "VSTP runs one spanning tree instance per VLAN.",
+              },
+            },
+            {
+              q: {
+                id: "Frame tanpa tag tiba di trunk dengan `native-vlan-id 99`. VLAN mana yang menerimanya?",
+                en: "An untagged frame arrives on a trunk with `native-vlan-id 99`. Which VLAN gets it?",
+              },
+              options: [
+                { id: "VLAN 99", en: "VLAN 99" },
+                { id: "VLAN 1", en: "VLAN 1" },
+                { id: "Semua VLAN di trunk", en: "Every VLAN on the trunk" },
+                { id: "Tidak ada, frame selalu dibuang", en: "None, the frame is always dropped" },
+              ],
+              answer: 0,
+              why: {
+                id: "Native VLAN menampung frame tanpa tag. Kedua ujung trunk harus memakai nilai yang sama.",
+                en: "The native VLAN takes untagged frames. Both ends of the trunk must use the same value.",
+              },
+            },
+            {
+              q: {
+                id: "Mengapa loop protection dipasang di alternate port?",
+                en: "Why is loop protection set on an alternate port?",
+              },
+              options: [
+                { id: "Agar BPDU tidak dikirim", en: "So no BPDUs are sent" },
+                { id: "Agar port menerima lebih banyak VLAN", en: "So the port accepts more VLANs" },
+                { id: "Agar port menjadi root lebih cepat", en: "So the port becomes root faster" },
+                {
+                  id: "Agar port tidak forwarding saat BPDU berhenti datang",
+                  en: "So the port does not start forwarding when BPDUs stop arriving",
+                },
+              ],
+              answer: 3,
+              why: {
+                id: "Link satu arah membuat BPDU hilang. Tanpa proteksi, port bisa forwarding dan menimbulkan loop.",
+                en: "A unidirectional link stops BPDUs. Without protection, the port could forward and create a loop.",
+              },
+            },
+            {
+              q: {
+                id: "Interface `irb.20` berstatus down. VLAN dan alamatnya benar. Apa yang perlu diperiksa?",
+                en: "`irb.20` is down. Its VLAN and address are right. What should you check?",
+              },
+              options: [
+                { id: "Apakah ada port aktif di VLAN 20", en: "Whether VLAN 20 has an active port" },
+                { id: "Apakah NTP sinkron", en: "Whether NTP is synchronized" },
+                { id: "Apakah OSPF berjalan", en: "Whether OSPF is running" },
+                { id: "Apakah MAC limit di VLAN 20 cukup besar", en: "Whether the MAC limit in VLAN 20 is high enough" },
+              ],
+              answer: 0,
+              why: {
+                id: "IRB butuh minimal satu port yang menyala di VLAN tersebut.",
+                en: "An IRB needs at least one port up in its VLAN.",
+              },
+            },
+            {
+              q: {
+                id: "Switch EX lama memakai `port-mode` dan interface `vlan`. Apa artinya?",
+                en: "An older EX switch uses `port-mode` and the `vlan` interface. What does that tell you?",
+              },
+              options: [
+                { id: "Konfigurasinya rusak", en: "Its configuration is corrupt" },
+                { id: "Switch itu tidak mendukung trunk", en: "The switch does not support trunks" },
+                { id: "Switch itu tidak memakai ELS", en: "The switch does not use ELS" },
+                { id: "Switch itu menjalankan IOS", en: "The switch runs IOS" },
+              ],
+              answer: 2,
+              why: {
+                id: "Fungsinya sama, tetapi nama perintahnya berbeda dengan ELS.",
+                en: "The functions are the same, but the command names differ from ELS.",
+              },
+            },
+          ],
+        },
+        {
+          id: "juniper-5",
+          title: { id: "OSPF dan IS-IS di Junos", en: "OSPF and IS-IS on Junos" },
+          summary: {
+            id: "Konfigurasi OSPF dan IS-IS di Junos, area dan level, metric, kebijakan rute, autentikasi, BFD, serta cara mencari penyebab adjacency gagal.",
+            en: "Configuring OSPF and IS-IS on Junos, areas and levels, metrics, route policies, authentication, BFD, and how to find out why an adjacency fails.",
+          },
+          sections: [
+            {
+              title: { id: "OSPF di Junos", en: "OSPF on Junos" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Konsep OSPF sama di semua vendor. Teorinya ada di CCNA Chapter 3 dan CCNP Chapter 3. Chapter ini fokus pada cara Junos mengaturnya. Di Junos, OSPF diaktifkan **per interface di dalam area**, tanpa perintah `network` dan wildcard mask.",
+                    en: "OSPF concepts are the same for every vendor. The theory is in CCNA Chapter 3 and CCNP Chapter 3. This chapter covers how Junos does it. On Junos, you enable OSPF **per interface inside an area**, without a `network` command or wildcard mask.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "OSPF multi-area", en: "Multi-area OSPF" },
+                  code: [
+                    "admin@R2# set routing-options router-id 10.255.5.2",
+                    "admin@R2# set protocols ospf reference-bandwidth 100g",
+                    "admin@R2# set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                    "admin@R2# set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p",
+                    "admin@R2# set protocols ospf area 0.0.0.1 interface ge-0/0/1.0 interface-type p2p",
+                    "admin@R2# set protocols ospf area 0.0.0.1 area-range 172.23.0.0/22",
+                  ].join('\n'),
+                },
+                {
+                  type: "table",
+                  caption: { id: "Nilai default OSPF", en: "OSPF defaults" },
+                  head: [
+                    { id: "Pengaturan", en: "Setting" },
+                    { id: "Junos", en: "Junos" },
+                    { id: "Cisco IOS XE", en: "Cisco IOS XE" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Hello / dead (Ethernet)", en: "Hello / dead (Ethernet)" },
+                      { id: "10 / 40 detik", en: "10 / 40 seconds" },
+                      { id: "10 / 40 detik", en: "10 / 40 seconds" },
+                    ],
+                    [
+                      { id: "Prioritas DR", en: "DR priority" },
+                      { id: "128", en: "128" },
+                      { id: "1", en: "1" },
+                    ],
+                    [
+                      { id: "Reference bandwidth", en: "Reference bandwidth" },
+                      { id: "100 Mbps", en: "100 Mbps" },
+                      { id: "100 Mbps", en: "100 Mbps" },
+                    ],
+                    [
+                      { id: "Preference internal", en: "Preference internal" },
+                      { id: "10", en: "10" },
+                      { id: "110", en: "110" },
+                    ],
+                    [
+                      { id: "Preference external", en: "Preference external" },
+                      { id: "150", en: "150" },
+                      { id: "110", en: "110" },
+                    ],
+                  ],
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Dengan reference bandwidth default, semua link 100 Mbps ke atas bernilai 1. Naikkan nilainya di **semua** router.",
+                      en: "With the default reference bandwidth, every link of 100 Mbps or more costs 1. Raise the value on **all** routers.",
+                    },
+                    {
+                      id: "`interface-type p2p` melewati pemilihan DR dan BDR di link antar dua router. Kedua sisi harus sama.",
+                      en: "`interface-type p2p` skips the DR and BDR election on a link between two routers. Both sides must match.",
+                    },
+                    {
+                      id: "Junos memakai alamat `lo0` sebagai router ID jika Anda tidak menulisnya. Lebih aman ditulis sendiri.",
+                      en: "Junos uses the `lo0` address as the router ID if you do not set one. Setting it yourself is safer.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Area dan kebijakan OSPF", en: "OSPF areas and policies" },
+              blocks: [
+                {
+                  type: "table",
+                  caption: { id: "Tipe area di Junos", en: "Area types on Junos" },
+                  head: [
+                    { id: "Area", en: "Area" },
+                    { id: "Konfigurasi", en: "Configuration" },
+                    { id: "LSA yang dihilangkan", en: "LSAs removed" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Stub", en: "Stub" },
+                      { id: "`area 1 stub`", en: "`area 1 stub`" },
+                      { id: "Type 4 dan 5", en: "Types 4 and 5" },
+                    ],
+                    [
+                      { id: "Totally stubby", en: "Totally stubby" },
+                      { id: "`area 1 stub no-summaries`", en: "`area 1 stub no-summaries`" },
+                      { id: "Type 3, 4, dan 5", en: "Types 3, 4, and 5" },
+                    ],
+                    [
+                      { id: "NSSA", en: "NSSA" },
+                      { id: "`area 1 nssa`", en: "`area 1 nssa`" },
+                      { id: "Type 4 dan 5, external memakai Type 7", en: "Types 4 and 5; externals use Type 7" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Di Junos, ABR tidak otomatis mengirim default route ke area stub atau NSSA. Tambahkan `default-metric` di ABR.",
+                    en: "On Junos, the ABR does not automatically send a default route into a stub or NSSA area. Add `default-metric` on the ABR.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "NSSA dengan default route", en: "An NSSA with a default route" },
+                  code: [
+                    "admin@R2# set protocols ospf area 0.0.0.1 nssa default-lsa default-metric 10",
+                    "admin@R2# set protocols ospf area 0.0.0.1 nssa no-summaries",
+                    "admin@R1# set protocols ospf area 0.0.0.1 nssa",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "**Export policy** memasukkan rute dari sumber lain ke OSPF sebagai external. Default-nya tipe E2.",
+                      en: "An **export policy** brings routes from other sources into OSPF as externals. The default type is E2.",
+                    },
+                    {
+                      id: "**Import policy** OSPF hanya bisa menahan rute **external** agar tidak masuk tabel routing. LSA tetap disebarkan ke router lain.",
+                      en: "An OSPF **import policy** can only keep **external** routes out of the routing table. The LSAs are still flooded to other routers.",
+                    },
+                    {
+                      id: "**OSPFv3** memakai `protocols ospf3`. Dengan **realm** `ipv4-unicast`, OSPFv3 juga bisa membawa rute IPv4.",
+                      en: "**OSPFv3** uses `protocols ospf3`. With the `ipv4-unicast` **realm**, OSPFv3 can carry IPv4 routes too.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "IS-IS di Junos", en: "IS-IS on Junos" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Teori IS-IS ada di CCNP Chapter 8. Di Junos ada tiga syarat: `family iso` di setiap interface yang ikut, alamat **NET** di `lo0`, dan interface itu terdaftar di `protocols isis`.",
+                    en: "IS-IS theory is in CCNP Chapter 8. Junos has three requirements: `family iso` on each participating interface, a **NET** address on `lo0`, and the interface listed under `protocols isis`.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "IS-IS Level 2", en: "Level 2 IS-IS" },
+                  code: [
+                    "admin@R3# set interfaces lo0 unit 0 family iso address 49.0002.0102.5500.5003.00",
+                    "admin@R3# set interfaces ge-0/0/0 unit 0 family iso",
+                    "admin@R3# set protocols isis interface ge-0/0/0.0 point-to-point",
+                    "admin@R3# set protocols isis interface ge-0/0/0.0 level 1 disable",
+                    "admin@R3# set protocols isis interface lo0.0 passive",
+                    "admin@R3# set protocols isis level 2 wide-metrics-only",
+                  ].join('\n'),
+                },
+                {
+                  type: "table",
+                  caption: { id: "Nilai default IS-IS di Junos", en: "IS-IS defaults on Junos" },
+                  head: [
+                    { id: "Pengaturan", en: "Setting" },
+                    { id: "Nilai", en: "Value" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Level per interface", en: "Level per interface" },
+                      { id: "1 dan 2", en: "1 and 2" },
+                    ],
+                    [
+                      { id: "Metric", en: "Metric" },
+                      { id: "10", en: "10" },
+                    ],
+                    [
+                      { id: "Hello / hold", en: "Hello / hold" },
+                      { id: "9 / 27 detik", en: "9 / 27 seconds" },
+                    ],
+                    [
+                      { id: "Prioritas DIS", en: "DIS priority" },
+                      { id: "64", en: "64" },
+                    ],
+                    [
+                      { id: "Preference L1 / L2", en: "Preference L1 / L2" },
+                      { id: "15 / 18", en: "15 / 18" },
+                    ],
+                  ],
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Metric lama (narrow) dibatasi 63 per interface. `wide-metrics-only` memakai metric besar saja.",
+                      en: "Old (narrow) metrics are capped at 63 per interface. `wide-metrics-only` uses only large metrics.",
+                    },
+                    {
+                      id: "Rute Level 1 naik ke Level 2 secara otomatis. Dari Level 2 ke Level 1 dibutuhkan policy (**route leaking**).",
+                      en: "Level 1 routes move up to Level 2 automatically. Going from Level 2 to Level 1 needs a policy (**route leaking**).",
+                    },
+                    {
+                      id: "Router Level 1 memakai default route menuju router L1/L2 terdekat yang memasang **attached bit**.",
+                      en: "A Level 1 router uses a default route to the nearest L1/L2 router that sets the **attached bit**.",
+                    },
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Route leaking dari Level 2 ke Level 1", en: "Leaking routes from Level 2 to Level 1" },
+                  code: [
+                    "admin@R2# set policy-options policy-statement L2-KE-L1 term 1 from protocol isis",
+                    "admin@R2# set policy-options policy-statement L2-KE-L1 term 1 from level 2",
+                    "admin@R2# set policy-options policy-statement L2-KE-L1 term 1 from route-filter 172.23.64.0/24 exact",
+                    "admin@R2# set policy-options policy-statement L2-KE-L1 term 1 to level 1",
+                    "admin@R2# set policy-options policy-statement L2-KE-L1 term 1 then accept",
+                    "admin@R2# set protocols isis export L2-KE-L1",
+                  ].join('\n'),
+                },
+              ],
+            },
+            {
+              title: { id: "Autentikasi, BFD, dan troubleshooting", en: "Authentication, BFD, and troubleshooting" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**BFD** mendeteksi link putus dalam ratusan milidetik, jauh lebih cepat dari dead interval. Kedua sisi harus mengaktifkannya.",
+                    en: "**BFD** detects a failed path in hundreds of milliseconds, far faster than the dead interval. Both sides must enable it.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Autentikasi MD5 dan BFD", en: "MD5 authentication and BFD" },
+                  code: [
+                    "admin@R2# set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 authentication md5 1 key KunciLab",
+                    "admin@R2# set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 bfd-liveness-detection minimum-interval 300",
+                    "admin@R2# set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 bfd-liveness-detection multiplier 3",
+                    "admin@R3# set protocols isis level 2 authentication-key KunciLab",
+                    "admin@R3# set protocols isis level 2 authentication-type md5",
+                  ].join('\n'),
+                },
+                {
+                  type: "table",
+                  caption: { id: "Status tetangga dan penyebabnya", en: "Neighbor states and causes" },
+                  head: [
+                    { id: "Gejala", en: "Symptom" },
+                    { id: "Penyebab yang sering", en: "Common cause" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Tidak ada tetangga OSPF", en: "No OSPF neighbor" },
+                      {
+                        id: "Area, timer, subnet, autentikasi, atau `passive`",
+                        en: "Area, timers, subnet, authentication, or `passive`",
+                      },
+                    ],
+                    [
+                      { id: "OSPF berhenti di ExStart", en: "OSPF stuck in ExStart" },
+                      { id: "MTU berbeda", en: "MTU mismatch" },
+                    ],
+                    [
+                      { id: "OSPF berhenti di 2Way", en: "OSPF stays in 2Way" },
+                      { id: "Normal antar DROTHER", en: "Normal between DROTHERs" },
+                    ],
+                    [
+                      { id: "Tidak ada adjacency IS-IS", en: "No IS-IS adjacency" },
+                      {
+                        id: "`family iso` hilang, level atau area L1 berbeda",
+                        en: "Missing `family iso`, or different levels or L1 areas",
+                      },
+                    ],
+                    [
+                      { id: "Rute OSPF ada, trafik lambat pindah", en: "OSPF works, failover is slow" },
+                      { id: "BFD belum aktif", en: "BFD is not enabled" },
+                    ],
+                  ],
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show ospf neighbor",
+              note: {
+                id: "Tetangga, status, prioritas, dan sisa dead time.",
+                en: "Neighbors, state, priority, and remaining dead time.",
+              },
+            },
+            {
+              cmd: "show ospf interface detail",
+              note: { id: "Area, cost, timer, dan DR per interface.", en: "Area, cost, timers, and DR per interface." },
+            },
+            {
+              cmd: "show ospf database",
+              note: {
+                id: "LSA per area. Tanda `*` berarti dibuat router ini.",
+                en: "LSAs per area. A `*` means this router created it.",
+              },
+            },
+            {
+              cmd: "show isis adjacency",
+              note: { id: "Tetangga IS-IS, level, dan statusnya.", en: "IS-IS neighbors, level, and state." },
+            },
+            {
+              cmd: "show isis database",
+              note: {
+                id: "LSP dari semua router beserta attached bit.",
+                en: "LSPs from all routers, including the attached bit.",
+              },
+            },
+            {
+              cmd: "show bfd session",
+              note: { id: "Sesi BFD dan waktu deteksinya.", en: "BFD sessions and their detection time." },
+            },
+          ],
+          takeaways: [
+            {
+              id: "OSPF dan IS-IS diaktifkan per interface, bukan per network.",
+              en: "OSPF and IS-IS are enabled per interface, not per network.",
+            },
+            { id: "IS-IS butuh `family iso` dan NET di `lo0`.", en: "IS-IS needs `family iso` and a NET on `lo0`." },
+            {
+              id: "Default route di stub dan NSSA harus diminta dengan `default-metric`.",
+              en: "Stub and NSSA default routes must be requested with `default-metric`.",
+            },
+            {
+              id: "Import policy OSPF hanya berpengaruh pada rute external.",
+              en: "An OSPF import policy only affects external routes.",
+            },
+            { id: "Preference OSPF external adalah 150, bukan 10.", en: "OSPF external preference is 150, not 10." },
+          ],
+          lab: {
+            title: { id: "OSPF NSSA dan IS-IS dengan pertukaran rute", en: "An OSPF NSSA and IS-IS with route exchange" },
+            goal: {
+              id: "R1 berada di NSSA dan hanya menerima default route. R2 meringkas LAN R1. R3 menjalankan OSPF dan IS-IS, lalu menukar rute di antara keduanya agar R1 dan R4 bisa saling mencapai.",
+              en: "R1 sits in an NSSA and receives only a default route. R2 summarizes R1's LANs. R3 runs OSPF and IS-IS and exchanges routes between them so that R1 and R4 can reach each other.",
+            },
+            topology: {
+              height: 400,
+              nodes: [
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 150,
+                  y: 95,
+                  notes: ["172.23.0.0/24", "172.23.1.0/24"],
+                },
+                {
+                  name: "R2",
+                  type: "router",
+                  x: 150,
+                  y: 310,
+                  notes: ["ABR"],
+                },
+                {
+                  name: "R3",
+                  type: "router",
+                  x: 650,
+                  y: 310,
+                  notes: ["OSPF dan IS-IS"],
+                },
+                {
+                  name: "R4",
+                  type: "router",
+                  x: 650,
+                  y: 95,
+                  notes: ["LAN 172.23.64.0/24"],
+                },
+              ],
+              links: [
+                {
+                  a: "R1",
+                  b: "R2",
+                  aPort: "ge-0/0/1",
+                  bPort: "ge-0/0/1",
+                  net: "10.5.12.0/30",
+                },
+                {
+                  a: "R2",
+                  b: "R3",
+                  aPort: "ge-0/0/0",
+                  bPort: "ge-0/0/1",
+                  net: "10.5.23.0/30",
+                },
+                {
+                  a: "R3",
+                  b: "R4",
+                  aPort: "ge-0/0/0",
+                  bPort: "ge-0/0/0",
+                  net: "10.5.34.0/30",
+                },
+              ],
+              zones: [
+                {
+                  x: 15,
+                  y: 10,
+                  w: 290,
+                  h: 235,
+                  label: { id: "OSPF area 1 (NSSA)", en: "OSPF area 1 (NSSA)" },
+                },
+                {
+                  x: 15,
+                  y: 255,
+                  w: 770,
+                  h: 135,
+                  label: { id: "OSPF area 0", en: "OSPF area 0" },
+                },
+                {
+                  x: 495,
+                  y: 10,
+                  w: 290,
+                  h: 235,
+                  label: { id: "IS-IS Level 2", en: "IS-IS Level 2" },
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "R2",
+                code: [
+                  "set system host-name R2",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.5.2/32",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.5.23.1/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.5.12.2/30",
+                  "#",
+                  "set routing-options router-id 10.255.5.2",
+                  "set protocols ospf reference-bandwidth 100g",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 authentication md5 1 key KunciLab",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 bfd-liveness-detection minimum-interval 300",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 bfd-liveness-detection multiplier 3",
+                  "set protocols ospf area 0.0.0.1 nssa default-lsa default-metric 10",
+                  "set protocols ospf area 0.0.0.1 nssa no-summaries",
+                  "set protocols ospf area 0.0.0.1 area-range 172.23.0.0/22",
+                  "set protocols ospf area 0.0.0.1 interface ge-0/0/1.0 interface-type p2p",
+                ].join('\n'),
+              },
+              {
+                device: "R1",
+                code: [
+                  "set system host-name R1",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.5.1/32",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.5.12.1/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 172.23.0.1/24",
+                  "set interfaces ge-0/0/3 unit 0 family inet address 172.23.1.1/24",
+                  "#",
+                  "set routing-options router-id 10.255.5.1",
+                  "set protocols ospf reference-bandwidth 100g",
+                  "set protocols ospf area 0.0.0.1 nssa",
+                  "set protocols ospf area 0.0.0.1 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.1 interface ge-0/0/1.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.1 interface ge-0/0/2.0 passive",
+                  "set protocols ospf area 0.0.0.1 interface ge-0/0/3.0 passive",
+                ].join('\n'),
+              },
+              {
+                device: "R3",
+                code: [
+                  "set system host-name R3",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.5.3/32",
+                  "set interfaces lo0 unit 0 family iso address 49.0002.0102.5500.5003.00",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.5.34.1/30",
+                  "set interfaces ge-0/0/0 unit 0 family iso",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.5.23.2/30",
+                  "#",
+                  "set routing-options router-id 10.255.5.3",
+                  "set protocols ospf reference-bandwidth 100g",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 authentication md5 1 key KunciLab",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 bfd-liveness-detection minimum-interval 300",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 bfd-liveness-detection multiplier 3",
+                  "set protocols ospf export ISIS-KE-OSPF",
+                  "#",
+                  "set protocols isis interface ge-0/0/0.0 point-to-point",
+                  "set protocols isis interface ge-0/0/0.0 level 1 disable",
+                  "set protocols isis interface lo0.0 passive",
+                  "set protocols isis level 2 wide-metrics-only",
+                  "set protocols isis level 2 authentication-key KunciLab",
+                  "set protocols isis level 2 authentication-type md5",
+                  "set protocols isis export OSPF-KE-ISIS",
+                  "#",
+                  "set policy-options policy-statement ISIS-KE-OSPF term 1 from protocol isis",
+                  "set policy-options policy-statement ISIS-KE-OSPF term 1 from route-filter 172.23.64.0/24 exact",
+                  "set policy-options policy-statement ISIS-KE-OSPF term 1 then accept",
+                  "set policy-options policy-statement OSPF-KE-ISIS term 1 from protocol ospf",
+                  "set policy-options policy-statement OSPF-KE-ISIS term 1 from route-filter 172.23.0.0/22 exact",
+                  "set policy-options policy-statement OSPF-KE-ISIS term 1 then accept",
+                ].join('\n'),
+              },
+              {
+                device: "R4",
+                code: [
+                  "set system host-name R4",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.5.4/32",
+                  "set interfaces lo0 unit 0 family iso address 49.0002.0102.5500.5004.00",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.5.34.2/30",
+                  "set interfaces ge-0/0/0 unit 0 family iso",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 172.23.64.1/24",
+                  "set interfaces ge-0/0/1 unit 0 family iso",
+                  "#",
+                  "set protocols isis interface ge-0/0/0.0 point-to-point",
+                  "set protocols isis interface ge-0/0/0.0 level 1 disable",
+                  "set protocols isis interface ge-0/0/1.0 passive",
+                  "set protocols isis interface lo0.0 passive",
+                  "set protocols isis level 2 wide-metrics-only",
+                  "set protocols isis level 2 authentication-key KunciLab",
+                  "set protocols isis level 2 authentication-type md5",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show ospf neighbor` di R2 menampilkan dua tetangga dengan status Full.",
+                en: "`show ospf neighbor` on R2 shows two neighbors in state Full.",
+              },
+              {
+                id: "`show route protocol ospf` di R1 menampilkan default route, tanpa rincian rute area lain.",
+                en: "`show route protocol ospf` on R1 shows a default route and no individual routes from other areas.",
+              },
+              {
+                id: "`show isis adjacency` di R3 menampilkan R4 di Level 2 dengan status Up.",
+                en: "`show isis adjacency` on R3 shows R4 at Level 2 with state Up.",
+              },
+              {
+                id: "`show route 172.23.0.0/22` di R4 menampilkan satu rute ringkas dari IS-IS.",
+                en: "`show route 172.23.0.0/22` on R4 shows one summary route from IS-IS.",
+              },
+              {
+                id: "`ping 172.23.64.1 source 172.23.0.1` dari R1 berhasil. Hapus `family iso` di ge-0/0/0 milik R4, dan adjacency IS-IS putus.",
+                en: "`ping 172.23.64.1 source 172.23.0.1` from R1 works. Remove `family iso` from R4's ge-0/0/0 and the IS-IS adjacency drops.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: {
+                id: "Bagaimana cara mengaktifkan OSPF di ge-0/0/0.0 pada area 0?",
+                en: "How do you enable OSPF on ge-0/0/0.0 in area 0?",
+              },
+              options: [
+                {
+                  id: "`set protocols ospf area 0 interface ge-0/0/0.0`",
+                  en: "`set protocols ospf area 0 interface ge-0/0/0.0`",
+                },
+                {
+                  id: "`set protocols ospf network 10.0.0.0/8 area 0`",
+                  en: "`set protocols ospf network 10.0.0.0/8 area 0`",
+                },
+                {
+                  id: "`set routing-options ospf interface ge-0/0/0.0`",
+                  en: "`set routing-options ospf interface ge-0/0/0.0`",
+                },
+                { id: "`set interfaces ge-0/0/0 unit 0 ospf area 0`", en: "`set interfaces ge-0/0/0 unit 0 ospf area 0`" },
+              ],
+              answer: 0,
+              why: {
+                id: "Interface ditulis di dalam area. Junos tidak memakai perintah `network`.",
+                en: "The interface is listed inside the area. Junos has no `network` command.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa prioritas DR default untuk OSPF di Junos?",
+                en: "What is the default OSPF DR priority on Junos?",
+              },
+              options: [
+                { id: "100", en: "100" },
+                { id: "64", en: "64" },
+                { id: "1", en: "1" },
+                { id: "128", en: "128" },
+              ],
+              answer: 3,
+              why: {
+                id: "Cisco memakai 1. Di jaringan campuran, router Juniper akan menang jika prioritas tidak diatur.",
+                en: "Cisco uses 1. In a mixed network, the Juniper router wins unless you set the priority.",
+              },
+            },
+            {
+              q: {
+                id: "Router di area NSSA tidak menerima default route. Apa yang harus ditambahkan di ABR Junos?",
+                en: "Routers in an NSSA receive no default route. What must you add on the Junos ABR?",
+              },
+              options: [
+                { id: "`reference-bandwidth 100g`", en: "`reference-bandwidth 100g`" },
+                { id: "`nssa export default`", en: "`nssa export default`" },
+                { id: "`nssa default-lsa default-metric 10`", en: "`nssa default-lsa default-metric 10`" },
+                { id: "`stub no-summaries`", en: "`stub no-summaries`" },
+              ],
+              answer: 2,
+              why: {
+                id: "ABR Junos tidak membuat default route untuk NSSA atau stub tanpa `default-metric`.",
+                en: "A Junos ABR creates no default route for an NSSA or stub area without `default-metric`.",
+              },
+            },
+            {
+              q: {
+                id: "Adjacency IS-IS tidak terbentuk. Konfigurasi `protocols isis` di kedua sisi sudah benar. Apa yang sering terlupa?",
+                en: "An IS-IS adjacency does not form. The `protocols isis` configuration is right on both sides. What is often forgotten?",
+              },
+              options: [
+                { id: "`family iso` di interface", en: "`family iso` on the interface" },
+                { id: "`family mpls` di interface", en: "`family mpls` on the interface" },
+                { id: "Router ID IPv4", en: "An IPv4 router ID" },
+                { id: "Perintah `network`", en: "A `network` command" },
+              ],
+              answer: 0,
+              why: {
+                id: "Tanpa `family iso`, interface tidak menerima paket IS-IS.",
+                en: "Without `family iso`, the interface does not accept IS-IS packets.",
+              },
+            },
+            {
+              q: {
+                id: "Di interface mana alamat NET biasanya dipasang?",
+                en: "On which interface does the NET address usually go?",
+              },
+              options: [
+                { id: "`fxp0.0`", en: "`fxp0.0`" },
+                { id: "Setiap interface fisik", en: "Every physical interface" },
+                { id: "`lo0.0`", en: "`lo0.0`" },
+                { id: "`irb.1`", en: "`irb.1`" },
+              ],
+              answer: 2,
+              why: {
+                id: "`lo0` selalu aktif, sehingga identitas router tidak hilang saat satu link putus.",
+                en: "`lo0` is always up, so the router keeps its identity when a link fails.",
+              },
+            },
+            {
+              q: {
+                id: "Apa fungsi `level 1 disable` pada interface IS-IS?",
+                en: "What does `level 1 disable` do on an IS-IS interface?",
+              },
+              options: [
+                { id: "Router menjadi DIS", en: "The router becomes the DIS" },
+                { id: "Interface tidak mengirim hello sama sekali", en: "The interface sends no hellos at all" },
+                { id: "Metric menjadi 63", en: "The metric becomes 63" },
+                { id: "Interface hanya membentuk adjacency Level 2", en: "The interface forms only Level 2 adjacencies" },
+              ],
+              answer: 3,
+              why: {
+                id: "Secara default, kedua level aktif di setiap interface IS-IS.",
+                en: "By default, both levels are active on every IS-IS interface.",
+              },
+            },
+            {
+              q: {
+                id: "Status OSPF berhenti di ExStart. Apa yang diperiksa lebih dulu?",
+                en: "OSPF is stuck in ExStart. What do you check first?",
+              },
+              options: [
+                { id: "Hostname", en: "Hostname" },
+                { id: "Reference bandwidth", en: "Reference bandwidth" },
+                { id: "Prioritas DR", en: "The DR priority" },
+                { id: "MTU di kedua sisi", en: "The MTU on both sides" },
+              ],
+              answer: 3,
+              why: {
+                id: "Paket Database Description berisi MTU interface. Jika berbeda, pertukaran database tidak selesai.",
+                en: "Database Description packets carry the interface MTU. If it differs, the database exchange does not finish.",
+              },
+            },
+            {
+              q: {
+                id: "Import policy OSPF yang menolak 172.23.0.0/24 (rute intra-area) dipasang. Apa hasilnya?",
+                en: "You apply an OSPF import policy that rejects 172.23.0.0/24, an intra-area route. What happens?",
+              },
+              options: [
+                { id: "Rute tetap masuk tabel", en: "The route is still installed" },
+                { id: "Commit ditolak", en: "The commit is rejected" },
+                { id: "Rute hilang dari seluruh area", en: "The route disappears from the whole area" },
+                { id: "Rute hilang dari router ini", en: "The route disappears from this router" },
+              ],
+              answer: 0,
+              why: {
+                id: "Import policy OSPF hanya berlaku untuk rute external.",
+                en: "OSPF import policies apply only to external routes.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa metric default IS-IS per interface di Junos?",
+                en: "What is the default IS-IS metric per interface on Junos?",
+              },
+              options: [
+                { id: "100", en: "100" },
+                { id: "63", en: "63" },
+                { id: "1", en: "1" },
+                { id: "10", en: "10" },
+              ],
+              answer: 3,
+              why: {
+                id: "Semua interface bernilai 10 kecuali Anda mengaturnya atau memakai `reference-bandwidth`.",
+                en: "Every interface is 10 unless you set it or use `reference-bandwidth`.",
+              },
+            },
+            {
+              q: { id: "Mengapa memakai `wide-metrics-only`?", en: "Why use `wide-metrics-only`?" },
+              options: [
+                { id: "Agar metric bisa lebih besar dari 63", en: "To allow metrics above 63" },
+                { id: "Agar hello dikirim lebih cepat", en: "To send hellos faster" },
+                { id: "Agar pemilihan DIS tidak dilakukan", en: "To skip the DIS election" },
+                { id: "Agar IPv6 dimatikan", en: "To turn off IPv6" },
+              ],
+              answer: 0,
+              why: {
+                id: "Metric narrow memakai 6 bit per interface, jadi maksimumnya 63.",
+                en: "Narrow metrics use 6 bits per interface, so the maximum is 63.",
+              },
+            },
+            {
+              q: {
+                id: "Rute Level 2 harus terlihat di router Level 1. Apa yang dibutuhkan?",
+                en: "Level 2 routes must be visible on a Level 1 router. What is needed?",
+              },
+              options: [
+                { id: "Export policy IS-IS di router L1/L2", en: "An IS-IS export policy on the L1/L2 router" },
+                { id: "Tidak ada, ini otomatis", en: "Nothing, it is automatic" },
+                { id: "Area yang sama untuk semua router", en: "The same area on all routers" },
+                { id: "Import policy di router Level 1", en: "An import policy on the Level 1 router" },
+              ],
+              answer: 0,
+              why: {
+                id: "Hanya arah Level 1 ke Level 2 yang otomatis.",
+                en: "Only the Level 1 to Level 2 direction is automatic.",
+              },
+            },
+            {
+              q: {
+                id: "Apa manfaat `interface-type p2p` di link Ethernet antar dua router?",
+                en: "What is the benefit of `interface-type p2p` on an Ethernet link between two routers?",
+              },
+              options: [
+                { id: "Bandwidth menjadi dua kali", en: "Bandwidth doubles" },
+                { id: "Link mendapat enkripsi", en: "The link is encrypted" },
+                { id: "Area bisa berbeda di kedua sisi", en: "The areas can differ" },
+                { id: "Tidak ada pemilihan DR", en: "There is no DR election" },
+              ],
+              answer: 3,
+              why: {
+                id: "Adjacency lebih cepat Full karena tidak menunggu pemilihan DR dan BDR.",
+                en: "The adjacency reaches Full sooner because it does not wait for the DR and BDR election.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa hold time IS-IS default untuk router yang bukan DIS di Junos?",
+                en: "What is the default IS-IS hold time for a non-DIS router on Junos?",
+              },
+              options: [
+                { id: "9 detik", en: "9 seconds" },
+                { id: "27 detik", en: "27 seconds" },
+                { id: "40 detik", en: "40 seconds" },
+                { id: "180 detik", en: "180 seconds" },
+              ],
+              answer: 1,
+              why: {
+                id: "Hello dikirim setiap 9 detik, dan hold time tiga kali lipatnya.",
+                en: "Hellos go out every 9 seconds, and the hold time is three times that.",
+              },
+            },
+            {
+              q: {
+                id: "`area-range 172.23.0.0/22` di ABR berguna untuk apa?",
+                en: "What is `area-range 172.23.0.0/22` on an ABR for?",
+              },
+              options: [
+                { id: "Membuat default route", en: "Creating a default route" },
+                { id: "Meringkas rute area itu ke area lain", en: "Summarizing that area's routes toward other areas" },
+                { id: "Mengubah area menjadi stub", en: "Turning the area into a stub" },
+                { id: "Membatasi alamat yang boleh menjadi tetangga", en: "Limiting which addresses can be neighbors" },
+              ],
+              answer: 1,
+              why: {
+                id: "Router di area lain menerima satu rute /22, bukan empat /24.",
+                en: "Routers in other areas receive one /22 instead of four /24s.",
+              },
+            },
+            {
+              q: {
+                id: "Semua link 1 Gbps dan 10 Gbps punya cost OSPF 1. Apa solusinya?",
+                en: "All 1 Gbps and 10 Gbps links have an OSPF cost of 1. What is the fix?",
+              },
+              options: [
+                { id: "Turunkan preference OSPF", en: "Lower the OSPF preference" },
+                { id: "Aktifkan BFD", en: "Enable BFD" },
+                { id: "Naikkan `reference-bandwidth`", en: "Raise `reference-bandwidth`" },
+                { id: "Ubah semua area menjadi NSSA", en: "Change every area to an NSSA" },
+              ],
+              answer: 2,
+              why: {
+                id: "Reference bandwidth default 100 Mbps tidak bisa membedakan link yang lebih cepat.",
+                en: "The default 100 Mbps reference bandwidth cannot tell faster links apart.",
+              },
+            },
+            {
+              q: {
+                id: "Interface LAN harus diiklankan OSPF tanpa membentuk tetangga. Opsi mana yang dipakai?",
+                en: "A LAN interface must be advertised in OSPF without forming neighbors. Which option do you use?",
+              },
+              options: [
+                { id: "`disable`", en: "`disable`" },
+                { id: "`interface-type nbma`", en: "`interface-type nbma`" },
+                { id: "`passive`", en: "`passive`" },
+                { id: "`deactivate`", en: "`deactivate`" },
+              ],
+              answer: 2,
+              why: {
+                id: "`passive` mengiklankan subnet, tetapi tidak mengirim hello.",
+                en: "`passive` advertises the subnet but sends no hellos.",
+              },
+            },
+            {
+              q: {
+                id: "BFD dengan `minimum-interval 300` dan `multiplier 3` mendeteksi kegagalan dalam berapa lama?",
+                en: "How quickly does BFD with `minimum-interval 300` and `multiplier 3` detect a failure?",
+              },
+              options: [
+                { id: "40 detik", en: "40 seconds" },
+                { id: "Sekitar 900 milidetik", en: "About 900 milliseconds" },
+                { id: "Sekitar 3 detik", en: "About 3 seconds" },
+                { id: "Sekitar 300 milidetik", en: "About 300 milliseconds" },
+              ],
+              answer: 1,
+              why: {
+                id: "Waktu deteksi = interval x multiplier, setelah dinegosiasikan dengan tetangga.",
+                en: "Detection time = interval x multiplier, after negotiation with the neighbor.",
+              },
+            },
+            {
+              q: {
+                id: "Router Level 1 di Junos mencapai area lain lewat apa?",
+                en: "How does a Level 1 router on Junos reach other areas?",
+              },
+              options: [
+                { id: "LSA Type 3", en: "LSA Type 3" },
+                {
+                  id: "Default route ke router dengan attached bit",
+                  en: "A default route to a router with the attached bit",
+                },
+                {
+                  id: "Salinan lengkap database Level 2 dari router L1/L2",
+                  en: "A full copy of the Level 2 database from the L1/L2 router",
+                },
+                { id: "Static route wajib", en: "A mandatory static route" },
+              ],
+              answer: 1,
+              why: {
+                id: "Router L1/L2 yang terhubung ke area lain memasang attached bit di LSP Level 1.",
+                en: "An L1/L2 router connected to other areas sets the attached bit in its Level 1 LSP.",
+              },
+            },
+            {
+              q: {
+                id: "Perintah mana yang membawa rute IPv4 lewat OSPFv3 di Junos?",
+                en: "What lets OSPFv3 on Junos carry IPv4 routes?",
+              },
+              options: [
+                { id: "`area 0 nssa`", en: "`area 0 nssa`" },
+                { id: "`realm ipv4-unicast`", en: "`realm ipv4-unicast`" },
+                { id: "`rib-group ipv4`", en: "`rib-group ipv4`" },
+                { id: "`family inet` di `protocols ospf`", en: "`family inet` in `protocols ospf`" },
+              ],
+              answer: 1,
+              why: {
+                id: "Realm memisahkan address family, masing-masing dengan database sendiri.",
+                en: "Realms separate address families, each with its own database.",
+              },
+            },
+            {
+              q: {
+                id: "Dua router OSPF di segmen yang sama sama-sama berstatus 2Way. Keduanya DROTHER. Apakah ini masalah?",
+                en: "Two OSPF routers on the same segment show 2Way. Both are DROTHERs. Is this a problem?",
+              },
+              options: [
+                { id: "Ya, MTU berbeda", en: "Yes, the MTU differs" },
+                { id: "Ya, autentikasi MD5 gagal di salah satu sisi", en: "Yes, MD5 authentication failed on one side" },
+                { id: "Tidak, mereka hanya Full dengan DR dan BDR", en: "No, they are Full only with the DR and BDR" },
+                { id: "Ya, area berbeda", en: "Yes, the areas differ" },
+              ],
+              answer: 2,
+              why: {
+                id: "Di jaringan broadcast, DROTHER tidak bertukar database secara langsung.",
+                en: "On a broadcast network, DROTHERs do not exchange databases directly.",
+              },
+            },
+          ],
+        },
+        {
+          id: "juniper-6",
+          title: { id: "Protocol-independent routing dan tunnel", en: "Protocol-independent routing and tunnels" },
+          summary: {
+            id: "Aggregate dan generated route, martian address, routing instance, RIB group, load balancing, filter-based forwarding, serta tunnel GRE dan IP-IP.",
+            en: "Aggregate and generated routes, martian addresses, routing instances, RIB groups, load balancing, filter-based forwarding, and GRE and IP-IP tunnels.",
+          },
+          sections: [
+            {
+              title: { id: "Aggregate, generated, dan martian", en: "Aggregates, generated routes, and martians" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Aggregate route** meringkas rute yang lebih spesifik. Rute ini aktif selama ada minimal satu **contributing route**. Next hop default-nya `reject`, jadi paket ke bagian yang tidak punya rute dibuang dan tidak berputar.",
+                    en: "An **aggregate route** summarizes more specific routes. It is active while at least one **contributing route** exists. Its default next hop is `reject`, so packets to parts without a route are dropped instead of looping.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Generated route** mirip aggregate, tetapi mengambil **next hop** dari contributing route utama. Biasa dipakai untuk default route bersyarat: default hanya ada selama rute tertentu dari ISP diterima.",
+                    en: "A **generated route** is like an aggregate, but it takes its **next hop** from the primary contributing route. It is often used for a conditional default route that exists only while a certain ISP route is present.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Perbandingan rute buatan", en: "Manually created routes compared" },
+                  head: [
+                    { id: "Rute", en: "Route" },
+                    { id: "Preference", en: "Preference" },
+                    { id: "Syarat aktif", en: "Active when" },
+                    { id: "Next hop", en: "Next hop" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Static", en: "Static" },
+                      { id: "5", en: "5" },
+                      { id: "Next hop bisa dicapai", en: "The next hop is reachable" },
+                      { id: "Ditulis manual", en: "Set manually" },
+                    ],
+                    [
+                      { id: "Aggregate", en: "Aggregate" },
+                      { id: "130", en: "130" },
+                      { id: "Ada contributing route", en: "A contributing route exists" },
+                      { id: "`reject` atau `discard`", en: "`reject` or `discard`" },
+                    ],
+                    [
+                      { id: "Generated", en: "Generated" },
+                      { id: "130", en: "130" },
+                      { id: "Ada contributing route", en: "A contributing route exists" },
+                      { id: "Dari contributing route", en: "From the contributing route" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Aggregate dan default route bersyarat", en: "An aggregate and a conditional default route" },
+                  code: [
+                    "admin@R1# set routing-options aggregate route 172.24.0.0/22 discard",
+                    "admin@R1# set policy-options policy-statement ADA-ISP term 1 from protocol bgp",
+                    "admin@R1# set policy-options policy-statement ADA-ISP term 1 from route-filter 203.0.113.0/24 exact",
+                    "admin@R1# set policy-options policy-statement ADA-ISP term 1 then accept",
+                    "admin@R1# set policy-options policy-statement ADA-ISP term 2 then reject",
+                    "admin@R1# set routing-options generate route 0.0.0.0/0 policy ADA-ISP",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Martian address** adalah prefix yang tidak boleh masuk tabel routing, misalnya 127.0.0.0/8. Lihat daftarnya dengan `show route martians`. Tambahkan sendiri dengan `set routing-options martians 192.0.2.0/24 orlonger`.",
+                    en: "**Martian addresses** are prefixes that must never enter the routing table, such as 127.0.0.0/8. List them with `show route martians`. Add your own with `set routing-options martians 192.0.2.0/24 orlonger`.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Routing instance dan RIB group", en: "Routing instances and RIB groups" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Routing instance** membagi satu router menjadi beberapa router logis dengan tabel masing-masing.",
+                    en: "A **routing instance** splits one router into several logical ones, each with its own tables.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Tipe routing instance", en: "Routing instance types" },
+                  head: [
+                    { id: "Tipe", en: "Type" },
+                    { id: "Kegunaan", en: "Use" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`virtual-router`", en: "`virtual-router`" },
+                      { id: "Memisahkan pelanggan, seperti VRF-lite", en: "Separates customers, like VRF-lite" },
+                    ],
+                    [
+                      { id: "`vrf`", en: "`vrf`" },
+                      {
+                        id: "Layer 3 VPN dengan route distinguisher dan route target",
+                        en: "Layer 3 VPNs with a route distinguisher and route target",
+                      },
+                    ],
+                    [
+                      { id: "`forwarding`", en: "`forwarding`" },
+                      { id: "Filter-based forwarding", en: "Filter-based forwarding" },
+                    ],
+                    [
+                      { id: "`mac-vrf`", en: "`mac-vrf`" },
+                      { id: "EVPN dengan tabel MAC sendiri", en: "EVPN with its own MAC table" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Virtual router untuk tamu", en: "A virtual router for guests" },
+                  code: [
+                    "admin@R1# set routing-instances VR-TAMU instance-type virtual-router",
+                    "admin@R1# set routing-instances VR-TAMU interface ge-0/0/3.0",
+                    "admin@R1# set routing-instances VR-TAMU routing-options static route 0.0.0.0/0 next-hop 172.24.9.1",
+                    "admin@R1# run show route table VR-TAMU.inet.0",
+                    "admin@R1# run ping 172.24.9.1 routing-instance VR-TAMU",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Secara default, rute tidak berpindah antar instance. **RIB group** menyalin rute dari satu sumber ke beberapa tabel. Tabel pertama di `import-rib` adalah tabel asal.",
+                    en: "By default, routes do not move between instances. A **RIB group** copies routes from one source into several tables. The first table in `import-rib` is the primary one.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Load balancing dan filter-based forwarding", en: "Load balancing and filter-based forwarding" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Junos bisa menyimpan beberapa next hop dengan cost sama di tabel routing, tetapi default-nya hanya **satu** yang dipasang di forwarding table untuk setiap prefix. Aktifkan sisanya dengan policy di `forwarding-table`.",
+                    en: "Junos can hold several equal-cost next hops in the routing table, but by default only **one** per prefix goes into the forwarding table. A policy on `forwarding-table` enables the others.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Load balancing per flow", en: "Per-flow load balancing" },
+                  code: [
+                    "admin@R1# set policy-options policy-statement LB then load-balance per-packet",
+                    "admin@R1# set routing-options forwarding-table export LB",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Meski tertulis `per-packet`, pembagiannya **per flow** di hardware sekarang. Semua paket satu sesi memakai link yang sama, sehingga urutannya terjaga.",
+                    en: "Although it says `per-packet`, current hardware balances **per flow**. All packets of a session use the same link, which keeps them in order.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Filter-based forwarding (FBF)** memilih jalur berdasarkan sumber atau aplikasi, seperti policy-based routing di Cisco. Bahannya tiga: instance bertipe `forwarding`, firewall filter dengan aksi `routing-instance`, dan RIB group agar next hop bisa dicapai dari instance itu.",
+                    en: "**Filter-based forwarding (FBF)** chooses a path by source or application, like Cisco policy-based routing. It has three parts: a `forwarding` instance, a firewall filter with the `routing-instance` action, and a RIB group so the instance can reach the next hop.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Trafik web lewat ISP kedua", en: "Web traffic through the second ISP" },
+                  code: [
+                    "admin@R1# set routing-instances WEB instance-type forwarding",
+                    "admin@R1# set routing-instances WEB routing-options static route 0.0.0.0/0 next-hop 198.51.100.1",
+                    "admin@R1# set routing-options rib-groups FBF import-rib [ inet.0 WEB.inet.0 ]",
+                    "admin@R1# set routing-options interface-routes rib-group inet FBF",
+                    "admin@R1# set firewall family inet filter PILIH-ISP term web from protocol tcp",
+                    "admin@R1# set firewall family inet filter PILIH-ISP term web from destination-port [ http https ]",
+                    "admin@R1# set firewall family inet filter PILIH-ISP term web then routing-instance WEB",
+                    "admin@R1# set firewall family inet filter PILIH-ISP term lain then accept",
+                    "admin@R1# set interfaces ge-0/0/2 unit 0 family inet filter input PILIH-ISP",
+                  ].join('\n'),
+                },
+              ],
+            },
+            {
+              title: { id: "Tunnel GRE dan IP-IP", en: "GRE and IP-IP tunnels" },
+              blocks: [
+                {
+                  type: "table",
+                  caption: { id: "GRE dan IP-IP", en: "GRE and IP-IP" },
+                  head: [
+                    { id: "Aspek", en: "Aspect" },
+                    { id: "GRE", en: "GRE" },
+                    { id: "IP-IP", en: "IP-IP" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Interface Junos", en: "Junos interface" },
+                      { id: "`gr-0/0/0`", en: "`gr-0/0/0`" },
+                      { id: "`ip-0/0/0`", en: "`ip-0/0/0`" },
+                    ],
+                    [
+                      { id: "IP protocol", en: "IP protocol" },
+                      { id: "47", en: "47" },
+                      { id: "4", en: "4" },
+                    ],
+                    [
+                      { id: "Tambahan header", en: "Added header" },
+                      { id: "24 byte (IPv4)", en: "24 bytes (IPv4)" },
+                      { id: "20 byte (IPv4)", en: "20 bytes (IPv4)" },
+                    ],
+                    [
+                      { id: "Isi", en: "Payload" },
+                      { id: "IPv4, IPv6, MPLS, dan IS-IS", en: "IPv4, IPv6, MPLS, and IS-IS" },
+                      { id: "IP saja", en: "IP only" },
+                    ],
+                    [
+                      { id: "Enkripsi", en: "Encryption" },
+                      { id: "Tidak ada", en: "None" },
+                      { id: "Tidak ada", en: "None" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Tunnel GRE", en: "A GRE tunnel" },
+                  code: [
+                    "admin@R1# set chassis fpc 0 pic 0 tunnel-services bandwidth 1g",
+                    "admin@R1# set interfaces gr-0/0/0 unit 0 tunnel source 203.0.113.2",
+                    "admin@R1# set interfaces gr-0/0/0 unit 0 tunnel destination 192.0.2.2",
+                    "admin@R1# set interfaces gr-0/0/0 unit 0 family inet address 10.6.0.1/30",
+                    "admin@R1# set interfaces gr-0/0/0 unit 0 family inet mtu 1476",
+                    "admin@R1# set protocols ospf area 0.0.0.0 interface gr-0/0/0.0",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Router MX butuh `tunnel-services`. SRX dan beberapa platform lain sudah punya interface `gr-0/0/0` tanpa langkah itu.",
+                      en: "MX routers need `tunnel-services`. SRX and some other platforms have `gr-0/0/0` without that step.",
+                    },
+                    {
+                      id: "Rute menuju **tunnel destination** tidak boleh lewat tunnel itu sendiri. Jika terjadi (recursive routing), tunnel naik turun.",
+                      en: "The route to the **tunnel destination** must not use the tunnel itself. If it does (recursive routing), the tunnel flaps.",
+                    },
+                    {
+                      id: "Tanpa keepalive, interface GRE bisa tetap up walau ujung lain mati. Pakai `protocols oam gre-tunnel`, BFD, atau routing protocol di atas tunnel.",
+                      en: "Without keepalives, a GRE interface can stay up even if the far end is dead. Use `protocols oam gre-tunnel`, BFD, or a routing protocol over the tunnel.",
+                    },
+                    {
+                      id: "Kurangi MTU sebesar tambahan header. Untuk GRE di link 1500 byte, nilainya 1476.",
+                      en: "Lower the MTU by the added header. For GRE on a 1500-byte link, use 1476.",
+                    },
+                    {
+                      id: "Untuk enkripsi, gabungkan tunnel dengan **IPsec**.",
+                      en: "For encryption, combine the tunnel with **IPsec**.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show route protocol aggregate extensive",
+              note: {
+                id: "Aggregate route dan daftar contributing route.",
+                en: "Aggregate routes and their contributing routes.",
+              },
+            },
+            {
+              cmd: "show route table WEB.inet.0",
+              note: { id: "Rute di dalam satu routing instance.", en: "Routes inside one routing instance." },
+            },
+            {
+              cmd: "show route instance",
+              note: { id: "Semua instance, tipe, dan jumlah rutenya.", en: "All instances with their type and route count." },
+            },
+            {
+              cmd: "show route forwarding-table destination 172.24.9.0/24",
+              note: { id: "Next hop yang benar-benar dipakai PFE.", en: "The next hops the PFE really uses." },
+            },
+            {
+              cmd: "show interfaces gr-0/0/0",
+              note: { id: "Status tunnel, alamat ujung, dan MTU.", en: "Tunnel state, endpoints, and MTU." },
+            },
+          ],
+          takeaways: [
+            {
+              id: "Aggregate membuang paket yang tidak punya rute lebih spesifik.",
+              en: "An aggregate drops packets that have no more specific route.",
+            },
+            {
+              id: "Generated route meneruskan paket ke next hop milik contributing route.",
+              en: "A generated route forwards packets to its contributing route's next hop.",
+            },
+            {
+              id: "Load balancing butuh export policy di `forwarding-table`.",
+              en: "Load balancing needs an export policy on `forwarding-table`.",
+            },
+            { id: "FBF butuh instance, filter, dan RIB group.", en: "FBF needs an instance, a filter, and a RIB group." },
+            { id: "GRE dan IP-IP tidak mengenkripsi.", en: "GRE and IP-IP do not encrypt." },
+          ],
+          lab: {
+            title: {
+              id: "Dua ISP dengan filter-based forwarding dan tunnel GRE",
+              en: "Two ISPs with filter-based forwarding and a GRE tunnel",
+            },
+            goal: {
+              id: "R1 mengirim trafik web ke internet lewat ISP2 dan trafik lain lewat ISP1. LAN cabang di R2 dicapai lewat tunnel GRE yang menjalankan OSPF. Lab ini menganggap ISP melakukan NAT.",
+              en: "R1 sends web traffic to the internet through ISP2 and everything else through ISP1. The branch LAN on R2 is reached through a GRE tunnel that runs OSPF. The lab assumes the ISPs perform NAT.",
+            },
+            topology: {
+              height: 420,
+              nodes: [
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 150,
+                  y: 210,
+                  notes: ["LAN 172.24.0.0/24", "Filter PILIH-ISP"],
+                },
+                {
+                  name: "ISP1",
+                  type: "cloud",
+                  x: 420,
+                  y: 75,
+                  notes: [],
+                },
+                {
+                  name: "ISP2",
+                  type: "cloud",
+                  x: 420,
+                  y: 350,
+                  notes: [],
+                },
+                {
+                  name: "R2",
+                  type: "router",
+                  x: 670,
+                  y: 210,
+                  notes: ["LAN 172.24.4.0/24"],
+                },
+              ],
+              links: [
+                {
+                  a: "R1",
+                  b: "ISP1",
+                  aPort: "ge-0/0/0",
+                  net: "203.0.113.0/30",
+                },
+                {
+                  a: "R1",
+                  b: "ISP2",
+                  aPort: "ge-0/0/1",
+                  net: "198.51.100.0/30",
+                },
+                {
+                  a: "ISP1",
+                  b: "R2",
+                  bPort: "ge-0/0/0",
+                  net: "192.0.2.0/30",
+                },
+                {
+                  a: "R1",
+                  b: "R2",
+                  aPort: "gr-0/0/0",
+                  bPort: "gr-0/0/0",
+                  net: "GRE 10.6.0.0/30",
+                  kind: "tunnel",
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "R1",
+                code: [
+                  "set system host-name R1",
+                  "set system services ssh root-login deny",
+                  "set chassis fpc 0 pic 0 tunnel-services bandwidth 1g",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 203.0.113.2/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 198.51.100.2/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 172.24.0.1/24",
+                  "set interfaces ge-0/0/2 unit 0 family inet filter input PILIH-ISP",
+                  "set interfaces gr-0/0/0 unit 0 tunnel source 203.0.113.2",
+                  "set interfaces gr-0/0/0 unit 0 tunnel destination 192.0.2.2",
+                  "set interfaces gr-0/0/0 unit 0 family inet address 10.6.0.1/30",
+                  "set interfaces gr-0/0/0 unit 0 family inet mtu 1476",
+                  "#",
+                  "set routing-options static route 0.0.0.0/0 next-hop 203.0.113.1",
+                  "set routing-options rib-groups FBF import-rib [ inet.0 WEB.inet.0 ]",
+                  "set routing-options interface-routes rib-group inet FBF",
+                  "set routing-instances WEB instance-type forwarding",
+                  "set routing-instances WEB routing-options static route 0.0.0.0/0 next-hop 198.51.100.1",
+                  "#",
+                  "set firewall family inet filter PILIH-ISP term internal from destination-address 172.24.0.0/16",
+                  "set firewall family inet filter PILIH-ISP term internal then accept",
+                  "set firewall family inet filter PILIH-ISP term web from protocol tcp",
+                  "set firewall family inet filter PILIH-ISP term web from destination-port [ http https ]",
+                  "set firewall family inet filter PILIH-ISP term web then count WEB",
+                  "set firewall family inet filter PILIH-ISP term web then routing-instance WEB",
+                  "set firewall family inet filter PILIH-ISP term lain then accept",
+                  "#",
+                  "set protocols ospf area 0.0.0.0 interface gr-0/0/0.0",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 passive",
+                  "set protocols oam gre-tunnel interface gr-0/0/0.0 keepalive-time 10",
+                  "set protocols oam gre-tunnel interface gr-0/0/0.0 hold-time 30",
+                ].join('\n'),
+              },
+              {
+                device: "R2",
+                code: [
+                  "set system host-name R2",
+                  "set system services ssh root-login deny",
+                  "set chassis fpc 0 pic 0 tunnel-services bandwidth 1g",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 192.0.2.2/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 172.24.4.1/24",
+                  "set interfaces gr-0/0/0 unit 0 tunnel source 192.0.2.2",
+                  "set interfaces gr-0/0/0 unit 0 tunnel destination 203.0.113.2",
+                  "set interfaces gr-0/0/0 unit 0 family inet address 10.6.0.2/30",
+                  "set interfaces gr-0/0/0 unit 0 family inet mtu 1476",
+                  "#",
+                  "set routing-options static route 0.0.0.0/0 next-hop 192.0.2.1",
+                  "set protocols ospf area 0.0.0.0 interface gr-0/0/0.0",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 passive",
+                  "set protocols oam gre-tunnel interface gr-0/0/0.0 keepalive-time 10",
+                  "set protocols oam gre-tunnel interface gr-0/0/0.0 hold-time 30",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show ospf neighbor` di R1 menampilkan R2 lewat `gr-0/0/0.0`.",
+                en: "`show ospf neighbor` on R1 shows R2 through `gr-0/0/0.0`.",
+              },
+              {
+                id: "`ping 172.24.4.1 source 172.24.0.1` dari R1 berhasil.",
+                en: "`ping 172.24.4.1 source 172.24.0.1` from R1 works.",
+              },
+              {
+                id: "`show route table WEB.inet.0` menampilkan default route ke 198.51.100.1 dan rute direct dari RIB group.",
+                en: "`show route table WEB.inet.0` shows a default route to 198.51.100.1 and the direct routes from the RIB group.",
+              },
+              {
+                id: "Buka situs web dari LAN R1, lalu jalankan `show firewall`. Counter WEB bertambah.",
+                en: "Open a website from R1's LAN, then run `show firewall`. The WEB counter rises.",
+              },
+              {
+                id: "Hapus `interface-routes rib-group`. Default route di WEB.inet.0 menjadi tidak aktif karena next hop-nya tidak bisa dicapai.",
+                en: "Remove `interface-routes rib-group`. The default route in WEB.inet.0 becomes inactive because its next hop is unreachable.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: { id: "Kapan aggregate route menjadi aktif?", en: "When does an aggregate route become active?" },
+              options: [
+                { id: "Saat semua rute spesifik tersedia di tabel", en: "When all specific routes exist in the table" },
+                { id: "Saat BGP terhubung", en: "When BGP is up" },
+                { id: "Selalu, sejak di-commit", en: "Always, once committed" },
+                { id: "Saat ada minimal satu contributing route", en: "When at least one contributing route exists" },
+              ],
+              answer: 3,
+              why: {
+                id: "Tanpa rute yang lebih spesifik di tabel, aggregate disembunyikan.",
+                en: "Without a more specific route in the table, the aggregate is hidden.",
+              },
+            },
+            {
+              q: {
+                id: "Apa next hop default untuk aggregate route?",
+                en: "What is the default next hop of an aggregate route?",
+              },
+              options: [
+                { id: "`lo0`", en: "`lo0`" },
+                { id: "Next hop contributing route", en: "The contributing route's next hop" },
+                { id: "`reject`", en: "`reject`" },
+                { id: "Default gateway", en: "The default gateway" },
+              ],
+              answer: 2,
+              why: {
+                id: "Junos membuang paket dan mengirim ICMP unreachable. Tulis `discard` jika tidak ingin mengirim ICMP.",
+                en: "Junos drops the packet and sends an ICMP unreachable. Use `discard` to skip the ICMP message.",
+              },
+            },
+            {
+              q: {
+                id: "Anda ingin default route yang hanya ada selama prefix dari ISP diterima. Fitur mana yang cocok?",
+                en: "You want a default route that exists only while an ISP prefix is received. Which feature fits?",
+              },
+              options: [
+                { id: "Generated route dengan policy", en: "A generated route with a policy" },
+                { id: "Aggregate route dengan `discard`", en: "An aggregate route with `discard`" },
+                { id: "Martian address", en: "A martian address" },
+                { id: "Static route dengan `resolve`", en: "A static route with `resolve`" },
+              ],
+              answer: 0,
+              why: {
+                id: "Generated route aktif jika contributing route-nya ada, dan memakai next hop rute itu.",
+                en: "A generated route is active while its contributing route exists, and it uses that route's next hop.",
+              },
+            },
+            {
+              q: {
+                id: "Dua jalur OSPF dengan cost sama muncul di `show route`, tetapi hanya satu yang dipakai. Apa yang kurang?",
+                en: "Two equal-cost OSPF paths appear in `show route`, but only one carries traffic. What is missing?",
+              },
+              options: [
+                { id: "Perintah `variance`", en: "The `variance` command" },
+                { id: "Import policy OSPF", en: "An OSPF import policy" },
+                {
+                  id: "Policy load-balance di `forwarding-table export`",
+                  en: "A load-balance policy under `forwarding-table export`",
+                },
+                { id: "Interface `ae0`", en: "An `ae0` interface" },
+              ],
+              answer: 2,
+              why: {
+                id: "Default Junos memasang satu next hop per prefix di forwarding table.",
+                en: "By default, Junos installs one next hop per prefix in the forwarding table.",
+              },
+            },
+            {
+              q: {
+                id: "Bagaimana cara kerja `load-balance per-packet` di hardware Juniper sekarang?",
+                en: "How does `load-balance per-packet` behave on current Juniper hardware?",
+              },
+              options: [
+                { id: "Menggandakan paket ke semua link", en: "It copies packets to all links" },
+                { id: "Hanya bekerja untuk multicast", en: "It works only for multicast" },
+                { id: "Mengirim setiap paket bergantian", en: "It sends each packet in turn" },
+                { id: "Membagi trafik per flow", en: "It balances traffic per flow" },
+              ],
+              answer: 3,
+              why: {
+                id: "Namanya warisan hardware lama. Satu flow tetap di satu link agar paket tidak tertukar urutannya.",
+                en: "The name comes from old hardware. A flow stays on one link so packets are not reordered.",
+              },
+            },
+            {
+              q: {
+                id: "Tipe routing instance mana yang dipakai untuk filter-based forwarding?",
+                en: "Which routing instance type is used for filter-based forwarding?",
+              },
+              options: [
+                { id: "`vrf`", en: "`vrf`" },
+                { id: "`forwarding`", en: "`forwarding`" },
+                { id: "`mac-vrf`", en: "`mac-vrf`" },
+                { id: "`virtual-router`", en: "`virtual-router`" },
+              ],
+              answer: 1,
+              why: {
+                id: "Instance `forwarding` tidak memiliki interface sendiri; filter yang mengirim paket ke sana.",
+                en: "A `forwarding` instance has no interfaces of its own; the filter sends packets to it.",
+              },
+            },
+            {
+              q: { id: "Mengapa FBF membutuhkan RIB group?", en: "Why does FBF need a RIB group?" },
+              options: [
+                { id: "Agar trafik dienkripsi", en: "So traffic is encrypted" },
+                { id: "Agar BGP memilih jalur", en: "So BGP picks the path" },
+                { id: "Agar next hop bisa dicapai dari instance", en: "So the instance can reach the next hop" },
+                { id: "Agar filter bisa mencatat log per instance", en: "So the filter can log per instance" },
+              ],
+              answer: 2,
+              why: {
+                id: "Rute direct ada di `inet.0`. RIB group menyalinnya ke tabel instance.",
+                en: "Direct routes live in `inet.0`. The RIB group copies them into the instance's table.",
+              },
+            },
+            {
+              q: { id: "Berapa nomor IP protocol untuk GRE?", en: "What is the IP protocol number of GRE?" },
+              options: [
+                { id: "47", en: "47" },
+                { id: "4", en: "4" },
+                { id: "50", en: "50" },
+                { id: "89", en: "89" },
+              ],
+              answer: 0,
+              why: {
+                id: "IP-IP memakai 4, ESP memakai 50, dan OSPF memakai 89.",
+                en: "IP-IP uses 4, ESP uses 50, and OSPF uses 89.",
+              },
+            },
+            {
+              q: {
+                id: "Tunnel GRE harus membawa IS-IS. Mengapa IP-IP tidak bisa dipakai?",
+                en: "A tunnel must carry IS-IS. Why can't IP-IP be used?",
+              },
+              options: [
+                { id: "IP-IP membutuhkan lisensi MPLS", en: "IP-IP requires an MPLS license" },
+                { id: "IP-IP tidak didukung Junos", en: "Junos does not support IP-IP" },
+                { id: "IP-IP selalu terenkripsi", en: "IP-IP is always encrypted" },
+                { id: "IP-IP hanya membawa paket IP", en: "IP-IP carries only IP packets" },
+              ],
+              answer: 3,
+              why: {
+                id: "IS-IS bukan paket IP. GRE punya field protocol yang mendukung berbagai jenis isi.",
+                en: "IS-IS is not an IP packet. GRE has a protocol field that supports many payload types.",
+              },
+            },
+            {
+              q: {
+                id: "Tunnel GRE naik turun setelah OSPF aktif di atasnya. Apa penyebab yang paling mungkin?",
+                en: "A GRE tunnel starts flapping after OSPF runs over it. What is the likely cause?",
+              },
+              options: [
+                { id: "NTP tidak sinkron", en: "NTP is not synchronized" },
+                { id: "Prioritas DR terlalu tinggi", en: "The DR priority is too high" },
+                {
+                  id: "MTU tunnel lebih kecil dari MTU link fisik",
+                  en: "The tunnel MTU is smaller than the physical link MTU",
+                },
+                {
+                  id: "Rute ke tunnel destination dipelajari lewat tunnel",
+                  en: "The route to the tunnel destination is learned through the tunnel",
+                },
+              ],
+              answer: 3,
+              why: {
+                id: "Ini recursive routing. Pastikan destination dicapai lewat jaringan underlay, misalnya static route.",
+                en: "This is recursive routing. Make sure the destination is reached through the underlay, for example with a static route.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa MTU IP untuk GRE di atas link 1500 byte dengan IPv4?",
+                en: "What is the IP MTU for GRE over a 1500-byte IPv4 link?",
+              },
+              options: [
+                { id: "1476", en: "1476" },
+                { id: "1480", en: "1480" },
+                { id: "1500", en: "1500" },
+                { id: "1400", en: "1400" },
+              ],
+              answer: 0,
+              why: {
+                id: "Header IP luar 20 byte dan GRE 4 byte. 1500 - 24 = 1476.",
+                en: "The outer IP header is 20 bytes and GRE is 4. 1500 - 24 = 1476.",
+              },
+            },
+            {
+              q: {
+                id: "Perintah mana yang dibutuhkan router MX sebelum interface `gr-` tersedia?",
+                en: "Which command does an MX router need before `gr-` interfaces exist?",
+              },
+              options: [
+                { id: "`set protocols oam gre-tunnel`", en: "`set protocols oam gre-tunnel`" },
+                {
+                  id: "`set chassis fpc 0 pic 0 tunnel-services bandwidth 1g`",
+                  en: "`set chassis fpc 0 pic 0 tunnel-services bandwidth 1g`",
+                },
+                { id: "`set security ipsec`", en: "`set security ipsec`" },
+                { id: "`set interfaces gr-0/0/0 enable`", en: "`set interfaces gr-0/0/0 enable`" },
+              ],
+              answer: 1,
+              why: {
+                id: "MX menyisihkan kapasitas PFE untuk tunnel. Ada platform yang tidak membutuhkannya.",
+                en: "MX sets aside PFE capacity for tunnels. Some platforms do not need this.",
+              },
+            },
+            {
+              q: { id: "Apa padanan Cisco untuk `virtual-router`?", en: "What is the Cisco equivalent of `virtual-router`?" },
+              options: [
+                { id: "Policy-based routing", en: "Policy-based routing" },
+                { id: "VRF-lite", en: "VRF-lite" },
+                { id: "VDC", en: "VDC" },
+                { id: "HSRP", en: "HSRP" },
+              ],
+              answer: 1,
+              why: {
+                id: "Keduanya memisahkan tabel routing tanpa MPLS atau route target.",
+                en: "Both separate routing tables without MPLS or route targets.",
+              },
+            },
+            {
+              q: {
+                id: "Bagaimana ping dari dalam instance VR-TAMU?",
+                en: "How do you ping from inside the VR-TAMU instance?",
+              },
+              options: [
+                { id: "`ping 172.24.9.1 interface VR-TAMU`", en: "`ping 172.24.9.1 interface VR-TAMU`" },
+                { id: "`ping 172.24.9.1 routing-instance VR-TAMU`", en: "`ping 172.24.9.1 routing-instance VR-TAMU`" },
+                { id: "`set ping instance VR-TAMU`", en: "`set ping instance VR-TAMU`" },
+                { id: "`ping VR-TAMU 172.24.9.1 inet.0`", en: "`ping VR-TAMU 172.24.9.1 inet.0`" },
+              ],
+              answer: 1,
+              why: {
+                id: "Tanpa opsi itu, ping memakai tabel `inet.0`.",
+                en: "Without the option, ping uses the `inet.0` table.",
+              },
+            },
+            {
+              q: {
+                id: "Prefix 127.0.0.0/8 diterima dari tetangga, tetapi tidak dipakai. Mengapa?",
+                en: "The prefix 127.0.0.0/8 arrives from a neighbor but is not used. Why?",
+              },
+              options: [
+                { id: "Rutenya aggregate", en: "It is an aggregate" },
+                { id: "Preference-nya 0", en: "Its preference is 0" },
+                { id: "Prefix itu termasuk martian", en: "It is a martian prefix" },
+                { id: "Tabel routing router sudah penuh", en: "The router's routing table is full" },
+              ],
+              answer: 2,
+              why: {
+                id: "Junos menolak prefix martian dari semua protocol.",
+                en: "Junos rejects martian prefixes from every protocol.",
+              },
+            },
+            {
+              q: {
+                id: "Tabel mana yang harus ditulis pertama di `import-rib` untuk rute direct?",
+                en: "Which table must come first in `import-rib` for direct routes?",
+              },
+              options: [
+                { id: "`inet.0`", en: "`inet.0`" },
+                { id: "`inet.3`", en: "`inet.3`" },
+                { id: "Urutannya bebas", en: "The order does not matter" },
+                { id: "`WEB.inet.0`", en: "`WEB.inet.0`" },
+              ],
+              answer: 0,
+              why: {
+                id: "Tabel pertama adalah tabel utama tempat rute itu berasal.",
+                en: "The first table is the primary table where the routes come from.",
+              },
+            },
+            {
+              q: {
+                id: "Filter FBF berisi satu term untuk trafik web dan tidak ada term lain. Apa efeknya?",
+                en: "An FBF filter has one term for web traffic and no other terms. What happens?",
+              },
+              options: [
+                { id: "Filter diabaikan", en: "The filter is ignored" },
+                { id: "Trafik selain web dibuang", en: "Non-web traffic is dropped" },
+                { id: "Trafik web dibagi ke dua ISP", en: "Web traffic is split over two ISPs" },
+                { id: "Trafik selain web lewat `inet.0`", en: "Non-web traffic uses `inet.0`" },
+              ],
+              answer: 1,
+              why: {
+                id: "Implicit discard tetap berlaku. Tambahkan term terakhir dengan `accept`.",
+                en: "The implicit discard still applies. Add a final term with `accept`.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa preference default untuk aggregate dan generated route?",
+                en: "What is the default preference of aggregate and generated routes?",
+              },
+              options: [
+                { id: "130", en: "130" },
+                { id: "170", en: "170" },
+                { id: "10", en: "10" },
+                { id: "5", en: "5" },
+              ],
+              answer: 0,
+              why: {
+                id: "Nilai ini lebih kecil dari BGP (170) tetapi lebih besar dari OSPF internal (10).",
+                en: "It is lower than BGP (170) but higher than OSPF internal (10).",
+              },
+            },
+            {
+              q: {
+                id: "Interface GRE masih up walau router di ujung lain mati. Solusi mana yang tepat?",
+                en: "A GRE interface stays up although the far router is dead. Which solution is right?",
+              },
+              options: [
+                { id: "Ganti ke `family iso`", en: "Change to `family iso`" },
+                { id: "Naikkan MTU tunnel", en: "Raise the tunnel MTU" },
+                { id: "Tambahkan `no-readvertise`", en: "Add `no-readvertise`" },
+                {
+                  id: "Aktifkan keepalive di `protocols oam gre-tunnel`",
+                  en: "Enable keepalives in `protocols oam gre-tunnel`",
+                },
+              ],
+              answer: 3,
+              why: {
+                id: "GRE tidak punya pemeriksaan bawaan, jadi butuh OAM, BFD, atau hello routing protocol.",
+                en: "GRE has no built-in check, so it needs OAM, BFD, or a routing protocol's hellos.",
+              },
+            },
+            {
+              q: {
+                id: "Anda butuh tunnel yang rahasia melewati internet. Apa yang benar?",
+                en: "You need a confidential tunnel across the internet. What is correct?",
+              },
+              options: [
+                { id: "IP-IP lebih aman dari GRE", en: "IP-IP is safer than GRE" },
+                { id: "`discard` mengaktifkan enkripsi", en: "`discard` turns on encryption" },
+                { id: "GRE harus dilindungi IPsec", en: "GRE must be protected with IPsec" },
+                { id: "GRE sudah mengenkripsi isi paket", en: "GRE already encrypts the payload" },
+              ],
+              answer: 2,
+              why: { id: "GRE dan IP-IP hanya membungkus paket.", en: "GRE and IP-IP only encapsulate packets." },
+            },
+          ],
+        },
+        {
+          id: "juniper-7",
+          title: { id: "BGP di Junos", en: "BGP on Junos" },
+          summary: {
+            id: "Group dan neighbor, EBGP dan IBGP, urutan pemilihan jalur di Junos, policy untuk iklan dan preferensi, route reflector, dan cara membaca hidden route.",
+            en: "Groups and neighbors, EBGP and IBGP, the Junos path selection order, policies for advertising and preference, route reflectors, and how to read hidden routes.",
+          },
+          sections: [
+            {
+              title: { id: "Group dan sesi BGP", en: "BGP groups and sessions" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Teori BGP ada di CCNP Chapter 7. Di Junos, setiap neighbor berada di dalam **group**, dan group punya **type** `external` atau `internal`. Nomor AS sendiri ditulis di `routing-options`.",
+                    en: "BGP theory is in CCNP Chapter 7. On Junos, every neighbor sits inside a **group**, and the group has a **type** of `external` or `internal`. Your own AS number goes under `routing-options`.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "EBGP dan IBGP", en: "EBGP and IBGP" },
+                  code: [
+                    "admin@R1# set routing-options router-id 10.255.7.1",
+                    "admin@R1# set routing-options autonomous-system 65010",
+                    "admin@R1# set protocols bgp group ISP type external",
+                    "admin@R1# set protocols bgp group ISP peer-as 64510",
+                    "admin@R1# set protocols bgp group ISP neighbor 203.0.113.1",
+                    "admin@R1# set protocols bgp group INTERNAL type internal",
+                    "admin@R1# set protocols bgp group INTERNAL local-address 10.255.7.1",
+                    "admin@R1# set protocols bgp group INTERNAL neighbor 10.255.7.2",
+                  ].join('\n'),
+                },
+                {
+                  type: "table",
+                  caption: { id: "EBGP dan IBGP di Junos", en: "EBGP and IBGP on Junos" },
+                  head: [
+                    { id: "Aspek", en: "Aspect" },
+                    { id: "EBGP", en: "EBGP" },
+                    { id: "IBGP", en: "IBGP" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Alamat sesi", en: "Session address" },
+                      { id: "Interface yang terhubung", en: "The connected interface" },
+                      { id: "Loopback (`local-address`)", en: "Loopback (`local-address`)" },
+                    ],
+                    [
+                      { id: "Preference", en: "Preference" },
+                      { id: "170", en: "170" },
+                      { id: "170", en: "170" },
+                    ],
+                    [
+                      { id: "Next hop saat diiklankan", en: "Next hop when advertised" },
+                      { id: "Diganti alamat sendiri", en: "Changed to own address" },
+                      { id: "Tidak diganti", en: "Unchanged" },
+                    ],
+                    [
+                      { id: "Iklan ulang", en: "Readvertisement" },
+                      { id: "Ke semua peer", en: "To all peers" },
+                      { id: "Tidak ke IBGP lain", en: "Not to other IBGP peers" },
+                    ],
+                    [
+                      { id: "TTL", en: "TTL" },
+                      { id: "1", en: "1" },
+                      { id: "64", en: "64" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Default Junos: **hold time 90 detik** dan keepalive 30 detik. Cisco memakai 180 dan 60. Kedua sisi memakai hold time yang lebih kecil, jadi sesi tetap terbentuk.",
+                    en: "Junos defaults are a **90-second hold time** and a 30-second keepalive. Cisco uses 180 and 60. The two sides use the lower hold time, so the session still forms.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Junos menerima rute yang valid dan hanya mengiklankan rute **BGP yang aktif**. Berbeda dengan perintah `network` di Cisco, prefix sendiri diiklankan lewat **export policy**.",
+                    en: "Junos accepts valid routes and advertises only **active BGP routes**. Unlike Cisco's `network` command, your own prefixes are advertised through an **export policy**.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Pemilihan jalur", en: "Path selection" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Urutan ini dipakai jika beberapa jalur menuju prefix yang sama. Junos **tidak punya weight**.",
+                    en: "This order applies when several paths lead to the same prefix. Junos has **no weight** attribute.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: {
+                    id: "Urutan pemilihan jalur BGP di Junos (disederhanakan)",
+                    en: "Junos BGP path selection order (simplified)",
+                  },
+                  head: [
+                    { id: "Urutan", en: "Step" },
+                    { id: "Yang dibandingkan", en: "Compared value" },
+                    { id: "Yang menang", en: "Winner" },
+                  ],
+                  rows: [
+                    [
+                      { id: "1", en: "1" },
+                      { id: "Next hop bisa dicapai", en: "Next hop is reachable" },
+                      { id: "Wajib", en: "Required" },
+                    ],
+                    [
+                      { id: "2", en: "2" },
+                      { id: "Preference", en: "Preference" },
+                      { id: "Terkecil", en: "Lowest" },
+                    ],
+                    [
+                      { id: "3", en: "3" },
+                      { id: "Local preference (default 100)", en: "Local preference (default 100)" },
+                      { id: "Terbesar", en: "Highest" },
+                    ],
+                    [
+                      { id: "4", en: "4" },
+                      { id: "AS path", en: "AS path" },
+                      { id: "Terpendek", en: "Shortest" },
+                    ],
+                    [
+                      { id: "5", en: "5" },
+                      { id: "Origin", en: "Origin" },
+                      { id: "IGP, EGP, lalu incomplete", en: "IGP, EGP, then incomplete" },
+                    ],
+                    [
+                      { id: "6", en: "6" },
+                      { id: "MED", en: "MED" },
+                      { id: "Terkecil", en: "Lowest" },
+                    ],
+                    [
+                      { id: "7", en: "7" },
+                      { id: "Sumber rute", en: "Route source" },
+                      { id: "EBGP menang atas IBGP", en: "EBGP beats IBGP" },
+                    ],
+                    [
+                      { id: "8", en: "8" },
+                      { id: "Metric IGP ke next hop", en: "IGP metric to the next hop" },
+                      { id: "Terkecil", en: "Lowest" },
+                    ],
+                    [
+                      { id: "9", en: "9" },
+                      { id: "Jalur EBGP tertua", en: "Oldest EBGP path" },
+                      { id: "Yang lebih lama", en: "The older one" },
+                    ],
+                    [
+                      { id: "10", en: "10" },
+                      { id: "Router ID", en: "Router ID" },
+                      { id: "Terkecil", en: "Lowest" },
+                    ],
+                    [
+                      { id: "11", en: "11" },
+                      { id: "Cluster list", en: "Cluster list" },
+                      { id: "Terpendek", en: "Shortest" },
+                    ],
+                    [
+                      { id: "12", en: "12" },
+                      { id: "Alamat peer", en: "Peer address" },
+                      { id: "Terkecil", en: "Lowest" },
+                    ],
+                  ],
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "MED secara default hanya dibandingkan antar rute dari **AS tetangga yang sama**. Ubah dengan `path-selection always-compare-med`.",
+                      en: "By default, MED is compared only between routes from the **same neighboring AS**. Change this with `path-selection always-compare-med`.",
+                    },
+                    {
+                      id: "`multipath` memakai beberapa jalur BGP yang setara sampai langkah metric IGP.",
+                      en: "`multipath` uses several BGP paths that are equal through the IGP metric step.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Policy BGP", en: "BGP policies" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Tiga policy paling umum: mengiklankan prefix sendiri, mengubah next hop untuk IBGP, dan memilih ISP utama.",
+                    en: "The three most common policies advertise your own prefix, change the next hop for IBGP, and choose the main ISP.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: {
+                    id: "Iklan prefix, next-hop self, dan local preference",
+                    en: "Advertising a prefix, next-hop self, and local preference",
+                  },
+                  code: [
+                    "admin@R1# set routing-options aggregate route 172.25.0.0/20",
+                    "admin@R1# set policy-options policy-statement KE-ISP term milik-kita from protocol aggregate",
+                    "admin@R1# set policy-options policy-statement KE-ISP term milik-kita from route-filter 172.25.0.0/20 exact",
+                    "admin@R1# set policy-options policy-statement KE-ISP term milik-kita then accept",
+                    "admin@R1# set policy-options policy-statement KE-ISP term lain then reject",
+                    "admin@R1# set policy-options policy-statement DARI-ISP term semua then local-preference 200",
+                    "admin@R1# set policy-options policy-statement DARI-ISP term semua then accept",
+                    "admin@R1# set policy-options policy-statement NHS term bgp from protocol bgp",
+                    "admin@R1# set policy-options policy-statement NHS term bgp from route-type external",
+                    "admin@R1# set policy-options policy-statement NHS term bgp then next-hop self",
+                    "admin@R1# set protocols bgp group ISP export KE-ISP",
+                    "admin@R1# set protocols bgp group ISP import DARI-ISP",
+                    "admin@R1# set protocols bgp group INTERNAL export NHS",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "**Trafik keluar** diatur dengan `local-preference` di import policy. Nilai terbesar menang di seluruh AS.",
+                      en: "**Outbound traffic** is steered with `local-preference` in an import policy. The highest value wins across the AS.",
+                    },
+                    {
+                      id: "**Trafik masuk** dipengaruhi dengan `as-path-prepend`, MED, atau iklan prefix yang lebih spesifik.",
+                      en: "**Inbound traffic** is influenced with `as-path-prepend`, MED, or more specific advertisements.",
+                    },
+                    {
+                      id: "Term `lain` dengan `reject` mencegah AS Anda menjadi jalur **transit** antar dua ISP.",
+                      en: "The `lain` (other) term with `reject` keeps your AS from becoming a **transit** path between two ISPs.",
+                    },
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Community** menandai rute agar mudah dikenali policy lain. Buat dulu definisinya, lalu pakai dengan `community add`, `set`, atau `delete`.",
+                    en: "A **community** tags routes so other policies can recognize them. Define it first, then use `community add`, `set`, or `delete`.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Community dan AS path prepend", en: "Communities and AS path prepending" },
+                  code: [
+                    "admin@R1# set policy-options community PELANGGAN members 65010:100",
+                    "admin@R1# set policy-options policy-statement KE-ISP2 term 1 from community PELANGGAN",
+                    "admin@R1# set policy-options policy-statement KE-ISP2 term 1 then as-path-prepend \"65010 65010\"",
+                    "admin@R1# set policy-options policy-statement KE-ISP2 term 1 then accept",
+                  ].join('\n'),
+                },
+              ],
+            },
+            {
+              title: { id: "Route reflector dan pengamanan", en: "Route reflectors and protection" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "IBGP butuh **full mesh** karena rute IBGP tidak diiklankan ulang ke IBGP lain. **Route reflector** menghapus syarat itu. Di Junos, cukup tambahkan `cluster` di group yang berisi klien.",
+                    en: "IBGP needs a **full mesh** because IBGP routes are not readvertised to other IBGP peers. A **route reflector** removes that requirement. On Junos, you only add `cluster` to the group that holds the clients.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Route reflector dan proteksi sesi", en: "A route reflector and session protection" },
+                  code: [
+                    "admin@RR# set protocols bgp group KLIEN type internal",
+                    "admin@RR# set protocols bgp group KLIEN local-address 10.255.7.9",
+                    "admin@RR# set protocols bgp group KLIEN cluster 10.255.7.9",
+                    "admin@RR# set protocols bgp group KLIEN neighbor 10.255.7.1",
+                    "admin@RR# set protocols bgp group KLIEN neighbor 10.255.7.2",
+                    "admin@R1# set protocols bgp group ISP authentication-key KunciLab",
+                    "admin@R1# set protocols bgp group ISP family inet unicast prefix-limit maximum 1000",
+                    "admin@R1# set protocols bgp group ISP family inet unicast prefix-limit teardown 90",
+                  ].join('\n'),
+                },
+              ],
+            },
+            {
+              title: { id: "Troubleshooting BGP", en: "BGP troubleshooting" },
+              blocks: [
+                {
+                  type: "table",
+                  caption: { id: "Gejala BGP", en: "BGP symptoms" },
+                  head: [
+                    { id: "Gejala", en: "Symptom" },
+                    { id: "Penyebab yang sering", en: "Common cause" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Status `Active` atau `Connect`", en: "State `Active` or `Connect`" },
+                      { id: "Peer tidak bisa dicapai, TCP 179 diblokir", en: "Peer unreachable, TCP 179 blocked" },
+                    ],
+                    [
+                      { id: "Status `Idle`", en: "State `Idle`" },
+                      {
+                        id: "Tidak ada rute ke peer, atau sesi dinonaktifkan",
+                        en: "No route to the peer, or the session is disabled",
+                      },
+                    ],
+                    [
+                      { id: "Sesi naik lalu putus", en: "Session comes up, then drops" },
+                      { id: "Nomor AS atau autentikasi salah", en: "Wrong AS number or authentication" },
+                    ],
+                    [
+                      { id: "Rute **hidden**", en: "**Hidden** routes" },
+                      {
+                        id: "Next hop tidak bisa dicapai, ditolak import policy, atau AS loop",
+                        en: "Unreachable next hop, rejected by import policy, or an AS loop",
+                      },
+                    ],
+                    [
+                      { id: "Prefix tidak diiklankan", en: "Prefix not advertised" },
+                      { id: "Export policy tidak ada, atau rute tidak aktif", en: "No export policy, or the route is not active" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Angka di `show bgp summary` seperti `5/8/7/0` berarti rute aktif, diterima dari peer, lolos import policy, dan yang diredam (damped).",
+                    en: "Numbers in `show bgp summary` such as `5/8/7/0` mean routes that are active, received from the peer, accepted by import policy, and damped.",
+                  },
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show bgp summary",
+              note: { id: "Status semua peer dan jumlah rutenya.", en: "State of all peers and their route counts." },
+            },
+            {
+              cmd: "show route receive-protocol bgp 203.0.113.1",
+              note: { id: "Rute dari peer sebelum import policy.", en: "Routes from the peer before import policy." },
+            },
+            {
+              cmd: "show route advertising-protocol bgp 203.0.113.1",
+              note: {
+                id: "Rute yang dikirim ke peer setelah export policy.",
+                en: "Routes sent to the peer after export policy.",
+              },
+            },
+            {
+              cmd: "show route hidden extensive",
+              note: { id: "Rute tersembunyi beserta alasannya.", en: "Hidden routes and the reason." },
+            },
+            {
+              cmd: "show route 198.51.100.0/24 detail",
+              note: {
+                id: "Baris `Inactive reason` menjelaskan mengapa jalur kalah.",
+                en: "The `Inactive reason` line explains why a path lost.",
+              },
+            },
+          ],
+          takeaways: [
+            { id: "Neighbor selalu berada di dalam group.", en: "A neighbor always belongs to a group." },
+            {
+              id: "Prefix sendiri diiklankan dengan export policy, bukan `network`.",
+              en: "Your own prefixes are advertised with an export policy, not `network`.",
+            },
+            {
+              id: "Junos tidak punya weight; langkah awalnya preference dan local preference.",
+              en: "Junos has no weight; it starts with preference and local preference.",
+            },
+            {
+              id: "IBGP butuh `next-hop self` atau rute menuju next hop eksternal.",
+              en: "IBGP needs `next-hop self` or a route to the external next hop.",
+            },
+            {
+              id: "`show route hidden extensive` menjawab \"mengapa rute tidak muncul\".",
+              en: "`show route hidden extensive` answers \"why is my route missing\".",
+            },
+          ],
+          lab: {
+            title: { id: "Dua ISP dengan jalur utama dan cadangan", en: "Two ISPs with a main and a backup path" },
+            goal: {
+              id: "AS 65010 memakai ISP1 sebagai jalur utama. R1 memberi local preference 200 pada rute dari ISP1, dan R2 menambah AS path saat beriklan ke ISP2. Kedua ISP mengiklankan prefix uji 192.0.2.0/24.",
+              en: "AS 65010 uses ISP1 as its main path. R1 sets local preference 200 on routes from ISP1, and R2 prepends the AS path when advertising to ISP2. Both ISPs advertise the test prefix 192.0.2.0/24.",
+            },
+            topology: {
+              height: 380,
+              nodes: [
+                {
+                  name: "ISP1",
+                  type: "router",
+                  x: 290,
+                  y: 75,
+                  notes: ["AS 64510"],
+                },
+                {
+                  name: "ISP2",
+                  type: "router",
+                  x: 630,
+                  y: 75,
+                  notes: ["AS 64520"],
+                },
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 290,
+                  y: 290,
+                  notes: ["Lo0: 10.255.7.1", "172.25.0.0/24"],
+                },
+                {
+                  name: "R2",
+                  type: "router",
+                  x: 630,
+                  y: 290,
+                  notes: ["Lo0: 10.255.7.2", "172.25.1.0/24"],
+                },
+              ],
+              links: [
+                {
+                  a: "ISP1",
+                  b: "R1",
+                  aPort: "ge-0/0/0",
+                  bPort: "ge-0/0/0",
+                  net: "203.0.113.0/30",
+                },
+                {
+                  a: "ISP2",
+                  b: "R2",
+                  aPort: "ge-0/0/0",
+                  bPort: "ge-0/0/0",
+                  net: "198.51.100.0/30",
+                },
+                {
+                  a: "R1",
+                  b: "R2",
+                  aPort: "ge-0/0/1",
+                  bPort: "ge-0/0/1",
+                  net: "10.7.12.0/30",
+                },
+              ],
+              zones: [
+                {
+                  x: 15,
+                  y: 205,
+                  w: 770,
+                  h: 165,
+                  label: { id: "AS 65010 (IBGP dan OSPF)", en: "AS 65010 (IBGP and OSPF)" },
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "R1",
+                code: [
+                  "set system host-name R1",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.7.1/32",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 203.0.113.2/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.7.12.1/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 172.25.0.1/24",
+                  "#",
+                  "set routing-options router-id 10.255.7.1",
+                  "set routing-options autonomous-system 65010",
+                  "set routing-options aggregate route 172.25.0.0/20",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 passive",
+                  "#",
+                  "set protocols bgp group ISP type external",
+                  "set protocols bgp group ISP peer-as 64510",
+                  "set protocols bgp group ISP neighbor 203.0.113.1",
+                  "set protocols bgp group ISP import DARI-ISP",
+                  "set protocols bgp group ISP export KE-ISP",
+                  "set protocols bgp group INTERNAL type internal",
+                  "set protocols bgp group INTERNAL local-address 10.255.7.1",
+                  "set protocols bgp group INTERNAL neighbor 10.255.7.2",
+                  "set protocols bgp group INTERNAL export NHS",
+                  "#",
+                  "set policy-options policy-statement KE-ISP term milik-kita from protocol aggregate",
+                  "set policy-options policy-statement KE-ISP term milik-kita from route-filter 172.25.0.0/20 exact",
+                  "set policy-options policy-statement KE-ISP term milik-kita then accept",
+                  "set policy-options policy-statement KE-ISP term lain then reject",
+                  "set policy-options policy-statement DARI-ISP term semua then local-preference 200",
+                  "set policy-options policy-statement DARI-ISP term semua then accept",
+                  "set policy-options policy-statement NHS term bgp from protocol bgp",
+                  "set policy-options policy-statement NHS term bgp from route-type external",
+                  "set policy-options policy-statement NHS term bgp then next-hop self",
+                ].join('\n'),
+              },
+              {
+                device: "R2",
+                code: [
+                  "set system host-name R2",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.7.2/32",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 198.51.100.2/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.7.12.2/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 172.25.1.1/24",
+                  "#",
+                  "set routing-options router-id 10.255.7.2",
+                  "set routing-options autonomous-system 65010",
+                  "set routing-options aggregate route 172.25.0.0/20",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 passive",
+                  "#",
+                  "set protocols bgp group ISP type external",
+                  "set protocols bgp group ISP peer-as 64520",
+                  "set protocols bgp group ISP neighbor 198.51.100.1",
+                  "set protocols bgp group ISP export KE-ISP",
+                  "set protocols bgp group INTERNAL type internal",
+                  "set protocols bgp group INTERNAL local-address 10.255.7.2",
+                  "set protocols bgp group INTERNAL neighbor 10.255.7.1",
+                  "set protocols bgp group INTERNAL export NHS",
+                  "#",
+                  "set policy-options policy-statement KE-ISP term milik-kita from protocol aggregate",
+                  "set policy-options policy-statement KE-ISP term milik-kita from route-filter 172.25.0.0/20 exact",
+                  "set policy-options policy-statement KE-ISP term milik-kita then as-path-prepend \"65010 65010\"",
+                  "set policy-options policy-statement KE-ISP term milik-kita then accept",
+                  "set policy-options policy-statement KE-ISP term lain then reject",
+                  "set policy-options policy-statement NHS term bgp from protocol bgp",
+                  "set policy-options policy-statement NHS term bgp from route-type external",
+                  "set policy-options policy-statement NHS term bgp then next-hop self",
+                ].join('\n'),
+              },
+              {
+                device: "ISP1",
+                code: [
+                  "set system host-name ISP1",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 203.0.113.1/30",
+                  "set routing-options router-id 10.255.7.101",
+                  "set routing-options autonomous-system 64510",
+                  "set routing-options static route 192.0.2.0/24 discard",
+                  "set protocols bgp group PELANGGAN type external",
+                  "set protocols bgp group PELANGGAN peer-as 65010",
+                  "set protocols bgp group PELANGGAN neighbor 203.0.113.2",
+                  "set protocols bgp group PELANGGAN export UJI",
+                  "set policy-options policy-statement UJI term 1 from protocol static",
+                  "set policy-options policy-statement UJI term 1 from route-filter 192.0.2.0/24 exact",
+                  "set policy-options policy-statement UJI term 1 then accept",
+                ].join('\n'),
+              },
+              {
+                device: "ISP2",
+                code: [
+                  "set system host-name ISP2",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 198.51.100.1/30",
+                  "set routing-options router-id 10.255.7.102",
+                  "set routing-options autonomous-system 64520",
+                  "set routing-options static route 192.0.2.0/24 discard",
+                  "set protocols bgp group PELANGGAN type external",
+                  "set protocols bgp group PELANGGAN peer-as 65010",
+                  "set protocols bgp group PELANGGAN neighbor 198.51.100.2",
+                  "set protocols bgp group PELANGGAN export UJI",
+                  "set policy-options policy-statement UJI term 1 from protocol static",
+                  "set policy-options policy-statement UJI term 1 from route-filter 192.0.2.0/24 exact",
+                  "set policy-options policy-statement UJI term 1 then accept",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show bgp summary` di R1 menampilkan ISP1 dan R2 dengan sesi yang sudah terbentuk.",
+                en: "`show bgp summary` on R1 shows ISP1 and R2 with established sessions.",
+              },
+              {
+                id: "`show route 192.0.2.0/24` di R2 memilih jalur IBGP lewat R1 dengan local preference 200, walau ada jalur EBGP.",
+                en: "`show route 192.0.2.0/24` on R2 picks the IBGP path through R1 with local preference 200, although an EBGP path exists.",
+              },
+              {
+                id: "`show route advertising-protocol bgp 198.51.100.1` di R2 hanya menampilkan 172.25.0.0/20.",
+                en: "`show route advertising-protocol bgp 198.51.100.1` on R2 shows only 172.25.0.0/20.",
+              },
+              {
+                id: "Hapus `export NHS` di R1. Rute dari ISP1 menjadi hidden di R2; periksa dengan `show route hidden extensive`.",
+                en: "Remove `export NHS` on R1. The ISP1 routes become hidden on R2; check with `show route hidden extensive`.",
+              },
+              {
+                id: "Matikan ge-0/0/0 di R1. R1 dan R2 pindah ke jalur ISP2.",
+                en: "Disable ge-0/0/0 on R1. R1 and R2 move to the ISP2 path.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: { id: "Di mana nomor AS lokal ditulis di Junos?", en: "Where is the local AS number configured on Junos?" },
+              options: [
+                { id: "`routing-options autonomous-system`", en: "`routing-options autonomous-system`" },
+                { id: "`system autonomous-system`", en: "`system autonomous-system`" },
+                { id: "`policy-options as-path`", en: "`policy-options as-path`" },
+                { id: "`protocols bgp local-as-number`", en: "`protocols bgp local-as-number`" },
+              ],
+              answer: 0,
+              why: {
+                id: "`peer-as` di group menentukan AS tetangga, sedangkan AS sendiri ada di `routing-options`.",
+                en: "`peer-as` in the group sets the neighbor's AS, while your own AS is under `routing-options`.",
+              },
+            },
+            {
+              q: { id: "Berapa hold time BGP default di Junos?", en: "What is the default BGP hold time on Junos?" },
+              options: [
+                { id: "40 detik", en: "40 seconds" },
+                { id: "30 detik", en: "30 seconds" },
+                { id: "180 detik", en: "180 seconds" },
+                { id: "90 detik", en: "90 seconds" },
+              ],
+              answer: 3,
+              why: {
+                id: "Keepalive dikirim setiap sepertiganya, yaitu 30 detik.",
+                en: "Keepalives go out at a third of that, every 30 seconds.",
+              },
+            },
+            {
+              q: {
+                id: "Prefix LAN Anda tidak diterima ISP. Sesi BGP sudah Established. Apa yang kurang?",
+                en: "Your LAN prefix does not reach the ISP. The BGP session is Established. What is missing?",
+              },
+              options: [
+                { id: "Perintah `network`", en: "A `network` command" },
+                { id: "Route reflector", en: "A route reflector" },
+                { id: "Export policy yang menerima prefix itu", en: "An export policy that accepts the prefix" },
+                { id: "Import policy di router Anda untuk ISP itu", en: "An import policy on your router for that ISP" },
+              ],
+              answer: 2,
+              why: {
+                id: "Default export BGP hanya mengirim rute yang dipelajari dari BGP.",
+                en: "BGP's default export sends only routes learned from BGP.",
+              },
+            },
+            {
+              q: { id: "Atribut mana yang **tidak** dipakai Junos?", en: "Which attribute does Junos **not** use?" },
+              options: [
+                { id: "Origin", en: "Origin" },
+                { id: "MED", en: "MED" },
+                { id: "Weight", en: "Weight" },
+                { id: "Local preference", en: "Local preference" },
+              ],
+              answer: 2,
+              why: { id: "Weight adalah atribut khusus Cisco.", en: "Weight is a Cisco-specific attribute." },
+            },
+            {
+              q: {
+                id: "Dua jalur: A dengan local preference 100 dan AS path 1 hop, B dengan local preference 200 dan AS path 4 hop. Mana yang dipilih?",
+                en: "Two paths: A has local preference 100 and a 1-hop AS path, B has local preference 200 and a 4-hop AS path. Which one wins?",
+              },
+              options: [
+                { id: "Keduanya dipakai", en: "Both are used" },
+                { id: "A, karena AS path lebih pendek", en: "A, because of its shorter AS path" },
+                { id: "B, karena local preference lebih besar", en: "B, because of its higher local preference" },
+                { id: "A, karena rutenya diterima lebih dulu", en: "A, because its route arrived first" },
+              ],
+              answer: 2,
+              why: {
+                id: "Local preference diperiksa sebelum panjang AS path.",
+                en: "Local preference is checked before AS path length.",
+              },
+            },
+            {
+              q: {
+                id: "Rute dari ISP hidden di router IBGP R2. Next hop-nya 203.0.113.1. Perbaikan mana yang umum dipakai di R1?",
+                en: "ISP routes are hidden on the IBGP router R2. Their next hop is 203.0.113.1. Which common fix applies on R1?",
+              },
+              options: [
+                { id: "`as-path-prepend` ke R2", en: "`as-path-prepend` toward R2" },
+                { id: "Export policy dengan `next-hop self`", en: "An export policy with `next-hop self`" },
+                { id: "Menaikkan hold time", en: "Raising the hold time" },
+                { id: "Import policy dengan `reject`", en: "An import policy with `reject`" },
+              ],
+              answer: 1,
+              why: {
+                id: "IBGP tidak mengubah next hop. R2 tidak punya rute ke 203.0.113.1, jadi rutenya hidden.",
+                en: "IBGP does not change the next hop. R2 has no route to 203.0.113.1, so the routes are hidden.",
+              },
+            },
+            {
+              q: {
+                id: "Perintah mana yang menampilkan rute dari peer **sebelum** import policy?",
+                en: "Which command shows routes from a peer **before** import policy?",
+              },
+              options: [
+                { id: "`show bgp group`", en: "`show bgp group`" },
+                { id: "`show route protocol bgp`", en: "`show route protocol bgp`" },
+                { id: "`show route receive-protocol bgp 203.0.113.1`", en: "`show route receive-protocol bgp 203.0.113.1`" },
+                {
+                  id: "`show route advertising-protocol bgp 203.0.113.1`",
+                  en: "`show route advertising-protocol bgp 203.0.113.1`",
+                },
+              ],
+              answer: 2,
+              why: {
+                id: "`advertising-protocol` menampilkan arah sebaliknya, yaitu rute yang Anda kirim.",
+                en: "`advertising-protocol` shows the opposite direction, the routes you send.",
+              },
+            },
+            {
+              q: {
+                id: "Bagaimana mengubah router Junos menjadi route reflector?",
+                en: "How do you turn a Junos router into a route reflector?",
+              },
+              options: [
+                { id: "Tambahkan `cluster` di group klien", en: "Add `cluster` to the client group" },
+                { id: "Aktifkan `multipath`", en: "Enable `multipath`" },
+                {
+                  id: "Tambahkan `route-reflector-client` di setiap neighbor",
+                  en: "Add `route-reflector-client` to each neighbor",
+                },
+                { id: "Ubah type group menjadi external", en: "Change the group type to external" },
+              ],
+              answer: 0,
+              why: {
+                id: "Semua neighbor di group itu menjadi klien. Perintah per neighbor adalah cara Cisco.",
+                en: "Every neighbor in that group becomes a client. The per-neighbor command is Cisco's way.",
+              },
+            },
+            {
+              q: {
+                id: "MED dari dua ISP dengan AS berbeda tidak dibandingkan. Mengapa?",
+                en: "MEDs from two ISPs with different AS numbers are not compared. Why?",
+              },
+              options: [
+                { id: "MED harus lebih dari 100", en: "MED must exceed 100" },
+                {
+                  id: "Default-nya hanya untuk AS tetangga yang sama",
+                  en: "By default this applies only to the same neighboring AS",
+                },
+                { id: "Junos mengabaikan MED", en: "Junos ignores MED" },
+                { id: "MED hanya dipakai antar router di dalam IBGP", en: "MED is used only between routers inside IBGP" },
+              ],
+              answer: 1,
+              why: {
+                id: "Pakai `path-selection always-compare-med` jika ingin membandingkannya.",
+                en: "Use `path-selection always-compare-med` to compare them.",
+              },
+            },
+            {
+              q: {
+                id: "Perusahaan terhubung ke dua ISP. Bagaimana mencegah trafik ISP 1 ke ISP 2 lewat jaringan Anda?",
+                en: "A company connects to two ISPs. How do you stop ISP 1 to ISP 2 traffic from crossing your network?",
+              },
+              options: [
+                { id: "Iklankan hanya prefix sendiri ke setiap ISP", en: "Advertise only your own prefixes to each ISP" },
+                { id: "Matikan keepalive", en: "Turn off keepalives" },
+                { id: "Aktifkan route reflector", en: "Enable a route reflector" },
+                {
+                  id: "Naikkan local preference ke 500 di kedua router",
+                  en: "Raise local preference to 500 on both routers",
+                },
+              ],
+              answer: 0,
+              why: {
+                id: "Default export akan meneruskan rute ISP 1 ke ISP 2, sehingga term `reject` diperlukan.",
+                en: "The default export would pass ISP 1 routes to ISP 2, so a `reject` term is needed.",
+              },
+            },
+            {
+              q: {
+                id: "Status peer tetap `Active`. Pemeriksaan pertama yang tepat adalah...",
+                en: "A peer stays in `Active`. What is the right first check?",
+              },
+              options: [
+                { id: "Panjang AS path", en: "The AS path length" },
+                { id: "Ping ke peer dan TCP port 179", en: "Ping to the peer and TCP port 179" },
+                { id: "Nilai MED", en: "The MED value" },
+                { id: "Definisi community", en: "The community definition" },
+              ],
+              answer: 1,
+              why: {
+                id: "`Active` berarti router masih mencoba membuka koneksi TCP.",
+                en: "`Active` means the router is still trying to open the TCP connection.",
+              },
+            },
+            {
+              q: { id: "Mengapa sesi IBGP biasanya memakai loopback?", en: "Why do IBGP sessions usually use loopbacks?" },
+              options: [
+                { id: "Sesi bertahan jika satu link fisik putus", en: "The session survives a single physical link failure" },
+                { id: "EBGP melarang loopback", en: "EBGP forbids loopbacks" },
+                { id: "Loopback mengenkripsi sesi", en: "Loopbacks encrypt the session" },
+                {
+                  id: "Agar next hop berubah otomatis menjadi loopback",
+                  en: "So the next hop changes to the loopback automatically",
+                },
+              ],
+              answer: 0,
+              why: {
+                id: "Selama ada jalur lain di IGP, loopback tetap bisa dicapai.",
+                en: "As long as the IGP has another path, the loopback stays reachable.",
+              },
+            },
+            {
+              q: {
+                id: "Apa arti `3/10/8/0` untuk satu peer di `show bgp summary`?",
+                en: "What does `3/10/8/0` mean for a peer in `show bgp summary`?",
+              },
+              options: [
+                { id: "3 hidden, 10 aktif, 8 dikirim", en: "3 hidden, 10 active, 8 sent" },
+                { id: "3 aktif, 10 diterima dari peer, 8 lolos policy", en: "3 active, 10 received, 8 accepted by policy" },
+                { id: "3 peer, 10 group, 8 sesi", en: "3 peers, 10 groups, 8 sessions" },
+                {
+                  id: "3 dikirim ke peer, 10 aktif, 8 ditolak policy",
+                  en: "3 sent to the peer, 10 active, 8 rejected by policy",
+                },
+              ],
+              answer: 1,
+              why: { id: "Angka terakhir adalah rute yang diredam (damped).", en: "The last number is damped routes." },
+            },
+            {
+              q: {
+                id: "Policy mana yang membuat trafik **keluar** lebih memilih ISP 1?",
+                en: "Which policy makes **outbound** traffic prefer ISP 1?",
+              },
+              options: [
+                { id: "Export ke ISP 1 dengan `metric 0`", en: "Export to ISP 1 with `metric 0`" },
+                {
+                  id: "Import dari ISP 2 dengan `local-preference 300`",
+                  en: "Import from ISP 2 with `local-preference 300`",
+                },
+                { id: "Export ke ISP 1 dengan `as-path-prepend`", en: "Export to ISP 1 with `as-path-prepend`" },
+                {
+                  id: "Import dari ISP 1 dengan `local-preference 200`",
+                  en: "Import from ISP 1 with `local-preference 200`",
+                },
+              ],
+              answer: 3,
+              why: {
+                id: "Local preference memengaruhi pilihan semua router di AS Anda.",
+                en: "Local preference affects the choice of every router in your AS.",
+              },
+            },
+            {
+              q: {
+                id: "Bagaimana EBGP dan IBGP dibedakan di konfigurasi Junos?",
+                en: "How does Junos configuration tell EBGP and IBGP apart?",
+              },
+              options: [
+                { id: "Lewat preference", en: "Through the preference" },
+                { id: "Lewat nomor port", en: "Through the port number" },
+                { id: "Lewat nama group", en: "Through the group name" },
+                { id: "Lewat `type` di group", en: "Through the group's `type`" },
+              ],
+              answer: 3,
+              why: {
+                id: "Group `external` juga butuh `peer-as`. Group `internal` memakai AS sendiri.",
+                en: "An `external` group also needs `peer-as`. An `internal` group uses your own AS.",
+              },
+            },
+            {
+              q: {
+                id: "Peer mengirim terlalu banyak prefix karena salah konfigurasi. Fitur mana yang memutus sesinya?",
+                en: "A misconfigured peer sends far too many prefixes. Which feature tears the session down?",
+              },
+              options: [
+                { id: "`authentication-key`", en: "`authentication-key`" },
+                { id: "`multipath`", en: "`multipath`" },
+                { id: "`cluster`", en: "`cluster`" },
+                { id: "`prefix-limit` dengan `teardown`", en: "`prefix-limit` with `teardown`" },
+              ],
+              answer: 3,
+              why: {
+                id: "Tanpa `teardown`, Junos hanya menulis peringatan di log.",
+                en: "Without `teardown`, Junos only logs a warning.",
+              },
+            },
+            {
+              q: {
+                id: "Setelah local preference, AS path, origin, dan MED sama, jalur mana yang menang?",
+                en: "When local preference, AS path, origin, and MED are equal, which path wins?",
+              },
+              options: [
+                { id: "Jalur dengan cluster list terpanjang", en: "The path with the longest cluster list" },
+                { id: "Jalur dengan router ID terbesar", en: "The path with the highest router ID" },
+                { id: "Jalur IBGP atas EBGP", en: "The IBGP path over EBGP" },
+                { id: "Jalur EBGP atas IBGP", en: "The EBGP path over IBGP" },
+              ],
+              answer: 3,
+              why: {
+                id: "Trafik keluar dari AS secepat mungkin lewat peer eksternal langsung.",
+                en: "Traffic leaves the AS as soon as possible through a direct external peer.",
+              },
+            },
+            {
+              q: {
+                id: "Router Cisco dengan hold time 180 terhubung ke router Junos default. Apa hasilnya?",
+                en: "A Cisco router with a 180-second hold time peers with a default Junos router. What happens?",
+              },
+              options: [
+                { id: "Keduanya memakai 90 detik", en: "Both use 90 seconds" },
+                { id: "Sesi ditolak", en: "The session is rejected" },
+                { id: "Keduanya memakai 180 detik", en: "Both use 180 seconds" },
+                { id: "Masing-masing memakai nilainya sendiri", en: "Each uses its own value" },
+              ],
+              answer: 0,
+              why: {
+                id: "Nilai terkecil di pesan OPEN dipakai kedua sisi.",
+                en: "Both sides use the lower value from the OPEN messages.",
+              },
+            },
+            {
+              q: {
+                id: "Anda ingin trafik **masuk** lebih sedikit lewat ISP 2. Cara mana yang umum?",
+                en: "You want less **inbound** traffic through ISP 2. Which method is common?",
+              },
+              options: [
+                { id: "`next-hop self` ke ISP 2", en: "`next-hop self` toward ISP 2" },
+                { id: "`as-path-prepend` di export ke ISP 2", en: "`as-path-prepend` in the export to ISP 2" },
+                { id: "`local-preference` di import dari ISP 2", en: "`local-preference` in the import from ISP 2" },
+                { id: "`multipath` di group ISP 2", en: "`multipath` in the ISP 2 group" },
+              ],
+              answer: 1,
+              why: {
+                id: "AS path yang lebih panjang membuat jaringan lain cenderung memilih jalur lewat ISP 1.",
+                en: "A longer AS path makes other networks tend to choose the path through ISP 1.",
+              },
+            },
+            {
+              q: {
+                id: "Mengapa sebuah rute BGP bisa hidden walau diterima dari peer?",
+                en: "Why can a BGP route be hidden although the peer sent it?",
+              },
+              options: [
+                { id: "Origin-nya IGP", en: "Its origin is IGP" },
+                { id: "MED-nya nol", en: "Its MED is zero" },
+                { id: "Next hop-nya tidak bisa dicapai", en: "Its next hop is unreachable" },
+                { id: "Prefix-nya lebih panjang dari /24", en: "Its prefix is longer than /24" },
+              ],
+              answer: 2,
+              why: {
+                id: "Alasan lain adalah ditolak import policy atau AS sendiri ada di AS path.",
+                en: "Other reasons are a rejecting import policy or your own AS in the AS path.",
+              },
+            },
+          ],
+        },
+        {
+          id: "juniper-8",
+          title: {
+            id: "High availability: LAG, Virtual Chassis, VRRP, dan NSR",
+            en: "High availability: LAG, Virtual Chassis, VRRP, and NSR",
+          },
+          summary: {
+            id: "Redundansi link, perangkat, gateway, dan Routing Engine di Junos: LAG, RTG, Virtual Chassis, VRRP, graceful restart, GRES, NSR, NSB, BFD, dan ISSU.",
+            en: "Redundant links, devices, gateways, and Routing Engines on Junos: LAG, RTG, Virtual Chassis, VRRP, graceful restart, GRES, NSR, NSB, BFD, and ISSU.",
+          },
+          sections: [
+            {
+              title: { id: "Redundansi link", en: "Link redundancy" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**LAG** menggabungkan beberapa link menjadi interface `ae`. Junos meminta jumlah interface `ae` ditulis lebih dulu di `chassis aggregated-devices`. Tanpa langkah itu, `ae0` tidak pernah muncul.",
+                    en: "A **LAG** bundles links into an `ae` interface. Junos wants the number of `ae` interfaces set first under `chassis aggregated-devices`. Without that step, `ae0` never appears.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "LAG dengan LACP", en: "A LAG with LACP" },
+                  code: [
+                    "admin@SW1# set chassis aggregated-devices ethernet device-count 1",
+                    "admin@SW1# set interfaces ge-0/0/0 ether-options 802.3ad ae0",
+                    "admin@SW1# set interfaces ge-0/0/1 ether-options 802.3ad ae0",
+                    "admin@SW1# set interfaces ae0 aggregated-ether-options lacp active",
+                    "admin@SW1# set interfaces ae0 aggregated-ether-options minimum-links 1",
+                    "admin@SW1# set interfaces ae0 unit 0 family ethernet-switching interface-mode trunk",
+                    "admin@SW1# set interfaces ae0 unit 0 family ethernet-switching vlan members all",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Minimal satu sisi harus `lacp active`. Dua sisi `passive` tidak pernah membentuk LAG.",
+                      en: "At least one side must be `lacp active`. Two `passive` sides never form a LAG.",
+                    },
+                    {
+                      id: "Router MX memakai `gigether-options`, bukan `ether-options`.",
+                      en: "MX routers use `gigether-options` instead of `ether-options`.",
+                    },
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Redundant trunk group (RTG)** memasang dua uplink: satu aktif, satu cadangan. Cadangan mengambil alih tanpa menunggu spanning tree. Interface RTG **tidak boleh** ikut RSTP, jadi matikan RSTP di port itu.",
+                    en: "A **redundant trunk group (RTG)** pairs two uplinks: one active, one standby. The standby takes over without waiting for spanning tree. RTG interfaces **cannot** take part in RSTP, so disable RSTP on those ports.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "RTG di switch akses", en: "RTG on an access switch" },
+                  code: [
+                    "admin@SW1# set protocols rstp interface ge-0/0/22 disable",
+                    "admin@SW1# set protocols rstp interface ge-0/0/23 disable",
+                    "admin@SW1# set switch-options redundant-trunk-group group UPLINK interface ge-0/0/22.0 primary",
+                    "admin@SW1# set switch-options redundant-trunk-group group UPLINK interface ge-0/0/23.0",
+                  ].join('\n'),
+                },
+              ],
+            },
+            {
+              title: { id: "Virtual Chassis", en: "Virtual Chassis" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Virtual Chassis** menggabungkan beberapa switch EX menjadi satu perangkat logis dengan satu konfigurasi. Jumlah anggota maksimum tergantung model, umumnya sampai 10. Anggota terhubung lewat **VCP (Virtual Chassis Port)**.",
+                    en: "A **Virtual Chassis** joins several EX switches into one logical device with one configuration. The maximum number of members depends on the model, commonly up to 10. Members connect through **VCPs (Virtual Chassis Ports)**.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Peran anggota", en: "Member roles" },
+                  head: [
+                    { id: "Peran", en: "Role" },
+                    { id: "Tugas", en: "Purpose" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Primary", en: "Primary" },
+                      { id: "Menjalankan control plane untuk semua anggota", en: "Runs the control plane for all members" },
+                    ],
+                    [
+                      { id: "Backup", en: "Backup" },
+                      { id: "Menyimpan status, siap menggantikan primary", en: "Keeps state and is ready to replace the primary" },
+                    ],
+                    [
+                      { id: "Line card", en: "Line card" },
+                      { id: "Meneruskan trafik saja", en: "Forwards traffic only" },
+                    ],
+                  ],
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Pemilihan primary memeriksa **mastership priority** terbesar (default 128), lalu anggota yang sebelumnya menjadi primary, lalu yang menyala paling lama, lalu MAC terkecil.",
+                      en: "The primary election checks the highest **mastership priority** (default 128), then the member that was primary before, then the longest uptime, then the lowest MAC.",
+                    },
+                    {
+                      id: "Dokumentasi lama memakai istilah `master` untuk primary.",
+                      en: "Older documentation says `master` instead of primary.",
+                    },
+                    {
+                      id: "Di Virtual Chassis dengan dua anggota, Juniper menyarankan `no-split-detection` agar anggota yang tersisa tetap bekerja saat pasangannya mati.",
+                      en: "In a two-member Virtual Chassis, Juniper recommends `no-split-detection` so the remaining member keeps working when its partner fails.",
+                    },
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Virtual Chassis preprovisioned", en: "A preprovisioned Virtual Chassis" },
+                  code: [
+                    "admin@VC# set virtual-chassis preprovisioned",
+                    "admin@VC# set virtual-chassis no-split-detection",
+                    "admin@VC# set virtual-chassis member 0 role routing-engine serial-number PE0000000001",
+                    "admin@VC# set virtual-chassis member 1 role routing-engine serial-number PE0000000002",
+                    "admin@VC# run show virtual-chassis",
+                  ].join('\n'),
+                },
+              ],
+            },
+            {
+              title: { id: "VRRP", en: "VRRP" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Junos memakai **VRRP** untuk gateway redundan. Konfigurasinya menempel di alamat interface, bukan di bagian protocol. Default: prioritas 100, advertisement 1 detik, dan preempt aktif.",
+                    en: "Junos uses **VRRP** for redundant gateways. The configuration sits on the interface address, not under protocols. Defaults are priority 100, a 1-second advertisement, and preemption on.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "VRRP dengan pelacakan uplink", en: "VRRP with uplink tracking" },
+                  code: [
+                    "admin@SW1# edit interfaces irb unit 10 family inet address 172.26.10.2/24",
+                    "admin@SW1# set vrrp-group 10 virtual-address 172.26.10.1",
+                    "admin@SW1# set vrrp-group 10 priority 200",
+                    "admin@SW1# set vrrp-group 10 accept-data",
+                    "admin@SW1# set vrrp-group 10 track interface ge-0/0/20.0 priority-cost 120",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Tanpa `accept-data`, primary tidak menjawab ping ke virtual address. Forwarding tetap berjalan.",
+                      en: "Without `accept-data`, the primary does not answer pings to the virtual address. Forwarding still works.",
+                    },
+                    {
+                      id: "Jika uplink mati, prioritas 200 - 120 = 80, lebih kecil dari backup (100), sehingga backup mengambil alih.",
+                      en: "If the uplink fails, the priority becomes 200 - 120 = 80, below the backup's 100, so the backup takes over.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Redundansi Routing Engine", en: "Routing Engine redundancy" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Perangkat dengan dua RE bisa pindah ke RE cadangan. Yang membedakan fitur-fitur ini adalah apa yang tetap berjalan selama perpindahan.",
+                    en: "A device with two REs can fail over to the backup RE. These features differ in what keeps running during the switchover.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Fitur redundansi RE", en: "RE redundancy features" },
+                  head: [
+                    { id: "Fitur", en: "Feature" },
+                    { id: "Yang dipertahankan", en: "What it keeps" },
+                    { id: "Bantuan tetangga", en: "Neighbor help" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Graceful restart", en: "Graceful restart" },
+                      { id: "Forwarding, saat routing protocol dimulai ulang", en: "Forwarding, while routing protocols restart" },
+                      { id: "Dibutuhkan", en: "Needed" },
+                    ],
+                    [
+                      { id: "GRES", en: "GRES" },
+                      { id: "Status interface dan kernel, forwarding", en: "Interface and kernel state, forwarding" },
+                      { id: "Butuh graceful restart atau NSR untuk routing", en: "Needs graceful restart or NSR for routing" },
+                    ],
+                    [
+                      { id: "NSR", en: "NSR" },
+                      { id: "Sesi routing protocol", en: "Routing protocol sessions" },
+                      { id: "Tidak", en: "No" },
+                    ],
+                    [
+                      { id: "NSB", en: "NSB" },
+                      { id: "Status Layer 2 seperti spanning tree", en: "Layer 2 state such as spanning tree" },
+                      { id: "Tidak", en: "No" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "GRES, NSR, dan NSB", en: "GRES, NSR, and NSB" },
+                  code: [
+                    "admin@R1# set chassis redundancy graceful-switchover",
+                    "admin@R1# set routing-options nonstop-routing",
+                    "admin@R1# set protocols layer2-control nonstop-bridging",
+                    "admin@R1# set system commit synchronize",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "NSR dan NSB **mewajibkan** GRES dan `commit synchronize`. Tanpa itu, commit gagal.",
+                      en: "NSR and NSB **require** GRES and `commit synchronize`. Without them, the commit fails.",
+                    },
+                    {
+                      id: "Graceful restart dan NSR tidak bisa aktif bersamaan.",
+                      en: "Graceful restart and NSR cannot be enabled together.",
+                    },
+                    {
+                      id: "Graceful restart diaktifkan dengan `set routing-options graceful-restart`. Mode helper aktif secara default, jadi router Junos sudah membantu tetangganya.",
+                      en: "Enable graceful restart with `set routing-options graceful-restart`. Helper mode is on by default, so a Junos router already helps its neighbors.",
+                    },
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**BFD** mempercepat deteksi kegagalan jalur. **ISSU** (in-service software upgrade) meng-upgrade perangkat dengan dua RE sambil terus meneruskan trafik, dan membutuhkan GRES serta NSR: `request system software in-service-upgrade`. Dukungannya tergantung model dan versi.",
+                    en: "**BFD** speeds up failure detection. **ISSU** (in-service software upgrade) upgrades a dual-RE device while it keeps forwarding, and needs GRES and NSR: `request system software in-service-upgrade`. Support depends on the model and version.",
+                  },
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show lacp interfaces",
+              note: {
+                id: "Status LACP: port harus `Collecting distributing`.",
+                en: "LACP state: ports should be `Collecting distributing`.",
+              },
+            },
+            {
+              cmd: "show interfaces ae0 extensive",
+              note: { id: "Kecepatan gabungan dan statistik setiap anggota.", en: "Combined speed and statistics per member." },
+            },
+            {
+              cmd: "show virtual-chassis",
+              note: { id: "Anggota, peran, prioritas, dan status VCP.", en: "Members, roles, priority, and VCP state." },
+            },
+            {
+              cmd: "show vrrp summary",
+              note: { id: "Status primary atau backup dan virtual address.", en: "Primary or backup state and virtual address." },
+            },
+            {
+              cmd: "show redundant-trunk-group",
+              note: {
+                id: "Link RTG yang aktif dan waktu perpindahan terakhir.",
+                en: "The active RTG link and the last switchover.",
+              },
+            },
+            {
+              cmd: "show task replication",
+              note: {
+                id: "Status sinkronisasi NSR; harus `Complete`.",
+                en: "NSR synchronization state; it should be `Complete`.",
+              },
+            },
+          ],
+          takeaways: [
+            {
+              id: "Isi `device-count` sebelum memakai interface `ae`.",
+              en: "Set `device-count` before using `ae` interfaces.",
+            },
+            { id: "RTG dan RSTP tidak berjalan di port yang sama.", en: "RTG and RSTP do not run on the same port." },
+            {
+              id: "Prioritas terbesar menang di Virtual Chassis dan VRRP.",
+              en: "The highest priority wins in Virtual Chassis and VRRP.",
+            },
+            { id: "NSR butuh GRES dan `commit synchronize`.", en: "NSR needs GRES and `commit synchronize`." },
+            {
+              id: "Graceful restart butuh bantuan tetangga, NSR tidak.",
+              en: "Graceful restart needs help from neighbors, NSR does not.",
+            },
+          ],
+          lab: {
+            title: { id: "VRRP, LAG, dan redundant trunk group", en: "VRRP, a LAG, and a redundant trunk group" },
+            goal: {
+              id: "SW1 dan SW2 berbagi gateway 172.26.10.1 dengan VRRP dan terhubung lewat LAG `ae0`. ACC1 punya dua uplink dalam satu RTG, sehingga RSTP tidak dipakai di uplink itu. Jika uplink SW1 ke R1 putus, SW2 menjadi gateway.",
+              en: "SW1 and SW2 share the gateway 172.26.10.1 through VRRP and connect over the LAG `ae0`. ACC1 has two uplinks in one RTG, so RSTP is not used on them. If SW1 loses its link to R1, SW2 becomes the gateway.",
+            },
+            topology: {
+              height: 460,
+              nodes: [
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 400,
+                  y: 60,
+                  notes: ["Lo0: 10.255.8.1"],
+                },
+                {
+                  name: "SW1",
+                  type: "switch",
+                  x: 140,
+                  y: 210,
+                  notes: ["VRRP 200", "172.26.10.2"],
+                },
+                {
+                  name: "SW2",
+                  type: "switch",
+                  x: 660,
+                  y: 210,
+                  notes: ["VRRP 100", "172.26.10.3"],
+                },
+                {
+                  name: "ACC1",
+                  type: "switch",
+                  x: 400,
+                  y: 340,
+                  notes: ["RTG UPLINK"],
+                },
+                {
+                  name: "PC1",
+                  type: "pc",
+                  x: 400,
+                  y: 430,
+                  notes: [],
+                },
+              ],
+              links: [
+                {
+                  a: "R1",
+                  b: "SW1",
+                  aPort: "ge-0/0/1",
+                  bPort: "ge-0/0/20",
+                  net: "10.8.1.0/30",
+                },
+                {
+                  a: "R1",
+                  b: "SW2",
+                  aPort: "ge-0/0/2",
+                  bPort: "ge-0/0/20",
+                  net: "10.8.2.0/30",
+                },
+                {
+                  a: "SW1",
+                  b: "SW2",
+                  aPort: "ae0",
+                  bPort: "ae0",
+                  net: "LAG, VLAN 10",
+                },
+                {
+                  a: "SW1",
+                  b: "ACC1",
+                  aPort: "ge-0/0/22",
+                  bPort: "ge-0/0/22",
+                  net: "Primary",
+                },
+                {
+                  a: "SW2",
+                  b: "ACC1",
+                  aPort: "ge-0/0/22",
+                  bPort: "ge-0/0/23",
+                  net: "Backup",
+                },
+                {
+                  a: "ACC1",
+                  b: "PC1",
+                  aPort: "ge-0/0/10",
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "SW1",
+                code: [
+                  "set system host-name SW1",
+                  "set system services ssh root-login deny",
+                  "set chassis aggregated-devices ethernet device-count 1",
+                  "set vlans STAF vlan-id 10",
+                  "set vlans STAF l3-interface irb.10",
+                  "#",
+                  "set interfaces ge-0/0/0 ether-options 802.3ad ae0",
+                  "set interfaces ge-0/0/1 ether-options 802.3ad ae0",
+                  "set interfaces ae0 description \"To SW2\"",
+                  "set interfaces ae0 aggregated-ether-options lacp active",
+                  "set interfaces ae0 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ae0 unit 0 family ethernet-switching vlan members STAF",
+                  "set interfaces ge-0/0/22 description \"To ACC1\"",
+                  "set interfaces ge-0/0/22 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ge-0/0/22 unit 0 family ethernet-switching vlan members STAF",
+                  "set interfaces ge-0/0/20 description \"To R1\"",
+                  "set interfaces ge-0/0/20 unit 0 family inet address 10.8.1.2/30",
+                  "#",
+                  "set interfaces irb unit 10 family inet address 172.26.10.2/24 vrrp-group 10 virtual-address 172.26.10.1",
+                  "set interfaces irb unit 10 family inet address 172.26.10.2/24 vrrp-group 10 priority 200",
+                  "set interfaces irb unit 10 family inet address 172.26.10.2/24 vrrp-group 10 accept-data",
+                  "set interfaces irb unit 10 family inet address 172.26.10.2/24 vrrp-group 10 track interface ge-0/0/20.0 priority-cost 120",
+                  "#",
+                  "set protocols rstp interface ae0",
+                  "set protocols rstp interface ge-0/0/22 disable",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/20.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface irb.10 passive",
+                ].join('\n'),
+              },
+              {
+                device: "SW2",
+                code: [
+                  "set system host-name SW2",
+                  "set system services ssh root-login deny",
+                  "set chassis aggregated-devices ethernet device-count 1",
+                  "set vlans STAF vlan-id 10",
+                  "set vlans STAF l3-interface irb.10",
+                  "#",
+                  "set interfaces ge-0/0/0 ether-options 802.3ad ae0",
+                  "set interfaces ge-0/0/1 ether-options 802.3ad ae0",
+                  "set interfaces ae0 description \"To SW1\"",
+                  "set interfaces ae0 aggregated-ether-options lacp active",
+                  "set interfaces ae0 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ae0 unit 0 family ethernet-switching vlan members STAF",
+                  "set interfaces ge-0/0/22 description \"To ACC1\"",
+                  "set interfaces ge-0/0/22 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ge-0/0/22 unit 0 family ethernet-switching vlan members STAF",
+                  "set interfaces ge-0/0/20 description \"To R1\"",
+                  "set interfaces ge-0/0/20 unit 0 family inet address 10.8.2.2/30",
+                  "#",
+                  "set interfaces irb unit 10 family inet address 172.26.10.3/24 vrrp-group 10 virtual-address 172.26.10.1",
+                  "set interfaces irb unit 10 family inet address 172.26.10.3/24 vrrp-group 10 priority 100",
+                  "set interfaces irb unit 10 family inet address 172.26.10.3/24 vrrp-group 10 accept-data",
+                  "#",
+                  "set protocols rstp interface ae0",
+                  "set protocols rstp interface ge-0/0/22 disable",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/20.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface irb.10 passive",
+                ].join('\n'),
+              },
+              {
+                device: "ACC1",
+                code: [
+                  "set system host-name ACC1",
+                  "set system services ssh root-login deny",
+                  "set vlans STAF vlan-id 10",
+                  "set interfaces ge-0/0/22 description \"To SW1\"",
+                  "set interfaces ge-0/0/22 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ge-0/0/22 unit 0 family ethernet-switching vlan members STAF",
+                  "set interfaces ge-0/0/23 description \"To SW2\"",
+                  "set interfaces ge-0/0/23 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ge-0/0/23 unit 0 family ethernet-switching vlan members STAF",
+                  "set interfaces ge-0/0/10 unit 0 family ethernet-switching interface-mode access",
+                  "set interfaces ge-0/0/10 unit 0 family ethernet-switching vlan members STAF",
+                  "#",
+                  "set switch-options redundant-trunk-group group UPLINK interface ge-0/0/22.0 primary",
+                  "set switch-options redundant-trunk-group group UPLINK interface ge-0/0/23.0",
+                  "set protocols rstp interface ge-0/0/22 disable",
+                  "set protocols rstp interface ge-0/0/23 disable",
+                  "set protocols rstp interface ge-0/0/10 edge",
+                  "set protocols rstp bpdu-block-on-edge",
+                ].join('\n'),
+              },
+              {
+                device: "R1",
+                code: [
+                  "set system host-name R1",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.8.1/32",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.8.1.1/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 10.8.2.1/30",
+                  "#",
+                  "set routing-options router-id 10.255.8.1",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 interface-type p2p",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show lacp interfaces` di SW1 menampilkan kedua anggota `ae0` sebagai `Collecting distributing`.",
+                en: "`show lacp interfaces` on SW1 shows both `ae0` members as `Collecting distributing`.",
+              },
+              {
+                id: "`show vrrp summary` menampilkan SW1 sebagai primary dan SW2 sebagai backup.",
+                en: "`show vrrp summary` shows SW1 as primary and SW2 as backup.",
+              },
+              {
+                id: "`show redundant-trunk-group` di ACC1 menampilkan ge-0/0/22 aktif. Cabut kabelnya, dan ge-0/0/23 mengambil alih.",
+                en: "`show redundant-trunk-group` on ACC1 shows ge-0/0/22 active. Unplug it and ge-0/0/23 takes over.",
+              },
+              {
+                id: "Jalankan ping terus-menerus dari PC1 ke 10.255.8.1, lalu matikan ge-0/0/20 di SW1. SW2 menjadi primary dan ping berlanjut.",
+                en: "Run a continuous ping from PC1 to 10.255.8.1, then disable ge-0/0/20 on SW1. SW2 becomes primary and the pings continue.",
+              },
+              {
+                id: "Hapus `accept-data` di kedua switch. Ping ke 172.26.10.1 gagal, tetapi ping ke 10.255.8.1 tetap berhasil.",
+                en: "Remove `accept-data` on both switches. Pings to 172.26.10.1 fail, but pings to 10.255.8.1 still work.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: {
+                id: "Konfigurasi `ae0` sudah di-commit, tetapi interface-nya tidak muncul. Apa yang kurang?",
+                en: "`ae0` is configured and committed, but the interface does not appear. What is missing?",
+              },
+              options: [
+                { id: "`system commit synchronize`", en: "`system commit synchronize`" },
+                { id: "`interfaces ae0 enable`", en: "`interfaces ae0 enable`" },
+                {
+                  id: "`chassis aggregated-devices ethernet device-count`",
+                  en: "`chassis aggregated-devices ethernet device-count`",
+                },
+                { id: "`protocols lacp enable`", en: "`protocols lacp enable`" },
+              ],
+              answer: 2,
+              why: {
+                id: "Junos membuat interface `ae` sesuai jumlah di `device-count`.",
+                en: "Junos creates `ae` interfaces according to `device-count`.",
+              },
+            },
+            {
+              q: {
+                id: "Kedua sisi LAG memakai `lacp passive`. Apa hasilnya?",
+                en: "Both sides of a LAG use `lacp passive`. What happens?",
+              },
+              options: [
+                { id: "LAG tidak terbentuk", en: "The LAG does not form" },
+                { id: "LAG terbentuk tanpa LACP", en: "The LAG forms without LACP" },
+                { id: "Satu sisi berubah menjadi active", en: "One side changes to active" },
+                { id: "Hanya satu link yang dipakai", en: "Only one link is used" },
+              ],
+              answer: 0,
+              why: {
+                id: "Sisi passive hanya menjawab, jadi tidak ada yang memulai.",
+                en: "A passive side only responds, so nobody starts.",
+              },
+            },
+            {
+              q: { id: "Mengapa RSTP harus dimatikan di interface RTG?", en: "Why must RSTP be disabled on RTG interfaces?" },
+              options: [
+                {
+                  id: "RSTP akan menghapus VLAN dari trunk setiap kali link berpindah",
+                  en: "RSTP would remove VLANs from the trunk at every switchover",
+                },
+                {
+                  id: "Satu interface tidak bisa memakai RTG dan spanning tree sekaligus",
+                  en: "An interface cannot use RTG and spanning tree together",
+                },
+                { id: "RSTP menghapus VLAN", en: "RSTP removes VLANs" },
+                { id: "RTG membutuhkan OSPF", en: "RTG needs OSPF" },
+              ],
+              answer: 1,
+              why: {
+                id: "RTG sudah mencegah loop dengan memblokir link cadangan.",
+                en: "RTG already prevents a loop by blocking the standby link.",
+              },
+            },
+            {
+              q: {
+                id: "Anggota mana yang menjadi primary di Virtual Chassis dengan prioritas 128, 255, dan 200?",
+                en: "Which Virtual Chassis member becomes primary with priorities 128, 255, and 200?",
+              },
+              options: [
+                { id: "Yang MAC-nya terbesar", en: "The highest MAC address" },
+                { id: "Yang nomor anggotanya terkecil", en: "The lowest member number" },
+                { id: "Yang prioritasnya 128", en: "The one with priority 128" },
+                { id: "Yang prioritasnya 255", en: "The one with priority 255" },
+              ],
+              answer: 3,
+              why: { id: "Mastership priority terbesar menang.", en: "The highest mastership priority wins." },
+            },
+            {
+              q: { id: "Apa peran line card di Virtual Chassis?", en: "What does a line card do in a Virtual Chassis?" },
+              options: [
+                {
+                  id: "Menyimpan konfigurasi cadangan untuk semua anggota",
+                  en: "Stores a backup configuration for all members",
+                },
+                { id: "Mengelola lisensi", en: "Manages licenses" },
+                { id: "Menjadi route reflector", en: "Acts as a route reflector" },
+                {
+                  id: "Meneruskan trafik tanpa menjalankan control plane",
+                  en: "Forwards traffic without running the control plane",
+                },
+              ],
+              answer: 3,
+              why: {
+                id: "Control plane dijalankan primary, dengan backup sebagai cadangan.",
+                en: "The primary runs the control plane, with the backup standing by.",
+              },
+            },
+            {
+              q: {
+                id: "Virtual Chassis dua anggota kehilangan satu anggota, dan yang tersisa menonaktifkan diri. Perintah mana yang mencegahnya?",
+                en: "A two-member Virtual Chassis loses one member, and the survivor deactivates itself. Which command prevents this?",
+              },
+              options: [
+                { id: "`set chassis redundancy graceful-switchover`", en: "`set chassis redundancy graceful-switchover`" },
+                { id: "`set virtual-chassis no-split-detection`", en: "`set virtual-chassis no-split-detection`" },
+                { id: "`set virtual-chassis preprovisioned`", en: "`set virtual-chassis preprovisioned`" },
+                { id: "`set virtual-chassis member 0 role line-card`", en: "`set virtual-chassis member 0 role line-card`" },
+              ],
+              answer: 1,
+              why: {
+                id: "Dengan dua anggota, split detection bisa mengira anggota yang mati sebagai pecahan chassis.",
+                en: "With two members, split detection can mistake a dead member for a split chassis.",
+              },
+            },
+            {
+              q: { id: "Berapa prioritas VRRP default di Junos?", en: "What is the default VRRP priority on Junos?" },
+              options: [
+                { id: "1", en: "1" },
+                { id: "255", en: "255" },
+                { id: "128", en: "128" },
+                { id: "100", en: "100" },
+              ],
+              answer: 3,
+              why: {
+                id: "Nilai 255 dipakai router yang memiliki virtual address sebagai alamatnya sendiri.",
+                en: "The value 255 is for a router that owns the virtual address.",
+              },
+            },
+            {
+              q: {
+                id: "Virtual address VRRP meneruskan trafik, tetapi tidak menjawab ping. Apa yang ditambahkan?",
+                en: "The VRRP virtual address forwards traffic but does not answer pings. What do you add?",
+              },
+              options: [
+                { id: "`accept-data`", en: "`accept-data`" },
+                { id: "`rpf-check`", en: "`rpf-check`" },
+                { id: "`virtual-link`", en: "`virtual-link`" },
+                { id: "`preempt`", en: "`preempt`" },
+              ],
+              answer: 0,
+              why: {
+                id: "Secara default, primary hanya meneruskan paket dan tidak menerima paket untuk virtual address.",
+                en: "By default, the primary forwards packets but does not accept those addressed to the virtual address.",
+              },
+            },
+            {
+              q: {
+                id: "SW1 berprioritas 200 dan SW2 100. Uplink SW1 mati dengan `priority-cost 50`. Apa yang terjadi?",
+                en: "SW1 has priority 200 and SW2 has 100. SW1's uplink fails with `priority-cost 50`. What happens?",
+              },
+              options: [
+                { id: "Keduanya menjadi primary", en: "Both become primary" },
+                { id: "SW1 tetap primary dengan prioritas 150", en: "SW1 stays primary with priority 150" },
+                { id: "VRRP berhenti", en: "VRRP stops" },
+                { id: "SW2 menjadi primary karena uplink-nya aktif", en: "SW2 becomes primary because its uplink is up" },
+              ],
+              answer: 1,
+              why: {
+                id: "150 masih lebih besar dari 100. Cost harus lebih dari 100 agar SW2 mengambil alih.",
+                en: "150 is still above 100. The cost must exceed 100 for SW2 to take over.",
+              },
+            },
+            {
+              q: {
+                id: "Fitur mana yang menjaga sesi BGP tetap hidup saat RE berpindah, tanpa bantuan tetangga?",
+                en: "Which feature keeps BGP sessions alive through an RE switchover without help from neighbors?",
+              },
+              options: [
+                { id: "NSR", en: "NSR" },
+                { id: "GRES saja", en: "GRES alone" },
+                { id: "Graceful restart", en: "Graceful restart" },
+                { id: "RTG", en: "RTG" },
+              ],
+              answer: 0,
+              why: {
+                id: "NSR menyalin status routing protocol ke RE cadangan.",
+                en: "NSR replicates routing protocol state to the backup RE.",
+              },
+            },
+            {
+              q: {
+                id: "Commit NSR gagal. Dua pengaturan apa yang harus ada?",
+                en: "An NSR commit fails. Which two settings must exist?",
+              },
+              options: [
+                { id: "GRES dan `commit synchronize`", en: "GRES and `commit synchronize`" },
+                { id: "LACP dan RTG", en: "LACP and RTG" },
+                { id: "Graceful restart dan `nonstop-bridging`", en: "Graceful restart and `nonstop-bridging`" },
+                { id: "NSB dan VRRP", en: "NSB and VRRP" },
+              ],
+              answer: 0,
+              why: {
+                id: "Kedua RE harus punya konfigurasi yang sama dan status kernel yang disalin.",
+                en: "Both REs need the same configuration and replicated kernel state.",
+              },
+            },
+            {
+              q: { id: "Apa yang dipertahankan NSB?", en: "What does NSB preserve?" },
+              options: [
+                { id: "Sesi BGP", en: "BGP sessions" },
+                { id: "Status protocol Layer 2", en: "Layer 2 protocol state" },
+                { id: "File log", en: "Log files" },
+                { id: "Virtual address VRRP saja", en: "VRRP virtual addresses only" },
+              ],
+              answer: 1,
+              why: {
+                id: "Contohnya status spanning tree, sehingga topologi Layer 2 tidak dihitung ulang.",
+                en: "One example is spanning tree state, so the Layer 2 topology is not recalculated.",
+              },
+            },
+            {
+              q: {
+                id: "Kombinasi mana yang **tidak** boleh diaktifkan bersamaan?",
+                en: "Which combination must **not** be enabled together?",
+              },
+              options: [
+                { id: "GRES dan NSR", en: "GRES and NSR" },
+                { id: "BFD dan OSPF", en: "BFD and OSPF" },
+                { id: "GRES dan NSB", en: "GRES and NSB" },
+                { id: "Graceful restart dan NSR", en: "Graceful restart and NSR" },
+              ],
+              answer: 3,
+              why: {
+                id: "Graceful restart memberi tahu tetangga soal restart, sedangkan NSR menyembunyikannya.",
+                en: "Graceful restart tells neighbors about the restart, while NSR hides it.",
+              },
+            },
+            {
+              q: {
+                id: "GRES aktif tanpa NSR dan tanpa graceful restart. Apa yang terjadi saat RE berpindah?",
+                en: "GRES is on without NSR or graceful restart. What happens at an RE switchover?",
+              },
+              options: [
+                { id: "Konfigurasi kembali ke factory default", en: "The configuration returns to factory default" },
+                { id: "Adjacency routing putus lalu dibangun ulang", en: "Routing adjacencies drop and are rebuilt" },
+                {
+                  id: "Tidak ada dampak, karena sesi routing disalin",
+                  en: "There is no impact, because routing sessions are replicated",
+                },
+                { id: "Semua interface mati", en: "All interfaces go down" },
+              ],
+              answer: 1,
+              why: {
+                id: "GRES hanya menjaga status interface dan kernel. `rpd` di RE baru mulai dari awal.",
+                en: "GRES keeps only interface and kernel state. `rpd` on the new RE starts fresh.",
+              },
+            },
+            {
+              q: {
+                id: "Router MX menolak `ether-options 802.3ad ae0`. Apa sintaks yang dipakai?",
+                en: "An MX router rejects `ether-options 802.3ad ae0`. Which syntax does it use?",
+              },
+              options: [
+                { id: "`gigether-options 802.3ad ae0`", en: "`gigether-options 802.3ad ae0`" },
+                { id: "`channel-group ae0 mode active`", en: "`channel-group ae0 mode active`" },
+                { id: "`aggregated-options ae0`", en: "`aggregated-options ae0`" },
+                { id: "`lag-options ae0`", en: "`lag-options ae0`" },
+              ],
+              answer: 0,
+              why: {
+                id: "Nama bagian ini berbeda antara keluarga MX dan EX.",
+                en: "The statement name differs between the MX and EX families.",
+              },
+            },
+            {
+              q: {
+                id: "Apa manfaat Virtual Chassis dibandingkan dua switch terpisah?",
+                en: "What does a Virtual Chassis offer over two separate switches?",
+              },
+              options: [
+                { id: "Enkripsi antar port", en: "Encryption between ports" },
+                { id: "Dua control plane yang aktif bersamaan", en: "Two active control planes at once" },
+                { id: "Satu konfigurasi dan LAG lintas anggota", en: "One configuration and LAGs across members" },
+                { id: "Tidak butuh kabel antar switch", en: "No cables between the switches" },
+              ],
+              answer: 2,
+              why: {
+                id: "Server bisa memakai LAG ke dua anggota, sehingga tetap terhubung jika satu switch mati.",
+                en: "A server can use a LAG to two members and stay connected if one switch fails.",
+              },
+            },
+            {
+              q: { id: "Fitur mana yang dibutuhkan ISSU?", en: "What does ISSU need?" },
+              options: [
+                { id: "Satu RE dan RSTP", en: "One RE and RSTP" },
+                { id: "Dua perangkat dengan VRRP", en: "Two devices with VRRP" },
+                { id: "Dua perangkat yang terhubung lewat LAG", en: "Two devices connected by a LAG" },
+                { id: "Dua RE dengan GRES dan NSR", en: "Two REs with GRES and NSR" },
+              ],
+              answer: 3,
+              why: {
+                id: "RE cadangan di-upgrade dulu, lalu peran dipindahkan tanpa menghentikan forwarding.",
+                en: "The backup RE is upgraded first, then the role moves without stopping forwarding.",
+              },
+            },
+            {
+              q: {
+                id: "Preempt aktif secara default di VRRP Junos. Apa artinya?",
+                en: "Preemption is on by default for VRRP on Junos. What does that mean?",
+              },
+              options: [
+                { id: "Virtual address berubah setiap hari", en: "The virtual address changes daily" },
+                {
+                  id: "Router yang pertama menyala selalu menjadi primary, apa pun prioritasnya",
+                  en: "The first router to boot is always primary, whatever its priority",
+                },
+                {
+                  id: "Router berprioritas lebih tinggi mengambil kembali peran primary",
+                  en: "A higher-priority router takes the primary role back",
+                },
+                { id: "Backup tidak pernah mengambil alih", en: "The backup never takes over" },
+              ],
+              answer: 2,
+              why: {
+                id: "Pakai `no-preempt` jika Anda ingin menghindari perpindahan kedua.",
+                en: "Use `no-preempt` to avoid a second switchover.",
+              },
+            },
+            {
+              q: {
+                id: "`minimum-links 2` diatur di `ae0` yang punya dua link, lalu satu link putus. Apa yang terjadi?",
+                en: "`minimum-links 2` is set on a two-link `ae0`, and one link fails. What happens?",
+              },
+              options: [
+                { id: "LACP berubah ke passive", en: "LACP changes to passive" },
+                { id: "Link cadangan RTG aktif", en: "The RTG standby link activates" },
+                { id: "Seluruh `ae0` menjadi down", en: "The whole `ae0` goes down" },
+                { id: "`ae0` tetap up dengan satu link", en: "`ae0` stays up with one link" },
+              ],
+              answer: 2,
+              why: {
+                id: "Berguna jika satu link saja tidak cukup dan Anda ingin trafik pindah ke jalur lain.",
+                en: "This helps when one link is not enough and you want traffic to move to another path.",
+              },
+            },
+            {
+              q: {
+                id: "Router Junos tidak dikonfigurasi graceful restart, tetapi tetangganya memakainya. Apa peran router Junos?",
+                en: "A Junos router has no graceful restart configuration, but its neighbor uses it. What role does the Junos router play?",
+              },
+              options: [
+                { id: "Backup RE", en: "The backup RE" },
+                { id: "Router yang restart", en: "The restarting router" },
+                { id: "Helper, karena mode itu aktif secara default", en: "Helper, because that mode is on by default" },
+                { id: "Tidak membantu sampai dikonfigurasi", en: "It does not help until configured" },
+              ],
+              answer: 2,
+              why: {
+                id: "Helper tetap meneruskan trafik ke tetangga yang sedang memulai ulang protocol-nya.",
+                en: "A helper keeps forwarding to the neighbor while it restarts its protocols.",
+              },
+            },
+          ],
+        },
+      ],
+    },
   ],
   roadmap: [
     {
@@ -18559,6 +25452,139 @@ window.STUDY_DATA = {
         { id: "Susun rencana lab lanjutan untuk topik yang lemah", en: "Plan follow-up labs for your weak topics" },
       ],
       chapters: ["ccie-1", "ccie-2", "ccie-3", "ccie-4", "ccie-5"],
+    },
+    {
+      day: 31,
+      track: "juniper",
+      title: { id: "CLI Junos, commit, dan rollback", en: "The Junos CLI, commits, and rollbacks" },
+      tasks: [
+        {
+          id: "Siapkan lab Junos, misalnya Juniper vLabs atau vJunos di EVE-NG",
+          en: "Set up a Junos lab, such as Juniper vLabs or vJunos in EVE-NG",
+        },
+        {
+          id: "Lab dan quiz Ch 1: `commit confirmed` dan rollback",
+          en: "Ch 1 lab and quiz: `commit confirmed` and rollbacks",
+        },
+      ],
+      chapters: ["juniper-1"],
+    },
+    {
+      day: 32,
+      track: "juniper",
+      title: { id: "Konfigurasi awal dan pemeliharaan", en: "Initial setup and maintenance" },
+      tasks: [
+        {
+          id: "Konfigurasikan router dari factory default sampai bisa diakses lewat SSH",
+          en: "Take a router from factory default to SSH access",
+        },
+        { id: "Selesaikan quiz Ch 2", en: "Finish the Ch 2 quiz" },
+      ],
+      chapters: ["juniper-2"],
+    },
+    {
+      day: 33,
+      track: "juniper",
+      title: { id: "Routing policy dan firewall filter", en: "Routing policy and firewall filters" },
+      tasks: [
+        {
+          id: "Lab Ch 3: static route ke OSPF dan filter di `lo0`",
+          en: "Ch 3 lab: a static route into OSPF and a filter on `lo0`",
+        },
+        {
+          id: "Hafalkan preference Junos dan bandingkan dengan AD Cisco",
+          en: "Memorize Junos preferences and compare them with Cisco ADs",
+        },
+      ],
+      chapters: ["juniper-3"],
+    },
+    {
+      day: 34,
+      track: "juniper",
+      title: { id: "Switching EX dan keamanan Layer 2", en: "EX switching and Layer 2 security" },
+      tasks: [
+        { id: "Lab Ch 4: VLAN, IRB, dan RSTP di dua switch", en: "Ch 4 lab: VLANs, IRB, and RSTP on two switches" },
+        { id: "Selesaikan quiz Ch 4", en: "Finish the Ch 4 quiz" },
+      ],
+      chapters: ["juniper-4"],
+    },
+    {
+      day: 35,
+      track: "juniper",
+      title: { id: "OSPF dan IS-IS di Junos", en: "OSPF and IS-IS on Junos" },
+      tasks: [
+        {
+          id: "Lab Ch 5: NSSA dan pertukaran rute dengan IS-IS",
+          en: "Ch 5 lab: an NSSA and route exchange with IS-IS",
+        },
+        {
+          id: "Bandingkan konfigurasinya dengan lab OSPF dan IS-IS di Cisco",
+          en: "Compare the configuration with the Cisco OSPF and IS-IS labs",
+        },
+      ],
+      chapters: ["juniper-5"],
+    },
+    {
+      day: 36,
+      track: "juniper",
+      title: { id: "Routing instance, FBF, dan tunnel", en: "Routing instances, FBF, and tunnels" },
+      tasks: [
+        {
+          id: "Lab Ch 6: trafik web lewat ISP kedua dan tunnel GRE",
+          en: "Ch 6 lab: web traffic through the second ISP and a GRE tunnel",
+        },
+        { id: "Selesaikan quiz Ch 6", en: "Finish the Ch 6 quiz" },
+      ],
+      chapters: ["juniper-6"],
+    },
+    {
+      day: 37,
+      track: "juniper",
+      title: { id: "BGP di Junos", en: "BGP on Junos" },
+      tasks: [
+        {
+          id: "Lab Ch 7: dua ISP dengan jalur utama dan cadangan",
+          en: "Ch 7 lab: two ISPs with a main and a backup path",
+        },
+        {
+          id: "Tulis urutan pemilihan jalur Junos tanpa melihat catatan",
+          en: "Write the Junos path selection order from memory",
+        },
+      ],
+      chapters: ["juniper-7"],
+    },
+    {
+      day: 38,
+      track: "juniper",
+      title: { id: "High availability", en: "High availability" },
+      tasks: [
+        { id: "Lab Ch 8: LAG, VRRP, dan RTG", en: "Ch 8 lab: a LAG, VRRP, and RTG" },
+        { id: "Selesaikan quiz Ch 8", en: "Finish the Ch 8 quiz" },
+      ],
+      chapters: ["juniper-8"],
+    },
+    {
+      day: 39,
+      track: "juniper",
+      title: { id: "Latihan setara JNCIA-Junos", en: "JNCIA-Junos practice" },
+      tasks: [
+        { id: "Kerjakan quiz Ch 1 sampai 3 dalam mode Ujian", en: "Take the Ch 1 to 3 quizzes in Exam mode" },
+        { id: "Ulangi topik yang nilainya di bawah 80%", en: "Review topics where you scored below 80%" },
+      ],
+      chapters: ["juniper-1", "juniper-2", "juniper-3"],
+    },
+    {
+      day: 40,
+      track: "juniper",
+      title: { id: "Latihan setara JNCIS-ENT", en: "JNCIS-ENT practice" },
+      tasks: [
+        { id: "Kerjakan quiz Ch 4 sampai 8 dalam mode Ujian", en: "Take the Ch 4 to 8 quizzes in Exam mode" },
+        {
+          id: "Bangun ulang satu lab tanpa melihat contoh konfigurasi",
+          en: "Rebuild one lab without the sample configuration",
+        },
+      ],
+      chapters: ["juniper-4", "juniper-5", "juniper-6", "juniper-7", "juniper-8"],
     },
   ],
 };

@@ -75,7 +75,7 @@
   /* ---------- Syntax highlighting ---------- */
 
   const TOKENS = {
-    cli: /(?<str>"[^"]*")|(?<num>\b\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?\b|\b[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,}(?:\/\d{1,3})?|\b\d+(?:[\/.:]\d+)*\b)|(?<bad>\b(?:no|deny|drop|shutdown)\b)/gi,
+    cli: /(?<str>"[^"]*")|(?<num>\b\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?\b|\b[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,}(?:\/\d{1,3})?|\b\d+(?:[\/.:]\d+)*\b)|(?<bad>\b(?:no|deny|drop|shutdown|discard|reject)\b)/gi,
     py: /(?<com>#.*$)|(?<str>"[^"]*"|'[^']*')|(?<key>\b(?:import|from|as|def|return|for|in|if|else|elif|with|print|try|except|True|False|None)\b)|(?<num>\b\d+\b)/gm,
     json: /(?<key>"[^"]*"(?=\s*:))|(?<str>"[^"]*")|(?<num>\b\d+(?:\.\d+)?\b|\btrue\b|\bfalse\b|\bnull\b)/g,
     yaml: /(?<com>#.*$)|(?<key>^[\s-]*[\w.\-]+(?=:))|(?<str>"[^"]*"|'[^']*')|(?<num>\b\d+\b)/gm,
@@ -96,8 +96,8 @@
   function highlight(code, lang) {
     if (lang !== 'cli') return paint(code, lang === 'out' ? 'cli' : lang);
     return code.split('\n').map((line) => {
-      if (/^\s*!/.test(line)) return `<span class="tk-c">${esc(line)}</span>`;
-      const [, prompt, indent, word, rest] = line.match(/^([\w.\-]+(?:\([\w.\-]+\))?[#>]\s?)?(\s*)(\S*)(.*)$/);
+      if (/^\s*!|^#/.test(line)) return `<span class="tk-c">${esc(line)}</span>`;
+      const [, prompt, indent, word, rest] = line.match(/^([\w.@\-]+(?:\([\w.\-]+\))?[#>]\s?)?(\s*)(\S*)(.*)$/);
       return (prompt ? `<span class="tk-p">${esc(prompt)}</span>` : '') + indent
         + (/^(no|deny)$/.test(word) ? `<span class="tk-x">${word}</span>` : `<span class="tk-k">${esc(word)}</span>`)
         + paint(rest, 'cli');
@@ -870,6 +870,7 @@
   const quizChapter = () => chapterById.get($('#quiz')?.dataset.id);
 
   const clickActions = {
+    reload() { location.reload(); },
     skip(el, event) {
       event.preventDefault();
       $('#view').focus();
@@ -1033,5 +1034,46 @@
     refreshKeepingPlace(render);
   });
 
+  /* ---------- Pemberitahuan versi baru ---------- */
+
+  // Tab yang dibiarkan terbuka tidak memuat ulang file, jadi periksa saat tab dipakai lagi.
+  const UPDATE_INTERVAL = 60 * 1000;
+  let lastUpdateCheck = Date.now();
+
+  async function checkForUpdate() {
+    if (document.hidden || !$('#update').hidden || Date.now() - lastUpdateCheck < UPDATE_INTERVAL) return;
+    lastUpdateCheck = Date.now();
+    try {
+      const changed = await Promise.all(Object.entries(window.APP_STAMPS ?? {}).map(async ([file, stamp]) => {
+        const res = await fetch(file, { method: 'HEAD', cache: 'no-cache' });
+        const latest = res.headers.get('last-modified') || res.headers.get('etag');
+        return res.ok && Boolean(stamp && latest) && latest !== stamp;
+      }));
+      if (changed.includes(true)) $('#update').hidden = false;
+    } catch { /* offline: coba lagi nanti */ }
+  }
+
+  document.addEventListener('visibilitychange', checkForUpdate);
+  window.addEventListener('focus', checkForUpdate);
+  window.addEventListener('hashchange', checkForUpdate);
+
+  /* ---------- Posisi baca saat halaman dimuat ulang ---------- */
+
+  // Halaman digambar setelah browser selesai memuat, jadi browser tidak bisa memulihkan posisinya sendiri.
+  const SCROLL_KEY = 'netstudy.scroll';
+
+  function restoreScroll() {
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(SCROLL_KEY)); } catch { /* mode privat */ }
+    const type = performance.getEntriesByType('navigation')[0]?.type;
+    if (saved?.hash !== location.hash || !['reload', 'back_forward'].includes(type)) return;
+    requestAnimationFrame(() => window.scrollTo({ top: saved.y, behavior: 'instant' }));
+  }
+
+  window.addEventListener('pagehide', () => {
+    try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ hash: location.hash, y: window.scrollY })); } catch { /* mode privat */ }
+  });
+
   render();
+  restoreScroll();
 })();

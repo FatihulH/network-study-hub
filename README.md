@@ -1,6 +1,6 @@
 # Network Engineering Study Hub
 
-Aplikasi belajar CCNA, CCNP ENCOR, CCIE Enterprise, dan Juniper (JNCIA-Junos, JNCIS-ENT) dalam bahasa Indonesia dan English: 27 chapter dengan gambar topologi dan contoh konfigurasi, 540 soal, dan roadmap 40 hari. HTML, CSS, dan JavaScript murni, tanpa proses build.
+Aplikasi belajar CCNA, CCNP ENCOR, CCIE Enterprise, dan Juniper (JNCIA-Junos, JNCIS-ENT, JNCIP-ENT) dalam bahasa Indonesia dan English: 32 chapter dengan gambar topologi dan contoh konfigurasi, 640 soal, dan roadmap 46 hari. HTML, CSS, dan JavaScript murni, tanpa proses build.
 
 ## Struktur
 

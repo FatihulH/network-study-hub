@@ -186,6 +186,7 @@
   .port:focus-visible { outline-color: #9fe3ea; }
   .port[aria-current="true"] { border-color: #fff; }
   .port-groups { display: grid; gap: 1rem 1.5rem; grid-template-columns: 4fr 6fr 4fr; }
+  .port-group.full { grid-column: 1 / -1; }
   .port-group > p { font-size: .95rem; margin-bottom: .4rem; color: #d5e0e5; }
 
   /* ---------- Kartu daftar ---------- */

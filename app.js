@@ -177,7 +177,7 @@
           </div>
           <div class="port-groups">
             ${DATA.tracks.map((track) => `
-              <div class="port-group">
+              <div class="port-group${track.chapters.length > 9 ? ' full' : ''}">
                 <p>${esc(track.name)}</p>
                 <div class="ports" style="--cols:${track.chapters.length}">
                   ${chapters.filter((c) => c.track === track).map((c) => `

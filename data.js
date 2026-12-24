@@ -1,6 +1,7 @@
 /* Network Engineering Study Hub — seluruh teks aplikasi, dwibahasa { id, en }.
 
    Struktur:
+     quizVersion  tanggal kumpulan soal; ubah jika soal diganti
      ui       teks antarmuka
      tracks   3 jalur; tiap chapter berisi sections, verify, takeaways, dan quiz
      roadmap  jadwal 30 hari
@@ -9,6 +10,7 @@
      answer = indeks opsi yang benar (0 = A, 1 = B, 2 = C, 3 = D)
    Markup yang didukung di dalam teks: `kode` dan **tebal**. */
 window.STUDY_DATA = {
+  quizVersion: "2026-12-24",
   ui: {
     skip: { id: "Lewati ke konten", en: "Skip to content" },
     openMenu: { id: "Buka menu", en: "Open menu" },
@@ -89,6 +91,10 @@ window.STUDY_DATA = {
     examLead: {
       id: "Satu quiz untuk setiap chapter. Nilai lulus {pass}%. Jawaban yang belum selesai tetap tersimpan.",
       en: "One quiz for every chapter. The pass mark is {pass}%. Unfinished answers are kept.",
+    },
+    quizUpdated: {
+      id: "Soal terakhir diperbarui {date}. Skor terbaik tetap tersimpan setiap kali soal berganti.",
+      en: "Questions last updated {date}. Your best scores are kept whenever the questions change.",
     },
     answered: { id: "{n} dari {total} soal terjawab", en: "{n} of {total} questions answered" },
     backToChapter: { id: "Buka materi chapter ini", en: "Open this chapter" },

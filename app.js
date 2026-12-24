@@ -5,6 +5,7 @@
 
   const DATA = window.STUDY_DATA;
   const STORE_KEY = 'netstudy.v1';
+  const FIRST_QUIZ_VERSION = '2026-12-24';
   const PASS = 80; // nilai lulus dalam persen
   const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -39,7 +40,9 @@
 
   function isValidSession(id, s) {
     const n = chapterById.get(id)?.quiz.length;
-    return Boolean(n) && isObject(s) && isObject(s.answers)
+    // Jawaban menyimpan indeks soal, jadi hanya berlaku untuk versi soal yang sama.
+    // Sesi tanpa versi berasal dari kumpulan soal pertama.
+    return Boolean(n) && isObject(s) && (s.version ?? FIRST_QUIZ_VERSION) === DATA.quizVersion && isObject(s.answers)
       && Array.isArray(s.order) && s.order.length === n && s.order.every((x) => x >= 0 && x < n)
       && Array.isArray(s.opts) && s.opts.length === n && s.opts.every((o) => Array.isArray(o) && o.length === 4);
   }
@@ -57,6 +60,9 @@
   function ui(key, vars = {}) {
     return t(DATA.ui[key]).replace(/\{(\w+)\}/g, (_, name) => vars[name]);
   }
+
+  const formatDate = (iso) => new Date(`${iso}T00:00:00`)
+    .toLocaleDateString(state.lang === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -385,6 +391,7 @@
         <header class="grid gap-3">
           <h1 tabindex="-1">Exam Mode</h1>
           <p class="lead">${ui('examLead', { pass: PASS })}</p>
+          <p class="muted">${ui('quizUpdated', { date: formatDate(DATA.quizVersion) })}</p>
         </header>
         ${DATA.tracks.map((track) => `
           <section class="grid gap-4" data-track="${track.id}">
@@ -424,6 +431,7 @@
   function newSession(c, mode, mixed) {
     const n = c.quiz.length;
     return {
+      version: DATA.quizVersion,
       mode,
       order: mixed ? shuffle(range(n)) : range(n),
       opts: range(n).map(() => (mixed ? shuffle(range(4)) : range(4))),

@@ -5610,8 +5610,8 @@ window.STUDY_DATA = {
                 {
                   type: "p",
                   text: {
-                    id: "BGP memilih jalur berdasarkan atribut, bukan bandwidth. Urutan yang paling penting: **weight** tertinggi, **local preference** tertinggi, rute yang dibuat sendiri, **AS path** terpendek, **origin** terendah, **MED** terendah, eBGP di atas iBGP, metric IGP ke next hop terendah, lalu router ID terendah.",
-                    en: "BGP picks paths by attributes, not bandwidth. The key order is: highest **weight**, highest **local preference**, locally originated, shortest **AS path**, lowest **origin**, lowest **MED**, eBGP over iBGP, lowest IGP metric to the next hop, then lowest router ID.",
+                    id: "BGP memilih jalur berdasarkan atribut, bukan bandwidth. Urutan yang paling penting: **weight** tertinggi, **local preference** tertinggi, rute yang dibuat sendiri, **AS path** terpendek, **origin** terendah, **MED** terendah, eBGP di atas iBGP, metric IGP ke next hop terendah, lalu router ID terendah. Pembahasan lengkap eBGP dan iBGP ada di Chapter 7.",
+                    en: "BGP picks paths by attributes, not bandwidth. The key order is: highest **weight**, highest **local preference**, locally originated, shortest **AS path**, lowest **origin**, lowest **MED**, eBGP over iBGP, lowest IGP metric to the next hop, then lowest router ID. Chapter 7 covers eBGP and iBGP in full.",
                   },
                 },
                 {
@@ -8955,6 +8955,1092 @@ window.STUDY_DATA = {
               why: {
                 id: "Scrypt menghasilkan type 9. Type 7 mudah dibalik, type 0 teks biasa, dan type 5 (MD5) sudah dianggap lemah.",
                 en: "Scrypt produces type 9. Type 7 is easily reversed, type 0 is clear text, and type 5 (MD5) is now considered weak.",
+              },
+            },
+          ],
+        },
+        {
+          id: "ccnp-7",
+          title: { id: "BGP: eBGP dan iBGP", en: "BGP: eBGP and iBGP" },
+          summary: {
+            id: "Cara kerja BGP, perbedaan eBGP dan iBGP, next-hop-self, route reflector, pemilihan jalur, dan troubleshooting sesi.",
+            en: "How BGP works, eBGP versus iBGP, next-hop-self, route reflectors, path selection, and session troubleshooting.",
+          },
+          sections: [
+            {
+              title: { id: "Cara kerja BGP", en: "How BGP works" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**BGP** bertukar rute antar **autonomous system (AS)**, yaitu jaringan yang dikelola satu organisasi. BGP tidak mencari tetangga sendiri: setiap neighbor ditulis di konfigurasi, dan sesinya berjalan di atas **TCP port 179**. Setelah sesi naik, router mengirim semua rute terbaiknya, lalu hanya mengirim perubahan.",
+                    en: "**BGP** exchanges routes between **autonomous systems (AS)**, networks run by one organization. BGP does not discover neighbors: each one is written in the configuration, and the session runs over **TCP port 179**. Once the session is up, a router sends all its best routes, then only changes.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Cakupan ujian: ENCOR v1.2 meminta eBGP antar neighbor yang terhubung langsung dan pemilihan best path. iBGP, route reflector, dan kebijakan lanjut masuk blueprint CCIE Enterprise.",
+                    en: "Exam scope: ENCOR v1.2 asks for eBGP between directly connected neighbors and best path selection. iBGP, route reflectors, and advanced policy are on the CCIE Enterprise blueprint.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "State sesi BGP", en: "BGP session states" },
+                  head: [
+                    { id: "State", en: "State" },
+                    { id: "Arti", en: "Meaning" },
+                    { id: "Yang diperiksa", en: "What to check" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Idle", en: "Idle" },
+                      { id: "Sesi belum dimulai atau ditolak", en: "The session has not started or was refused" },
+                      { id: "Rute ke neighbor, `shutdown`", en: "Route to the neighbor, `shutdown`" },
+                    ],
+                    [
+                      { id: "Connect / Active", en: "Connect / Active" },
+                      { id: "TCP 179 sedang dicoba", en: "TCP 179 is being attempted" },
+                      { id: "ACL, IP neighbor, update-source", en: "ACLs, neighbor IP, update-source" },
+                    ],
+                    [
+                      { id: "OpenSent / OpenConfirm", en: "OpenSent / OpenConfirm" },
+                      { id: "TCP naik, parameter dicocokkan", en: "TCP is up, parameters are compared" },
+                      { id: "Nomor AS, router ID ganda", en: "AS number, duplicate router ID" },
+                    ],
+                    [
+                      { id: "Established", en: "Established" },
+                      { id: "Rute dipertukarkan", en: "Routes are exchanged" },
+                      { id: "Filter dan address family", en: "Filters and address families" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Empat pesan utamanya adalah **OPEN**, **UPDATE**, **KEEPALIVE**, dan **NOTIFICATION**. Default Cisco: keepalive 60 detik dan hold time 180 detik. Jika kedua sisi berbeda, hold time yang lebih kecil dipakai.",
+                    en: "The four main messages are **OPEN**, **UPDATE**, **KEEPALIVE**, and **NOTIFICATION**. Cisco defaults are a 60-second keepalive and a 180-second hold time. If the two sides differ, the lower hold time is used.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Perbedaan eBGP dan iBGP", en: "eBGP versus iBGP" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Jenis sesi ditentukan oleh nomor AS. Jika `remote-as` berbeda dari AS sendiri, sesinya **eBGP**. Jika sama, sesinya **iBGP**. Perintahnya sama, tetapi perilakunya berbeda.",
+                    en: "The AS number decides the session type. If `remote-as` differs from the local AS, the session is **eBGP**. If it matches, the session is **iBGP**. The commands are the same, but the behavior is not.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "eBGP dan iBGP di Cisco IOS XE", en: "eBGP and iBGP in Cisco IOS XE" },
+                  head: [
+                    { id: "Aspek", en: "Aspect" },
+                    { id: "eBGP", en: "eBGP" },
+                    { id: "iBGP", en: "iBGP" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Hubungan AS", en: "AS relationship" },
+                      { id: "AS berbeda", en: "Different AS" },
+                      { id: "AS sama", en: "Same AS" },
+                    ],
+                    [
+                      { id: "Administrative distance", en: "Administrative distance" },
+                      { id: "20", en: "20" },
+                      { id: "200", en: "200" },
+                    ],
+                    [
+                      { id: "TTL default", en: "Default TTL" },
+                      { id: "1 (terhubung langsung)", en: "1 (directly connected)" },
+                      { id: "255", en: "255" },
+                    ],
+                    [
+                      { id: "Alamat yang umum dipakai", en: "Usual peering address" },
+                      { id: "IP interface", en: "Interface IP" },
+                      { id: "Loopback", en: "Loopback" },
+                    ],
+                    [
+                      { id: "Next hop saat mengiklankan", en: "Next hop when advertising" },
+                      { id: "Diganti ke alamat sendiri", en: "Changed to its own address" },
+                      { id: "Tidak diubah", en: "Unchanged" },
+                    ],
+                    [
+                      { id: "AS path", en: "AS path" },
+                      { id: "AS sendiri ditambahkan", en: "Local AS is prepended" },
+                      { id: "Tidak diubah", en: "Unchanged" },
+                    ],
+                    [
+                      { id: "Local preference", en: "Local preference" },
+                      { id: "Tidak dikirim", en: "Not sent" },
+                      { id: "Dikirim", en: "Sent" },
+                    ],
+                    [
+                      { id: "Pencegahan loop", en: "Loop prevention" },
+                      { id: "Tolak rute yang memuat AS sendiri", en: "Reject routes containing the local AS" },
+                      { id: "Rute iBGP tidak diteruskan ke iBGP lain", en: "iBGP routes are not passed to other iBGP peers" },
+                    ],
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Konfigurasi eBGP", en: "Configuring eBGP" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "eBGP biasanya dibuat ke ISP memakai IP interface yang terhubung langsung. Perintah `network` hanya mengiklankan prefix yang **persis sama** (network dan mask) dengan yang ada di routing table.",
+                    en: "eBGP is usually built to an ISP over the directly connected interface IP. The `network` command advertises a prefix only if the **exact** network and mask exist in the routing table.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "eBGP ke ISP dengan filter keluar", en: "eBGP to an ISP with an outbound filter" },
+                  code: [
+                    "R1(config)# ip route 192.0.2.0 255.255.255.0 Null0",
+                    "R1(config)# ip prefix-list OUR-NETS seq 5 permit 192.0.2.0/24",
+                    "R1(config)# router bgp 65001",
+                    "R1(config-router)# bgp router-id 10.255.1.1",
+                    "R1(config-router)# neighbor 203.0.113.1 remote-as 65010",
+                    "R1(config-router)# neighbor 203.0.113.1 description ISP1",
+                    "R1(config-router)# address-family ipv4",
+                    "R1(config-router-af)# network 192.0.2.0 mask 255.255.255.0",
+                    "R1(config-router-af)# neighbor 203.0.113.1 activate",
+                    "R1(config-router-af)# neighbor 203.0.113.1 prefix-list OUR-NETS out",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Filter keluar itu penting. Tanpa filter, rute dari ISP1 ikut dikirim ke ISP2, sehingga jaringan Anda bisa menjadi **transit** bagi trafik internet.",
+                    en: "The outbound filter matters. Without it, routes from ISP1 are also sent to ISP2, and your network can become **transit** for internet traffic.",
+                  },
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "eBGP antar loopback butuh `ebgp-multihop 2` (atau `disable-connected-check` jika terhubung langsung), `update-source`, dan rute ke loopback lawan.",
+                      en: "eBGP between loopbacks needs `ebgp-multihop 2` (or `disable-connected-check` when directly connected), `update-source`, and a route to the peer loopback.",
+                    },
+                    {
+                      id: "`neighbor ... password` mengaktifkan autentikasi MD5 untuk sesi TCP.",
+                      en: "`neighbor ... password` turns on MD5 authentication for the TCP session.",
+                    },
+                    {
+                      id: "`neighbor ... ttl-security hops 1` menolak paket yang datang dari router yang lebih jauh. Jangan digabung dengan `ebgp-multihop`.",
+                      en: "`neighbor ... ttl-security hops 1` rejects packets from routers farther away. Do not combine it with `ebgp-multihop`.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Konfigurasi iBGP", en: "Configuring iBGP" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "iBGP membawa rute eksternal ke router lain di dalam AS. Sesi dibuat antar **loopback** agar tetap hidup selama masih ada satu jalur, sehingga dibutuhkan **IGP** (misalnya OSPF) untuk menjangkau loopback itu.",
+                    en: "iBGP carries external routes to the other routers inside the AS. Sessions run between **loopbacks** so they survive as long as one path remains, which means an **IGP** such as OSPF must provide reachability to those loopbacks.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "iBGP antar loopback dengan next-hop-self", en: "iBGP between loopbacks with next-hop-self" },
+                  code: [
+                    "R1(config)# router bgp 65001",
+                    "R1(config-router)# neighbor 10.255.1.2 remote-as 65001",
+                    "R1(config-router)# neighbor 10.255.1.2 update-source Loopback0",
+                    "R1(config-router)# address-family ipv4",
+                    "R1(config-router-af)# neighbor 10.255.1.2 activate",
+                    "R1(config-router-af)# neighbor 10.255.1.2 next-hop-self",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Next-hop-self** mengatasi masalah iBGP yang paling sering. R1 menerima rute dari ISP dengan next hop 203.0.113.1, dan iBGP meneruskannya tanpa perubahan. Jika R2 tidak punya rute ke 203.0.113.1, rute itu dianggap **inaccessible** dan tidak dipakai. Dengan `next-hop-self`, next hop menjadi loopback R1.",
+                    en: "**Next-hop-self** fixes the most common iBGP problem. R1 learns a route from the ISP with next hop 203.0.113.1, and iBGP passes it on unchanged. If R2 has no route to 203.0.113.1, the route is **inaccessible** and is not used. With `next-hop-self`, the next hop becomes R1's loopback.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Karena rute iBGP tidak diteruskan ke tetangga iBGP lain, semua router harus **full mesh**: n(n-1)/2 sesi. Sepuluh router berarti 45 sesi. **Route reflector (RR)** mengurangi jumlah itu: client cukup terhubung ke RR.",
+                    en: "Because iBGP routes are not passed to other iBGP peers, all routers need a **full mesh**: n(n-1)/2 sessions. Ten routers means 45 sessions. A **route reflector (RR)** cuts that number: clients only peer with the RR.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "R2 sebagai route reflector dengan peer group", en: "R2 as a route reflector with a peer group" },
+                  code: [
+                    "R2(config)# router bgp 65001",
+                    "R2(config-router)# neighbor IBGP peer-group",
+                    "R2(config-router)# neighbor IBGP remote-as 65001",
+                    "R2(config-router)# neighbor IBGP update-source Loopback0",
+                    "R2(config-router)# neighbor 10.255.1.1 peer-group IBGP",
+                    "R2(config-router)# neighbor 10.255.1.3 peer-group IBGP",
+                    "R2(config-router)# address-family ipv4",
+                    "R2(config-router-af)# neighbor IBGP route-reflector-client",
+                    "R2(config-router-af)# neighbor 10.255.1.1 activate",
+                    "R2(config-router-af)# neighbor 10.255.1.3 activate",
+                  ].join('\n'),
+                },
+                {
+                  type: "table",
+                  caption: { id: "Ke mana route reflector meneruskan rute", en: "Where a route reflector sends routes" },
+                  head: [
+                    { id: "Rute diterima dari", en: "Route learned from" },
+                    { id: "Diteruskan ke", en: "Sent to" },
+                  ],
+                  rows: [
+                    [
+                      { id: "eBGP", en: "eBGP" },
+                      { id: "Semua client, non-client, dan eBGP lain", en: "All clients, non-clients, and other eBGP peers" },
+                    ],
+                    [
+                      { id: "iBGP client", en: "iBGP client" },
+                      { id: "Client lain, non-client, dan eBGP", en: "Other clients, non-clients, and eBGP peers" },
+                    ],
+                    [
+                      { id: "iBGP non-client", en: "iBGP non-client" },
+                      { id: "Client dan eBGP saja", en: "Clients and eBGP peers only" },
+                    ],
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Memilih jalur", en: "Choosing the path" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Sebelum dibandingkan, sebuah jalur harus valid: next hop-nya terjangkau dan AS path-nya tidak memuat AS sendiri. Setelah itu router membandingkan atribut satu per satu dan berhenti di perbedaan pertama.",
+                    en: "Before it is compared, a path must be valid: its next hop is reachable and its AS path does not contain the local AS. The router then compares attributes one by one and stops at the first difference.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Urutan best path di Cisco", en: "Cisco best path order" },
+                  head: [
+                    { id: "Urutan", en: "Order" },
+                    { id: "Atribut", en: "Attribute" },
+                    { id: "Yang menang", en: "Winner" },
+                  ],
+                  rows: [
+                    [
+                      { id: "1", en: "1" },
+                      { id: "Weight (lokal di router)", en: "Weight (local to the router)" },
+                      { id: "Tertinggi", en: "Highest" },
+                    ],
+                    [
+                      { id: "2", en: "2" },
+                      { id: "Local preference (satu AS)", en: "Local preference (AS-wide)" },
+                      { id: "Tertinggi, default 100", en: "Highest, default 100" },
+                    ],
+                    [
+                      { id: "3", en: "3" },
+                      { id: "Dibuat sendiri", en: "Locally originated" },
+                      { id: "Rute lokal", en: "The local route" },
+                    ],
+                    [
+                      { id: "4", en: "4" },
+                      { id: "AS path", en: "AS path" },
+                      { id: "Terpendek", en: "Shortest" },
+                    ],
+                    [
+                      { id: "5", en: "5" },
+                      { id: "Origin", en: "Origin" },
+                      { id: "IGP, lalu EGP, lalu incomplete", en: "IGP, then EGP, then incomplete" },
+                    ],
+                    [
+                      { id: "6", en: "6" },
+                      { id: "MED", en: "MED" },
+                      { id: "Terendah, dari AS tetangga yang sama", en: "Lowest, from the same neighboring AS" },
+                    ],
+                    [
+                      { id: "7", en: "7" },
+                      { id: "Jenis sesi", en: "Session type" },
+                      { id: "eBGP di atas iBGP", en: "eBGP over iBGP" },
+                    ],
+                    [
+                      { id: "8", en: "8" },
+                      { id: "Metric IGP ke next hop", en: "IGP metric to the next hop" },
+                      { id: "Terendah", en: "Lowest" },
+                    ],
+                    [
+                      { id: "9", en: "9" },
+                      { id: "Penentu akhir", en: "Final tie-breakers" },
+                      {
+                        id: "eBGP tertua, router ID terendah, IP neighbor terendah",
+                        en: "Oldest eBGP, lowest router ID, lowest neighbor IP",
+                      },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Untuk trafik **keluar**, atur **local preference** pada rute masuk. Untuk trafik **masuk**, pakai **AS path prepend**, **MED**, atau community dari ISP pada rute keluar. ISP tetap bisa mengabaikan permintaan itu.",
+                    en: "For **outbound** traffic, set **local preference** on inbound routes. For **inbound** traffic, use **AS path prepending**, **MED**, or ISP communities on outbound routes. The ISP can still ignore that request.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Setelah kebijakan diubah, jalankan `clear ip bgp * soft`. Perintah itu menerapkan kebijakan baru tanpa memutus sesi. `clear ip bgp *` tanpa `soft` memutus semua sesi.",
+                    en: "After changing policy, run `clear ip bgp * soft`. It applies the new policy without dropping sessions. `clear ip bgp *` without `soft` resets every session.",
+                  },
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show ip bgp summary",
+              note: {
+                id: "Status semua neighbor. Angka di State/PfxRcd berarti Established.",
+                en: "Status of all neighbors. A number in State/PfxRcd means Established.",
+              },
+            },
+            {
+              cmd: "show ip bgp",
+              note: {
+                id: "Tabel BGP. Tanda `*` valid, `>` terbaik, `i` di depan berarti dari iBGP.",
+                en: "The BGP table. `*` is valid, `>` is best, and a leading `i` means learned through iBGP.",
+              },
+            },
+            {
+              cmd: "show ip bgp 198.18.0.0",
+              note: {
+                id: "Semua jalur ke satu prefix beserta next hop, local preference, dan alasan terpilih.",
+                en: "All paths to one prefix with next hop, local preference, and which is best.",
+              },
+            },
+            {
+              cmd: "show ip bgp neighbors 203.0.113.1",
+              note: {
+                id: "Timer, kemampuan, alasan reset terakhir, dan sumber koneksi TCP.",
+                en: "Timers, capabilities, last reset reason, and the TCP connection source.",
+              },
+            },
+            {
+              cmd: "show ip bgp neighbors 203.0.113.1 advertised-routes",
+              note: { id: "Rute yang benar-benar dikirim ke neighbor.", en: "Routes actually sent to the neighbor." },
+            },
+            {
+              cmd: "show ip route bgp",
+              note: {
+                id: "Rute BGP di routing table. [20/0] berarti eBGP, [200/0] berarti iBGP.",
+                en: "BGP routes in the routing table. [20/0] means eBGP, [200/0] means iBGP.",
+              },
+            },
+            {
+              cmd: "show ip bgp rib-failure",
+              note: {
+                id: "Rute terbaik BGP yang kalah dari sumber lain dengan AD lebih rendah.",
+                en: "Best BGP routes that lost to a source with a lower AD.",
+              },
+            },
+          ],
+          takeaways: [
+            {
+              id: "AS berbeda berarti eBGP (AD 20); AS sama berarti iBGP (AD 200).",
+              en: "Different AS means eBGP (AD 20); same AS means iBGP (AD 200).",
+            },
+            {
+              id: "iBGP tidak mengubah next hop, jadi pakai `next-hop-self` di router tepi.",
+              en: "iBGP does not change the next hop, so use `next-hop-self` on edge routers.",
+            },
+            {
+              id: "Rute iBGP tidak diteruskan ke iBGP lain. Solusinya full mesh atau route reflector.",
+              en: "iBGP routes are not passed to other iBGP peers. Use a full mesh or a route reflector.",
+            },
+            {
+              id: "Sesi iBGP antar loopback butuh IGP dan `update-source`.",
+              en: "iBGP sessions between loopbacks need an IGP and `update-source`.",
+            },
+            {
+              id: "Selalu pasang filter keluar ke ISP agar jaringan Anda tidak menjadi transit.",
+              en: "Always filter outbound toward ISPs so your network does not become transit.",
+            },
+          ],
+          lab: {
+            title: {
+              id: "eBGP ke dua ISP dan iBGP dengan route reflector",
+              en: "eBGP to two ISPs and iBGP with a route reflector",
+            },
+            goal: {
+              id: "R1 dan R3 memakai eBGP ke ISP masing-masing. Di dalam AS 65001, keduanya memakai iBGP ke R2 yang menjadi route reflector. Kedua ISP mengiklankan 198.18.0.0/16, dan local preference 200 di R1 membuat seluruh AS keluar lewat ISP1.",
+              en: "R1 and R3 each use eBGP to their own ISP. Inside AS 65001, both use iBGP to R2, the route reflector. Both ISPs advertise 198.18.0.0/16, and local preference 200 on R1 makes the whole AS leave through ISP1.",
+            },
+            topology: {
+              height: 360,
+              nodes: [
+                {
+                  name: "ISP1",
+                  type: "cloud",
+                  x: 130,
+                  y: 300,
+                  notes: ["AS 65010"],
+                },
+                {
+                  name: "ISP2",
+                  type: "cloud",
+                  x: 670,
+                  y: 300,
+                  notes: ["AS 65020"],
+                },
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 130,
+                  y: 100,
+                  notes: ["Lo0: 10.255.1.1", "Local pref 200"],
+                },
+                {
+                  name: "R2",
+                  type: "router",
+                  x: 400,
+                  y: 100,
+                  notes: ["Lo0: 10.255.1.2", "Route reflector"],
+                },
+                {
+                  name: "R3",
+                  type: "router",
+                  x: 670,
+                  y: 100,
+                  notes: ["Lo0: 10.255.1.3", "Local pref 100"],
+                },
+              ],
+              links: [
+                {
+                  a: "ISP1",
+                  b: "R1",
+                  aPort: "Gi0/0/0",
+                  bPort: "Gi0/0/0",
+                  net: "203.0.113.0/30",
+                },
+                {
+                  a: "ISP2",
+                  b: "R3",
+                  aPort: "Gi0/0/0",
+                  bPort: "Gi0/0/0",
+                  net: "198.51.100.0/30",
+                },
+                {
+                  a: "R1",
+                  b: "R2",
+                  aPort: "Gi0/0/1",
+                  bPort: "Gi0/0/0",
+                  net: "10.0.12.0/30",
+                },
+                {
+                  a: "R2",
+                  b: "R3",
+                  aPort: "Gi0/0/1",
+                  bPort: "Gi0/0/1",
+                  net: "10.0.23.0/30",
+                },
+              ],
+              zones: [
+                {
+                  x: 20,
+                  y: 10,
+                  w: 760,
+                  h: 170,
+                  label: { id: "AS 65001: iBGP + OSPF area 0", en: "AS 65001: iBGP + OSPF area 0" },
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "R1",
+                code: [
+                  "hostname R1",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.1.1 255.255.255.255",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To ISP1, AS 65010",
+                  " ip address 203.0.113.2 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To R2",
+                  " ip address 10.0.12.1 255.255.255.252",
+                  " ip ospf network point-to-point",
+                  " no shutdown",
+                  "!",
+                  "router ospf 1",
+                  " router-id 10.255.1.1",
+                  " network 10.0.0.0 0.255.255.255 area 0",
+                  "!",
+                  "ip prefix-list OUR-NETS seq 5 permit 192.0.2.0/24",
+                  "!",
+                  "route-map FROM-ISP1 permit 10",
+                  " set local-preference 200",
+                  "!",
+                  "router bgp 65001",
+                  " bgp router-id 10.255.1.1",
+                  " bgp log-neighbor-changes",
+                  " neighbor 203.0.113.1 remote-as 65010",
+                  " neighbor 203.0.113.1 description ISP1",
+                  " neighbor 10.255.1.2 remote-as 65001",
+                  " neighbor 10.255.1.2 update-source Loopback0",
+                  " !",
+                  " address-family ipv4",
+                  "  neighbor 203.0.113.1 activate",
+                  "  neighbor 203.0.113.1 prefix-list OUR-NETS out",
+                  "  neighbor 203.0.113.1 route-map FROM-ISP1 in",
+                  "  neighbor 10.255.1.2 activate",
+                  "  neighbor 10.255.1.2 next-hop-self",
+                  " exit-address-family",
+                ].join('\n'),
+              },
+              {
+                device: "R2",
+                code: [
+                  "hostname R2",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.1.2 255.255.255.255",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To R1",
+                  " ip address 10.0.12.2 255.255.255.252",
+                  " ip ospf network point-to-point",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To R3",
+                  " ip address 10.0.23.1 255.255.255.252",
+                  " ip ospf network point-to-point",
+                  " no shutdown",
+                  "!",
+                  "router ospf 1",
+                  " router-id 10.255.1.2",
+                  " network 10.0.0.0 0.255.255.255 area 0",
+                  "!",
+                  "interface Loopback10",
+                  " description Public LAN",
+                  " ip address 192.0.2.1 255.255.255.0",
+                  "!",
+                  "router bgp 65001",
+                  " bgp router-id 10.255.1.2",
+                  " neighbor IBGP peer-group",
+                  " neighbor IBGP remote-as 65001",
+                  " neighbor IBGP update-source Loopback0",
+                  " neighbor 10.255.1.1 peer-group IBGP",
+                  " neighbor 10.255.1.3 peer-group IBGP",
+                  " !",
+                  " address-family ipv4",
+                  "  network 192.0.2.0 mask 255.255.255.0",
+                  "  neighbor IBGP route-reflector-client",
+                  "  neighbor 10.255.1.1 activate",
+                  "  neighbor 10.255.1.3 activate",
+                  " exit-address-family",
+                ].join('\n'),
+              },
+              {
+                device: "R3",
+                code: [
+                  "hostname R3",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.1.3 255.255.255.255",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To ISP2, AS 65020",
+                  " ip address 198.51.100.2 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To R2",
+                  " ip address 10.0.23.2 255.255.255.252",
+                  " ip ospf network point-to-point",
+                  " no shutdown",
+                  "!",
+                  "router ospf 1",
+                  " router-id 10.255.1.3",
+                  " network 10.0.0.0 0.255.255.255 area 0",
+                  "!",
+                  "ip prefix-list OUR-NETS seq 5 permit 192.0.2.0/24",
+                  "!",
+                  "router bgp 65001",
+                  " bgp router-id 10.255.1.3",
+                  " bgp log-neighbor-changes",
+                  " neighbor 198.51.100.1 remote-as 65020",
+                  " neighbor 198.51.100.1 description ISP2",
+                  " neighbor 10.255.1.2 remote-as 65001",
+                  " neighbor 10.255.1.2 update-source Loopback0",
+                  " !",
+                  " address-family ipv4",
+                  "  neighbor 198.51.100.1 activate",
+                  "  neighbor 198.51.100.1 prefix-list OUR-NETS out",
+                  "  neighbor 10.255.1.2 activate",
+                  "  neighbor 10.255.1.2 next-hop-self",
+                  " exit-address-family",
+                ].join('\n'),
+              },
+              {
+                device: "ISP1",
+                code: [
+                  "hostname ISP1",
+                  "!",
+                  "interface Loopback100",
+                  " description Internet test prefix",
+                  " ip address 198.18.0.1 255.255.0.0",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To AS 65001",
+                  " ip address 203.0.113.1 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "router bgp 65010",
+                  " neighbor 203.0.113.2 remote-as 65001",
+                  " !",
+                  " address-family ipv4",
+                  "  network 198.18.0.0 mask 255.255.0.0",
+                  "  neighbor 203.0.113.2 activate",
+                  " exit-address-family",
+                ].join('\n'),
+              },
+              {
+                device: "ISP2",
+                code: [
+                  "hostname ISP2",
+                  "!",
+                  "interface Loopback100",
+                  " description Internet test prefix",
+                  " ip address 198.18.0.2 255.255.0.0",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To AS 65001",
+                  " ip address 198.51.100.1 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "router bgp 65020",
+                  " neighbor 198.51.100.2 remote-as 65001",
+                  " !",
+                  " address-family ipv4",
+                  "  network 198.18.0.0 mask 255.255.0.0",
+                  "  neighbor 198.51.100.2 activate",
+                  " exit-address-family",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show ip bgp summary` di R2 menampilkan dua sesi iBGP dengan angka di kolom State/PfxRcd.",
+                en: "`show ip bgp summary` on R2 shows two iBGP sessions with a number in State/PfxRcd.",
+              },
+              {
+                id: "`show ip bgp 198.18.0.0` di R3 memilih jalur iBGP dengan next hop 10.255.1.1 dan local preference 200, bukan jalur eBGP dari ISP2.",
+                en: "`show ip bgp 198.18.0.0` on R3 picks the iBGP path with next hop 10.255.1.1 and local preference 200, not the eBGP path from ISP2.",
+              },
+              {
+                id: "Dari R2, `ping 198.18.0.1 source 192.0.2.1` berhasil lewat ISP1.",
+                en: "From R2, `ping 198.18.0.1 source 192.0.2.1` succeeds through ISP1.",
+              },
+              {
+                id: "Hapus `next-hop-self` di R1 lalu jalankan `clear ip bgp * soft`. Di R2, jalur dari R1 menjadi inaccessible dan trafik pindah ke R3. Pasang kembali setelahnya.",
+                en: "Remove `next-hop-self` on R1 and run `clear ip bgp * soft`. On R2, the path from R1 becomes inaccessible and traffic moves to R3. Put it back afterwards.",
+              },
+              {
+                id: "Matikan Gi0/0/0 di R1. 198.18.0.0/16 di R2 harus berpindah ke next hop 10.255.1.3.",
+                en: "Shut down Gi0/0/0 on R1. On R2, 198.18.0.0/16 should move to next hop 10.255.1.3.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: {
+                id: "Router di AS 65001 memakai `neighbor 10.1.1.2 remote-as 65001`. Jenis sesi apa yang terbentuk?",
+                en: "A router in AS 65001 uses `neighbor 10.1.1.2 remote-as 65001`. What type of session forms?",
+              },
+              options: [
+                { id: "eBGP multihop", en: "eBGP multihop" },
+                { id: "Confederation eBGP", en: "Confederation eBGP" },
+                { id: "eBGP", en: "eBGP" },
+                { id: "iBGP", en: "iBGP" },
+              ],
+              answer: 3,
+              why: {
+                id: "Nomor AS lawan sama dengan AS lokal, jadi sesinya iBGP. Alamat IP dan jarak hop tidak menentukan jenis sesi.",
+                en: "The remote AS matches the local AS, so the session is iBGP. IP addresses and hop count do not decide the session type.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa administrative distance default untuk rute eBGP dan iBGP di Cisco IOS XE?",
+                en: "What are the default administrative distances for eBGP and iBGP routes in Cisco IOS XE?",
+              },
+              options: [
+                { id: "eBGP 90 dan iBGP 170", en: "eBGP 90 and iBGP 170" },
+                { id: "eBGP 110 dan iBGP 115", en: "eBGP 110 and iBGP 115" },
+                { id: "eBGP 20 dan iBGP 200", en: "eBGP 20 and iBGP 200" },
+                { id: "eBGP 200 dan iBGP 20", en: "eBGP 200 and iBGP 20" },
+              ],
+              answer: 2,
+              why: {
+                id: "AD 200 membuat rute IGP lebih disukai daripada iBGP di dalam AS, sedangkan rute eBGP lebih disukai daripada IGP.",
+                en: "AD 200 makes IGP routes preferred over iBGP inside the AS, while eBGP routes are preferred over the IGP.",
+              },
+            },
+            {
+              q: {
+                id: "R1, R2, dan R3 berada di satu AS. R1 terhubung iBGP ke R2, dan R2 ke R3, tanpa route reflector. Mengapa R3 tidak menerima rute dari R1?",
+                en: "R1, R2, and R3 share one AS. R1 has iBGP to R2, and R2 to R3, with no route reflector. Why does R3 not receive R1's routes?",
+              },
+              options: [
+                { id: "iBGP hanya bisa membawa default route", en: "iBGP can carry only a default route" },
+                {
+                  id: "R2 tidak meneruskan rute iBGP ke tetangga iBGP lain",
+                  en: "R2 does not pass iBGP routes to another iBGP neighbor",
+                },
+                { id: "R3 menolak AS path yang memuat AS-nya sendiri", en: "R3 rejects an AS path that contains its own AS" },
+                { id: "TTL sesi iBGP habis di R2", en: "The iBGP session TTL expires at R2" },
+              ],
+              answer: 1,
+              why: {
+                id: "Aturan ini mencegah loop, karena AS path tidak berubah di dalam AS. Tambahkan sesi R1-R3 atau jadikan R2 route reflector.",
+                en: "This rule prevents loops, because the AS path does not change inside an AS. Add an R1-R3 session or make R2 a route reflector.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa sesi iBGP yang dibutuhkan untuk full mesh 8 router?",
+                en: "How many iBGP sessions does a full mesh of 8 routers need?",
+              },
+              options: [
+                { id: "16", en: "16" },
+                { id: "28", en: "28" },
+                { id: "56", en: "56" },
+                { id: "64", en: "64" },
+              ],
+              answer: 1,
+              why: {
+                id: "Rumusnya n(n-1)/2, jadi 8 x 7 / 2 = 28. Dengan satu route reflector, cukup 7 sesi.",
+                en: "The formula is n(n-1)/2, so 8 x 7 / 2 = 28. With one route reflector, 7 sessions are enough.",
+              },
+            },
+            {
+              q: {
+                id: "Mengapa sesi iBGP biasanya dibuat antar loopback, bukan antar IP interface?",
+                en: "Why are iBGP sessions usually built between loopbacks instead of interface IPs?",
+              },
+              options: [
+                { id: "iBGP tidak bisa berjalan di interface fisik", en: "iBGP cannot run on physical interfaces" },
+                {
+                  id: "Sesi tetap hidup jika satu link putus dan ada jalur lain",
+                  en: "The session survives a link failure if another path exists",
+                },
+                { id: "Loopback membuat AD iBGP menjadi 20", en: "Loopbacks change the iBGP AD to 20" },
+                {
+                  id: "Loopback punya bandwidth lebih besar daripada semua interface fisik",
+                  en: "Loopbacks have more bandwidth than any physical interface",
+                },
+              ],
+              answer: 1,
+              why: {
+                id: "Loopback tidak pernah down selama router hidup. IGP mencari jalur lain ke loopback itu saat sebuah link putus.",
+                en: "A loopback stays up as long as the router runs. The IGP finds another path to it when a link fails.",
+              },
+            },
+            {
+              q: {
+                id: "Sesi iBGP antar loopback tetap di state Active, padahal ping antar loopback berhasil. Apa yang paling mungkin terlewat?",
+                en: "An iBGP session between loopbacks stays Active, although pings between the loopbacks work. What was most likely missed?",
+              },
+              options: [
+                { id: "`neighbor ... route-reflector-client`", en: "`neighbor ... route-reflector-client`" },
+                { id: "`neighbor ... ebgp-multihop 2`", en: "`neighbor ... ebgp-multihop 2`" },
+                { id: "`neighbor ... next-hop-self`", en: "`neighbor ... next-hop-self`" },
+                { id: "`neighbor ... update-source Loopback0`", en: "`neighbor ... update-source Loopback0`" },
+              ],
+              answer: 3,
+              why: {
+                id: "Tanpa update-source, paket TCP memakai IP interface keluar. Router lawan menolaknya karena alamat itu bukan neighbor yang dikonfigurasi.",
+                en: "Without update-source, TCP packets use the outgoing interface IP. The peer refuses them because that address is not a configured neighbor.",
+              },
+            },
+            {
+              q: {
+                id: "Apa yang terjadi pada atribut next hop saat router tepi meneruskan rute eBGP ke tetangga iBGP secara default?",
+                en: "What happens to the next hop by default when an edge router passes an eBGP route to an iBGP neighbor?",
+              },
+              options: [
+                { id: "Tetap memakai IP neighbor eBGP", en: "It stays the eBGP neighbor's IP" },
+                { id: "Diganti dengan IP loopback milik router tepi", en: "It changes to the edge router's loopback IP" },
+                { id: "Diganti dengan IP route reflector", en: "It changes to the route reflector's IP" },
+                { id: "Dihapus dari pesan UPDATE", en: "It is removed from the UPDATE message" },
+              ],
+              answer: 0,
+              why: {
+                id: "Itu sebabnya router internal butuh rute ke subnet ISP, atau router tepi memakai next-hop-self.",
+                en: "That is why internal routers need a route to the ISP subnet, or the edge router uses next-hop-self.",
+              },
+            },
+            {
+              q: {
+                id: "Perintah `network 192.0.2.0 mask 255.255.255.0` sudah ada, tetapi prefix tidak muncul di tabel BGP. Apa penyebab paling mungkin?",
+                en: "`network 192.0.2.0 mask 255.255.255.0` is configured, but the prefix is not in the BGP table. What is the most likely cause?",
+              },
+              options: [
+                { id: "Local preference masih bernilai 100", en: "Local preference is still 100" },
+                { id: "Neighbor belum dikonfigurasi dengan MD5", en: "The neighbor has no MD5 password" },
+                { id: "Prefix 192.0.2.0/24 tidak ada di routing table", en: "192.0.2.0/24 is not in the routing table" },
+                {
+                  id: "BGP belum diaktifkan di interface dengan subnet 192.0.2.0/24",
+                  en: "BGP is not enabled on the interface with subnet 192.0.2.0/24",
+                },
+              ],
+              answer: 2,
+              why: {
+                id: "Network dan mask harus sama persis dengan entri di routing table. Rute statis ke Null0 sering dipakai agar prefix selalu ada.",
+                en: "The network and mask must match a routing table entry exactly. A static route to Null0 is often used to keep the prefix present.",
+              },
+            },
+            {
+              q: {
+                id: "Bagaimana eBGP mencegah routing loop antar AS?",
+                en: "How does eBGP prevent routing loops between autonomous systems?",
+              },
+              options: [
+                {
+                  id: "Router menolak rute yang memuat nomor AS-nya sendiri",
+                  en: "A router rejects routes that contain its own AS number",
+                },
+                { id: "Router memblokir port dengan spanning tree", en: "A router blocks ports with spanning tree" },
+                { id: "Router menghitung ulang pohon SPF", en: "A router recalculates the SPF tree" },
+                { id: "Router menurunkan TTL prefix di setiap AS", en: "A router lowers the prefix TTL at each AS" },
+              ],
+              answer: 0,
+              why: {
+                id: "Setiap AS menambahkan nomornya ke AS path. Jika nomor sendiri terlihat, rute itu sudah pernah melewati AS ini.",
+                en: "Each AS adds its number to the AS path. Seeing your own number means the route already passed through your AS.",
+              },
+            },
+            {
+              q: {
+                id: "R1 memakai hold time 180 detik dan R2 memakai 30 detik. Berapa hold time yang dipakai sesi mereka?",
+                en: "R1 uses a 180-second hold time and R2 uses 30 seconds. Which hold time does their session use?",
+              },
+              options: [
+                { id: "105 detik", en: "105 seconds" },
+                { id: "Sesi ditolak karena berbeda", en: "The session is refused because they differ" },
+                { id: "30 detik", en: "30 seconds" },
+                { id: "180 detik", en: "180 seconds" },
+              ],
+              answer: 2,
+              why: {
+                id: "Hold time dinegosiasikan di pesan OPEN dan nilai terkecil dipakai. Berbeda dengan OSPF, timer BGP tidak harus sama.",
+                en: "Hold time is negotiated in the OPEN message and the lowest value is used. Unlike OSPF, BGP timers do not have to match.",
+              },
+            },
+            {
+              q: {
+                id: "Atribut mana yang dikirim ke tetangga iBGP tetapi tidak ke tetangga eBGP?",
+                en: "Which attribute is sent to iBGP neighbors but not to eBGP neighbors?",
+              },
+              options: [
+                { id: "Next hop", en: "Next hop" },
+                { id: "Local preference", en: "Local preference" },
+                { id: "AS path", en: "AS path" },
+                { id: "Origin", en: "Origin" },
+              ],
+              answer: 1,
+              why: {
+                id: "Local preference berlaku di dalam satu AS. Weight bahkan tidak dikirim ke router mana pun.",
+                en: "Local preference applies inside one AS. Weight is not sent to any router at all.",
+              },
+            },
+            {
+              q: {
+                id: "Rute BGP diterima dari iBGP dengan local preference 200 dan dari eBGP dengan local preference 100. Weight keduanya 0. Mana yang dipilih?",
+                en: "A BGP route arrives through iBGP with local preference 200 and through eBGP with local preference 100. Both have weight 0. Which is chosen?",
+              },
+              options: [
+                {
+                  id: "Jalur eBGP, karena eBGP selalu menang atas iBGP",
+                  en: "The eBGP path, because eBGP always beats iBGP",
+                },
+                { id: "Keduanya, dengan load balancing", en: "Both, with load balancing" },
+                { id: "Jalur eBGP, karena AD-nya 20", en: "The eBGP path, because its AD is 20" },
+                {
+                  id: "Jalur iBGP, karena local preference diperiksa lebih dulu",
+                  en: "The iBGP path, because local preference is checked first",
+                },
+              ],
+              answer: 3,
+              why: {
+                id: "Aturan eBGP di atas iBGP baru diperiksa di langkah ketujuh. AD hanya membandingkan sumber rute yang berbeda di routing table.",
+                en: "The eBGP-over-iBGP rule is only the seventh step. AD compares different route sources in the routing table, not paths within BGP.",
+              },
+            },
+            {
+              q: {
+                id: "Perusahaan dengan dua ISP tidak memasang filter keluar. Risiko apa yang muncul?",
+                en: "A company with two ISPs has no outbound filter. What is the risk?",
+              },
+              options: [
+                {
+                  id: "Jaringannya menjadi transit antara kedua ISP",
+                  en: "Its network becomes transit between the two ISPs",
+                },
+                { id: "Default route tidak bisa diterima", en: "It can no longer receive a default route" },
+                { id: "Kedua ISP memakai nomor AS yang sama", en: "Both ISPs end up with the same AS number" },
+                { id: "Sesi iBGP berubah menjadi eBGP", en: "Its iBGP sessions turn into eBGP" },
+              ],
+              answer: 0,
+              why: {
+                id: "Secara default, rute dari satu eBGP neighbor diteruskan ke eBGP neighbor lain. Izinkan prefix milik sendiri saja.",
+                en: "By default, routes from one eBGP neighbor are passed to another. Permit only your own prefixes.",
+              },
+            },
+            {
+              q: {
+                id: "Route reflector menerima rute dari iBGP **non-client**. Ke mana rute itu diteruskan?",
+                en: "A route reflector receives a route from an iBGP **non-client**. Where does it send the route?",
+              },
+              options: [
+                { id: "Tidak diteruskan ke mana pun", en: "Nowhere" },
+                { id: "Ke semua client dan non-client", en: "To all clients and non-clients" },
+                { id: "Ke client dan neighbor eBGP", en: "To clients and eBGP neighbors" },
+                { id: "Ke non-client lain saja", en: "Only to other non-clients" },
+              ],
+              answer: 2,
+              why: {
+                id: "Antar non-client tetap berlaku aturan iBGP biasa, sehingga non-client harus full mesh.",
+                en: "Normal iBGP rules still apply between non-clients, so non-clients need a full mesh.",
+              },
+            },
+            {
+              q: {
+                id: "Apa arti `[200/0]` pada rute dengan kode B di `show ip route`?",
+                en: "What does `[200/0]` mean on a route with code B in `show ip route`?",
+              },
+              options: [
+                { id: "Rute iBGP dengan MED 0", en: "An iBGP route with MED 0" },
+                { id: "Rute eBGP dengan weight 200", en: "An eBGP route with weight 200" },
+                { id: "Rute dengan local preference 200", en: "A route with local preference 200" },
+                { id: "Rute BGP yang sudah melewati 200 AS", en: "A BGP route that crossed 200 autonomous systems" },
+              ],
+              answer: 0,
+              why: {
+                id: "Angka pertama adalah administrative distance dan angka kedua adalah metric. Untuk BGP, metric diambil dari MED.",
+                en: "The first number is the administrative distance and the second is the metric. For BGP, the metric comes from the MED.",
+              },
+            },
+            {
+              q: {
+                id: "Anda mengubah route-map masuk untuk satu ISP. Perintah mana yang menerapkannya tanpa memutus sesi?",
+                en: "You change the inbound route-map for one ISP. Which command applies it without dropping the session?",
+              },
+              options: [
+                { id: "`clear ip bgp 203.0.113.1`", en: "`clear ip bgp 203.0.113.1`" },
+                { id: "`clear tcp statistics`", en: "`clear tcp statistics`" },
+                { id: "`clear ip route *`", en: "`clear ip route *`" },
+                { id: "`clear ip bgp 203.0.113.1 soft in`", en: "`clear ip bgp 203.0.113.1 soft in`" },
+              ],
+              answer: 3,
+              why: {
+                id: "Soft reset memakai route refresh untuk meminta ulang rute dari neighbor. Tanpa kata soft, sesi TCP diputus.",
+                en: "A soft reset uses route refresh to ask the neighbor for its routes again. Without soft, the TCP session is torn down.",
+              },
+            },
+            {
+              q: {
+                id: "Sesi eBGP berulang kali gagal dan log menampilkan NOTIFICATION \"peer in wrong AS\". Apa yang salah?",
+                en: "An eBGP session keeps failing and the log shows the NOTIFICATION \"peer in wrong AS\". What is wrong?",
+              },
+              options: [
+                {
+                  id: "Nilai `remote-as` tidak sama dengan AS milik neighbor",
+                  en: "The `remote-as` value does not match the neighbor's AS",
+                },
+                { id: "MED tidak dikirim oleh neighbor", en: "The neighbor does not send a MED" },
+                { id: "Router ID kedua sisi berbeda", en: "The two router IDs differ" },
+                { id: "ACL memblokir TCP port 179", en: "An ACL blocks TCP port 179" },
+              ],
+              answer: 0,
+              why: {
+                id: "Nomor AS diperiksa di pesan OPEN, setelah TCP naik. Jika ACL yang memblokir, pesan OPEN tidak akan pernah tiba.",
+                en: "The AS number is checked in the OPEN message, after TCP is up. If an ACL were blocking, no OPEN would ever arrive.",
+              },
+            },
+            {
+              q: {
+                id: "Mengapa AS yang memakai iBGP tetap membutuhkan IGP seperti OSPF?",
+                en: "Why does an AS that uses iBGP still need an IGP such as OSPF?",
+              },
+              options: [
+                { id: "Untuk memilih nomor AS", en: "To choose the AS number" },
+                {
+                  id: "Untuk membawa seluruh rute internet ke setiap router internal",
+                  en: "To carry every internet route to each internal router",
+                },
+                { id: "Untuk mengenkripsi pesan UPDATE", en: "To encrypt UPDATE messages" },
+                {
+                  id: "Untuk menjangkau loopback neighbor dan next hop BGP",
+                  en: "To reach neighbor loopbacks and BGP next hops",
+                },
+              ],
+              answer: 3,
+              why: {
+                id: "IGP membawa sedikit rute internal, dan BGP membawa rute eksternal yang banyak. Next hop BGP dicari secara rekursif lewat IGP.",
+                en: "The IGP carries a few internal routes and BGP carries the many external ones. BGP next hops are resolved recursively through the IGP.",
+              },
+            },
+            {
+              q: {
+                id: "Mengapa `ttl-security hops 1` melindungi sesi eBGP?",
+                en: "Why does `ttl-security hops 1` protect an eBGP session?",
+              },
+              options: [
+                { id: "Neighbor wajib memakai sertifikat", en: "The neighbor must use a certificate" },
+                {
+                  id: "Paket dari router jauh tiba dengan TTL yang terlalu kecil",
+                  en: "Packets from distant routers arrive with a TTL that is too low",
+                },
+                { id: "Port TCP 179 diganti secara acak", en: "TCP port 179 is changed at random" },
+                {
+                  id: "Isi semua pesan BGP menjadi terenkripsi dari ujung ke ujung",
+                  en: "All BGP messages become encrypted from end to end",
+                },
+              ],
+              answer: 1,
+              why: {
+                id: "Neighbor mengirim dengan TTL 255, dan router hanya menerima TTL minimal 254. Penyerang yang lebih jauh tidak bisa mencapai nilai itu.",
+                en: "The neighbor sends with TTL 255, and the router accepts only 254 or higher. An attacker farther away cannot reach that value.",
+              },
+            },
+            {
+              q: {
+                id: "`show ip bgp` menampilkan prefix dari iBGP tanpa tanda `>`, dan detailnya menyebut next hop inaccessible. Apa akibatnya?",
+                en: "`show ip bgp` shows an iBGP prefix without `>`, and its details say the next hop is inaccessible. What is the result?",
+              },
+              options: [
+                { id: "Prefix dipakai dengan AD 255", en: "The prefix is used with AD 255" },
+                { id: "Prefix dipakai lewat default route Null0", en: "The prefix is used through a Null0 default route" },
+                { id: "Prefix tidak dipasang di routing table", en: "The prefix is not installed in the routing table" },
+                { id: "Sesi iBGP langsung diputus", en: "The iBGP session is dropped at once" },
+              ],
+              answer: 2,
+              why: {
+                id: "Jalur dengan next hop yang tidak terjangkau tidak ikut dibandingkan. Sesi tetap Established, sehingga masalah ini mudah terlewat.",
+                en: "A path with an unreachable next hop is left out of the comparison. The session stays Established, so this problem is easy to miss.",
               },
             },
           ],
@@ -12712,6 +13798,1150 @@ window.STUDY_DATA = {
             },
           ],
         },
+        {
+          id: "ccie-5",
+          title: { id: "L2VPN: VPWS, VPLS, dan EVPN", en: "L2VPN: VPWS, VPLS, and EVPN" },
+          summary: {
+            id: "Menghubungkan lokasi di Layer 2 lewat jaringan MPLS atau IP: pseudowire, VPLS, EVPN-VXLAN, dan troubleshooting-nya.",
+            en: "Connecting sites at Layer 2 across an MPLS or IP network: pseudowires, VPLS, EVPN-VXLAN, and how to troubleshoot them.",
+          },
+          sections: [
+            {
+              title: { id: "L2VPN dan L3VPN", en: "L2VPN and L3VPN" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**L2VPN** membawa frame Ethernet pelanggan melewati jaringan provider, sehingga dua lokasi terasa berada di switch atau kabel yang sama. Provider tidak ikut dalam routing pelanggan. Pada **L3VPN**, router PE bertukar rute dengan pelanggan dan menyimpannya di VRF.",
+                    en: "**L2VPN** carries customer Ethernet frames across a provider network, so two sites feel like they share a switch or a cable. The provider takes no part in customer routing. In **L3VPN**, the PE router exchanges routes with the customer and keeps them in a VRF.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Memilih layanan VPN", en: "Choosing a VPN service" },
+                  head: [
+                    { id: "Layanan", en: "Service" },
+                    { id: "Bentuk", en: "Shape" },
+                    { id: "PE mempelajari", en: "The PE learns" },
+                    { id: "Contoh pemakaian", en: "Example use" },
+                  ],
+                  rows: [
+                    [
+                      { id: "VPWS", en: "VPWS" },
+                      { id: "Titik ke titik", en: "Point to point" },
+                      { id: "Tidak ada MAC", en: "No MAC addresses" },
+                      { id: "Pengganti leased line", en: "Leased line replacement" },
+                    ],
+                    [
+                      { id: "VPLS", en: "VPLS" },
+                      { id: "Banyak titik, seperti satu switch", en: "Multipoint, like one switch" },
+                      { id: "MAC dari data plane", en: "MACs from the data plane" },
+                      { id: "Satu LAN di beberapa kantor", en: "One LAN across offices" },
+                    ],
+                    [
+                      { id: "EVPN", en: "EVPN" },
+                      { id: "Banyak titik atau titik ke titik", en: "Multipoint or point to point" },
+                      { id: "MAC dan IP lewat BGP", en: "MACs and IPs through BGP" },
+                      { id: "Data center dan campus modern", en: "Modern data centers and campuses" },
+                    ],
+                    [
+                      { id: "L3VPN", en: "L3VPN" },
+                      { id: "Routing antar lokasi", en: "Routing between sites" },
+                      { id: "Prefix IP", en: "IP prefixes" },
+                      { id: "WAN dengan banyak cabang", en: "WAN with many branches" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Cakupan ujian: VPWS dan VPLS **tidak tercantum** di blueprint CCIE Enterprise Infrastructure v1.1, yang di bagian MPLS hanya meminta operasi MPLS dan L3VPN. Topik ini lebih banyak diuji di jalur Service Provider, tetapi sering dipakai di pekerjaan.",
+                    en: "Exam scope: VPWS and VPLS are **not listed** on the CCIE Enterprise Infrastructure v1.1 blueprint, whose MPLS section asks only for MPLS operations and L3VPN. The Service Provider track tests them more, and they are common on the job.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**AToM** (Any Transport over MPLS) memakai jaringan MPLS. **L2TPv3** memberi layanan yang sama lewat jaringan IP tanpa MPLS.",
+                    en: "**AToM** (Any Transport over MPLS) uses an MPLS network. **L2TPv3** offers the same service over an IP network without MPLS.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "VPWS: pseudowire titik ke titik", en: "VPWS: a point-to-point pseudowire" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Pseudowire (PW)** adalah kabel virtual antara dua PE. Port ke pelanggan disebut **attachment circuit (AC)**. Frame membawa dua label: **transport label** (luar) menuju loopback PE lawan, dan **VC label** (dalam) yang menunjuk AC tujuan.",
+                    en: "A **pseudowire (PW)** is a virtual cable between two PEs. The customer-facing port is the **attachment circuit (AC)**. Frames carry two labels: the **transport label** (outer) toward the remote PE loopback, and the **VC label** (inner) that identifies the destination AC.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "VC label dipertukarkan lewat **targeted LDP**, yaitu sesi LDP langsung antar loopback PE walaupun keduanya tidak bertetangga. Router P hanya melihat label luar.",
+                    en: "VC labels are exchanged through **targeted LDP**, a direct LDP session between PE loopbacks even when the PEs are not adjacent. P routers only look at the outer label.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "VPWS untuk VLAN 10 di PE1", en: "VPWS for VLAN 10 on PE1" },
+                  code: [
+                    "PE1(config)# mpls ldp router-id Loopback0 force",
+                    "PE1(config)# interface GigabitEthernet0/0/0",
+                    "PE1(config-if)# mtu 1600",
+                    "PE1(config-if)# mpls ip",
+                    "!",
+                    "PE1(config)# interface GigabitEthernet0/0/1",
+                    "PE1(config-if)# no ip address",
+                    "PE1(config-if)# service instance 10 ethernet",
+                    "PE1(config-if-srv)# encapsulation dot1q 10",
+                    "PE1(config-if-srv)# xconnect 10.255.0.2 100 encapsulation mpls",
+                  ].join('\n'),
+                },
+                {
+                  type: "table",
+                  caption: { id: "Yang harus cocok di kedua PE", en: "What must match on both PEs" },
+                  head: [
+                    { id: "Parameter", en: "Parameter" },
+                    { id: "Jika berbeda", en: "If it differs" },
+                  ],
+                  rows: [
+                    [
+                      { id: "VC ID (100)", en: "VC ID (100)" },
+                      { id: "PW tetap down", en: "The PW stays down" },
+                    ],
+                    [
+                      { id: "MTU attachment circuit", en: "Attachment circuit MTU" },
+                      { id: "PW tetap down", en: "The PW stays down" },
+                    ],
+                    [
+                      { id: "Tipe VC (Ethernet atau VLAN)", en: "VC type (Ethernet or VLAN)" },
+                      { id: "PW tetap down", en: "The PW stays down" },
+                    ],
+                    [
+                      { id: "Alamat peer = LDP router ID lawan", en: "Peer address = remote LDP router ID" },
+                      { id: "Sesi targeted LDP tidak terbentuk", en: "The targeted LDP session does not form" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "MTU jaringan inti harus lebih besar dari MTU pelanggan. Untuk IP 1500 byte: Ethernet 14 + tag 802.1Q 4 + control word 4 + dua label 8 = **30 byte tambahan**, sehingga dibutuhkan minimal 1530.",
+                    en: "The core MTU must exceed the customer MTU. For a 1500-byte IP packet: Ethernet 14 + 802.1Q tag 4 + control word 4 + two labels 8 = **30 extra bytes**, so at least 1530 is needed.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "VPLS: satu LAN untuk banyak lokasi", en: "VPLS: one LAN for many sites" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**VPLS** membuat jaringan provider bertindak seperti satu switch. Setiap PE punya **VFI (virtual forwarding instance)** yang berisi pseudowire ke semua PE lain, dan mempelajari MAC dari frame yang masuk. Frame broadcast, multicast, dan unknown unicast (**BUM**) dikirim ke semua PE.",
+                    en: "**VPLS** makes the provider network act like one switch. Each PE has a **VFI (virtual forwarding instance)** with pseudowires to all other PEs, and learns MACs from arriving frames. Broadcast, unknown unicast, and multicast (**BUM**) frames are sent to every PE.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "VPLS untuk VLAN 20 di PE1 (ISR/ASR)", en: "VPLS for VLAN 20 on PE1 (ISR/ASR)" },
+                  code: [
+                    "PE1(config)# l2 vfi CUST-B manual",
+                    "PE1(config-vfi)# vpn id 200",
+                    "PE1(config-vfi)# bridge-domain 200",
+                    "PE1(config-vfi)# neighbor 10.255.0.2 encapsulation mpls",
+                    "PE1(config-vfi)# neighbor 10.255.0.3 encapsulation mpls",
+                    "!",
+                    "PE1(config)# interface GigabitEthernet0/0/1",
+                    "PE1(config-if)# service instance 20 ethernet",
+                    "PE1(config-if-srv)# encapsulation dot1q 20",
+                    "PE1(config-if-srv)# rewrite ingress tag pop 1 symmetric",
+                    "PE1(config-if-srv)# bridge-domain 200",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "**Split horizon**: frame yang datang dari satu pseudowire tidak dikirim ke pseudowire lain. Aturan ini mencegah loop tanpa STP di jaringan inti, tetapi mewajibkan **full mesh** antar PE.",
+                      en: "**Split horizon**: a frame that arrives on one pseudowire is never sent to another pseudowire. This prevents loops without STP in the core, but it requires a **full mesh** between PEs.",
+                    },
+                    {
+                      id: "**H-VPLS** mengurangi jumlah pseudowire dengan menghubungkan PE akses ke PE hub.",
+                      en: "**H-VPLS** reduces the number of pseudowires by connecting access PEs to hub PEs.",
+                    },
+                    {
+                      id: "**BGP autodiscovery** menemukan PE anggota secara otomatis, sehingga neighbor tidak ditulis satu per satu.",
+                      en: "**BGP autodiscovery** finds member PEs automatically, so neighbors are not typed one by one.",
+                    },
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Di switch Catalyst 9500, VFI yang sama dipasang di SVI dengan `xconnect vfi NAMA`, bukan lewat service instance.",
+                    en: "On Catalyst 9500 switches, the same VFI is attached to an SVI with `xconnect vfi NAME` instead of a service instance.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "EVPN: MAC dipelajari lewat BGP", en: "EVPN: MACs learned through BGP" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**EVPN** memindahkan pembelajaran MAC dari data plane ke control plane. PE atau switch leaf mengiklankan MAC dan IP host lewat **MP-BGP** (address family `l2vpn evpn`). Flooding berkurang, host bisa berpindah lokasi, dan satu lokasi bisa terhubung ke dua PE yang **sama-sama aktif**. Data plane-nya bisa MPLS atau **VXLAN**.",
+                    en: "**EVPN** moves MAC learning from the data plane to the control plane. The PE or leaf switch advertises host MACs and IPs through **MP-BGP** (address family `l2vpn evpn`). Flooding drops, hosts can move, and one site can connect to two PEs that are **both active**. The data plane can be MPLS or **VXLAN**.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Tipe rute EVPN", en: "EVPN route types" },
+                  head: [
+                    { id: "Tipe", en: "Type" },
+                    { id: "Nama", en: "Name" },
+                    { id: "Fungsi", en: "Purpose" },
+                  ],
+                  rows: [
+                    [
+                      { id: "1", en: "1" },
+                      { id: "Ethernet Auto-Discovery", en: "Ethernet Auto-Discovery" },
+                      { id: "Multihoming: konvergensi cepat dan aliasing", en: "Multihoming: fast convergence and aliasing" },
+                    ],
+                    [
+                      { id: "2", en: "2" },
+                      { id: "MAC/IP Advertisement", en: "MAC/IP Advertisement" },
+                      { id: "Mengiklankan MAC dan IP host", en: "Advertises host MACs and IPs" },
+                    ],
+                    [
+                      { id: "3", en: "3" },
+                      { id: "Inclusive Multicast", en: "Inclusive Multicast" },
+                      { id: "Mendaftarkan VTEP untuk trafik BUM", en: "Registers VTEPs for BUM traffic" },
+                    ],
+                    [
+                      { id: "4", en: "4" },
+                      { id: "Ethernet Segment", en: "Ethernet Segment" },
+                      { id: "Memilih designated forwarder", en: "Elects the designated forwarder" },
+                    ],
+                    [
+                      { id: "5", en: "5" },
+                      { id: "IP Prefix", en: "IP Prefix" },
+                      { id: "Mengiklankan prefix IP antar subnet", en: "Advertises IP prefixes between subnets" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Leaf Catalyst 9000: VLAN 10 di atas EVPN-VXLAN", en: "Catalyst 9000 leaf: VLAN 10 over EVPN-VXLAN" },
+                  code: [
+                    "l2vpn evpn",
+                    " replication-type ingress",
+                    "!",
+                    "l2vpn evpn instance 10 vlan-based",
+                    " encapsulation vxlan",
+                    "!",
+                    "vlan configuration 10",
+                    " member evpn-instance 10 vni 10010",
+                    "!",
+                    "interface nve1",
+                    " no ip address",
+                    " source-interface Loopback1",
+                    " host-reachability protocol bgp",
+                    " member vni 10010 ingress-replication",
+                    "!",
+                    "router bgp 65000",
+                    " neighbor 10.255.0.10 remote-as 65000",
+                    " neighbor 10.255.0.10 update-source Loopback0",
+                    " address-family l2vpn evpn",
+                    "  neighbor 10.255.0.10 activate",
+                    "  neighbor 10.255.0.10 send-community both",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "VXLAN menambah **50 byte** (54 byte jika tag 802.1Q ikut dibawa), jadi underlay sebaiknya memakai jumbo MTU. Dukungan perintah EVPN bergantung pada model dan versi IOS XE.",
+                    en: "VXLAN adds **50 bytes** (54 if the 802.1Q tag is carried), so the underlay should use a jumbo MTU. EVPN command support depends on the model and IOS XE release.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Troubleshooting L2VPN", en: "Troubleshooting L2VPN" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Periksa dari bawah ke atas: jangkauan loopback, LSP, sesi targeted LDP, status pseudowire, lalu MAC address.",
+                    en: "Work from the bottom up: loopback reachability, the LSP, the targeted LDP session, pseudowire status, then MAC addresses.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Gejala dan penyebab", en: "Symptoms and causes" },
+                  head: [
+                    { id: "Gejala", en: "Symptom" },
+                    { id: "Penyebab yang sering", en: "Common cause" },
+                  ],
+                  rows: [
+                    [
+                      { id: "VC down, LDP tidak terbentuk", en: "VC down, no LDP session" },
+                      {
+                        id: "Loopback tidak terjangkau atau LDP router ID salah",
+                        en: "Loopback unreachable or wrong LDP router ID",
+                      },
+                    ],
+                    [
+                      { id: "VC down, LDP naik", en: "VC down, LDP up" },
+                      { id: "VC ID, MTU, atau tipe VC berbeda", en: "VC ID, MTU, or VC type mismatch" },
+                    ],
+                    [
+                      { id: "VC up, ping gagal", en: "VC up, ping fails" },
+                      { id: "Tag VLAN tidak cocok atau LSP putus", en: "VLAN tag mismatch or a broken LSP" },
+                    ],
+                    [
+                      { id: "Ping kecil berhasil, paket besar hilang", en: "Small pings work, large packets drop" },
+                      { id: "MTU jaringan inti kurang besar", en: "The core MTU is too small" },
+                    ],
+                    [
+                      { id: "Satu lokasi VPLS tidak terjangkau dari satu PE", en: "One VPLS site unreachable from one PE" },
+                      { id: "Pseudowire full mesh tidak lengkap", en: "The pseudowire full mesh is incomplete" },
+                    ],
+                  ],
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show mpls l2transport vc 100 detail",
+              note: {
+                id: "Status VC, label lokal dan remote, MTU, dan jumlah paket.",
+                en: "VC status, local and remote labels, MTU, and packet counts.",
+              },
+            },
+            {
+              cmd: "show mpls ldp neighbor",
+              note: {
+                id: "Sesi LDP. Neighbor targeted tampil dengan sumber \"Targeted Hello\".",
+                en: "LDP sessions. Targeted neighbors show a \"Targeted Hello\" source.",
+              },
+            },
+            {
+              cmd: "ping mpls pseudowire 10.255.0.2 100",
+              note: {
+                id: "Menguji pseudowire dari PE ke PE tanpa bantuan CE.",
+                en: "Tests the pseudowire from PE to PE without the CE.",
+              },
+            },
+            {
+              cmd: "show vfi",
+              note: {
+                id: "Anggota VFI, VPN ID, dan status setiap pseudowire VPLS.",
+                en: "VFI members, VPN ID, and the status of each VPLS pseudowire.",
+              },
+            },
+            {
+              cmd: "show bridge-domain 200",
+              note: {
+                id: "Port, pseudowire, dan MAC yang dipelajari di bridge domain.",
+                en: "Ports, pseudowires, and MACs learned in the bridge domain.",
+              },
+            },
+            {
+              cmd: "show bgp l2vpn evpn",
+              note: {
+                id: "Rute EVPN. Angka di awal, seperti [2], adalah tipe rutenya.",
+                en: "EVPN routes. The leading number, such as [2], is the route type.",
+              },
+            },
+            {
+              cmd: "show l2vpn evpn mac ip",
+              note: {
+                id: "MAC dan IP host, baik lokal maupun dari leaf lain.",
+                en: "Host MACs and IPs, both local and from other leaves.",
+              },
+            },
+            {
+              cmd: "show nve peers",
+              note: { id: "VTEP lawan dan VNI yang dipakai bersama.", en: "Remote VTEPs and the VNIs shared with them." },
+            },
+          ],
+          takeaways: [
+            {
+              id: "VPWS seperti kabel, VPLS seperti switch, L3VPN seperti router.",
+              en: "VPWS is like a cable, VPLS like a switch, and L3VPN like a router.",
+            },
+            {
+              id: "Pseudowire butuh VC ID, MTU, dan tipe VC yang sama di kedua PE.",
+              en: "A pseudowire needs the same VC ID, MTU, and VC type on both PEs.",
+            },
+            {
+              id: "VPLS memakai split horizon dan full mesh, bukan STP, untuk mencegah loop di inti.",
+              en: "VPLS uses split horizon and a full mesh, not STP, to prevent loops in the core.",
+            },
+            {
+              id: "EVPN mempelajari MAC lewat BGP, sehingga flooding berkurang dan multihoming aktif-aktif bisa dipakai.",
+              en: "EVPN learns MACs through BGP, which cuts flooding and allows active-active multihoming.",
+            },
+            {
+              id: "Hitung overhead sebelum menentukan MTU: sekitar 30 byte untuk pseudowire dan 50 byte untuk VXLAN.",
+              en: "Work out overhead before setting the MTU: about 30 bytes for a pseudowire and 50 for VXLAN.",
+            },
+          ],
+          lab: {
+            title: { id: "VPWS dan VPLS di atas MPLS", en: "VPWS and VPLS over MPLS" },
+            goal: {
+              id: "VLAN 10 menghubungkan CE1 dan CE2 lewat satu pseudowire (VPWS, VC 100). VLAN 20 menghubungkan ketiga CE dalam satu LAN 172.16.20.0/24 (VPLS, VPN ID 200). Router P hanya menukar label dan tidak tahu apa pun tentang pelanggan.",
+              en: "VLAN 10 joins CE1 and CE2 through one pseudowire (VPWS, VC 100). VLAN 20 joins all three CEs in one LAN, 172.16.20.0/24 (VPLS, VPN ID 200). The P router only swaps labels and knows nothing about the customers.",
+            },
+            topology: {
+              height: 430,
+              nodes: [
+                {
+                  name: "CE1",
+                  type: "router",
+                  x: 95,
+                  y: 75,
+                  notes: ["VLAN 10 + 20"],
+                },
+                {
+                  name: "PE1",
+                  type: "router",
+                  x: 285,
+                  y: 75,
+                  notes: ["10.255.0.1"],
+                },
+                {
+                  name: "PE2",
+                  type: "router",
+                  x: 515,
+                  y: 75,
+                  notes: ["10.255.0.2"],
+                },
+                {
+                  name: "CE2",
+                  type: "router",
+                  x: 705,
+                  y: 75,
+                  notes: ["VLAN 10 + 20"],
+                },
+                {
+                  name: "P",
+                  type: "router",
+                  x: 400,
+                  y: 215,
+                  notes: ["10.255.0.10"],
+                },
+                {
+                  name: "PE3",
+                  type: "router",
+                  x: 400,
+                  y: 365,
+                  notes: ["10.255.0.3"],
+                },
+                {
+                  name: "CE3",
+                  type: "router",
+                  x: 620,
+                  y: 365,
+                  notes: ["VLAN 20"],
+                },
+              ],
+              links: [
+                {
+                  a: "CE1",
+                  b: "PE1",
+                  aPort: "Gi0/0/0",
+                  bPort: "Gi0/0/1",
+                },
+                {
+                  a: "PE2",
+                  b: "CE2",
+                  aPort: "Gi0/0/1",
+                  bPort: "Gi0/0/0",
+                },
+                {
+                  a: "PE1",
+                  b: "P",
+                  aPort: "Gi0/0/0",
+                  bPort: "Gi0/0/0",
+                  net: "10.0.1.0/30",
+                },
+                {
+                  a: "PE2",
+                  b: "P",
+                  aPort: "Gi0/0/0",
+                  bPort: "Gi0/0/1",
+                  net: "10.0.2.0/30",
+                },
+                {
+                  a: "PE3",
+                  b: "P",
+                  aPort: "Gi0/0/0",
+                  bPort: "Gi0/0/2",
+                  net: "10.0.3.0/30",
+                },
+                {
+                  a: "PE3",
+                  b: "CE3",
+                  aPort: "Gi0/0/1",
+                  bPort: "Gi0/0/0",
+                },
+                {
+                  a: "PE1",
+                  b: "PE2",
+                  net: "VC 100 (VPWS)",
+                  kind: "tunnel",
+                },
+              ],
+              zones: [
+                {
+                  x: 215,
+                  y: 8,
+                  w: 370,
+                  h: 412,
+                  label: { id: "MPLS: OSPF + LDP, VPLS 200", en: "MPLS: OSPF + LDP, VPLS 200" },
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "PE1",
+                code: [
+                  "hostname PE1",
+                  "!",
+                  "mpls label protocol ldp",
+                  "mpls ldp router-id Loopback0 force",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.0.1 255.255.255.255",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To P",
+                  " mtu 1600",
+                  " ip address 10.0.1.1 255.255.255.252",
+                  " ip ospf network point-to-point",
+                  " mpls ip",
+                  " no shutdown",
+                  "!",
+                  "l2 vfi CUST-B manual",
+                  " vpn id 200",
+                  " bridge-domain 200",
+                  " neighbor 10.255.0.2 encapsulation mpls",
+                  " neighbor 10.255.0.3 encapsulation mpls",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To CE1",
+                  " no ip address",
+                  " no shutdown",
+                  " service instance 10 ethernet",
+                  "  description VPWS CUST-A",
+                  "  encapsulation dot1q 10",
+                  "  xconnect 10.255.0.2 100 encapsulation mpls",
+                  " !",
+                  " service instance 20 ethernet",
+                  "  description VPLS CUST-B",
+                  "  encapsulation dot1q 20",
+                  "  rewrite ingress tag pop 1 symmetric",
+                  "  bridge-domain 200",
+                  "!",
+                  "router ospf 1",
+                  " router-id 10.255.0.1",
+                  " network 10.0.0.0 0.255.255.255 area 0",
+                ].join('\n'),
+              },
+              {
+                device: "PE2",
+                code: [
+                  "hostname PE2",
+                  "!",
+                  "mpls label protocol ldp",
+                  "mpls ldp router-id Loopback0 force",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.0.2 255.255.255.255",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To P",
+                  " mtu 1600",
+                  " ip address 10.0.2.1 255.255.255.252",
+                  " ip ospf network point-to-point",
+                  " mpls ip",
+                  " no shutdown",
+                  "!",
+                  "l2 vfi CUST-B manual",
+                  " vpn id 200",
+                  " bridge-domain 200",
+                  " neighbor 10.255.0.1 encapsulation mpls",
+                  " neighbor 10.255.0.3 encapsulation mpls",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To CE2",
+                  " no ip address",
+                  " no shutdown",
+                  " service instance 10 ethernet",
+                  "  description VPWS CUST-A",
+                  "  encapsulation dot1q 10",
+                  "  xconnect 10.255.0.1 100 encapsulation mpls",
+                  " !",
+                  " service instance 20 ethernet",
+                  "  description VPLS CUST-B",
+                  "  encapsulation dot1q 20",
+                  "  rewrite ingress tag pop 1 symmetric",
+                  "  bridge-domain 200",
+                  "!",
+                  "router ospf 1",
+                  " router-id 10.255.0.2",
+                  " network 10.0.0.0 0.255.255.255 area 0",
+                ].join('\n'),
+              },
+              {
+                device: "PE3",
+                code: [
+                  "hostname PE3",
+                  "!",
+                  "mpls label protocol ldp",
+                  "mpls ldp router-id Loopback0 force",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.0.3 255.255.255.255",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To P",
+                  " mtu 1600",
+                  " ip address 10.0.3.1 255.255.255.252",
+                  " ip ospf network point-to-point",
+                  " mpls ip",
+                  " no shutdown",
+                  "!",
+                  "l2 vfi CUST-B manual",
+                  " vpn id 200",
+                  " bridge-domain 200",
+                  " neighbor 10.255.0.1 encapsulation mpls",
+                  " neighbor 10.255.0.2 encapsulation mpls",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To CE3",
+                  " no ip address",
+                  " no shutdown",
+                  " service instance 20 ethernet",
+                  "  description VPLS CUST-B",
+                  "  encapsulation dot1q 20",
+                  "  rewrite ingress tag pop 1 symmetric",
+                  "  bridge-domain 200",
+                  "!",
+                  "router ospf 1",
+                  " router-id 10.255.0.3",
+                  " network 10.0.0.0 0.255.255.255 area 0",
+                ].join('\n'),
+              },
+              {
+                device: "P",
+                code: [
+                  "hostname P",
+                  "!",
+                  "mpls label protocol ldp",
+                  "mpls ldp router-id Loopback0 force",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.0.10 255.255.255.255",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To PE1",
+                  " mtu 1600",
+                  " ip address 10.0.1.2 255.255.255.252",
+                  " ip ospf network point-to-point",
+                  " mpls ip",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To PE2",
+                  " mtu 1600",
+                  " ip address 10.0.2.2 255.255.255.252",
+                  " ip ospf network point-to-point",
+                  " mpls ip",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/2",
+                  " description To PE3",
+                  " mtu 1600",
+                  " ip address 10.0.3.2 255.255.255.252",
+                  " ip ospf network point-to-point",
+                  " mpls ip",
+                  " no shutdown",
+                  "!",
+                  "router ospf 1",
+                  " router-id 10.255.0.10",
+                  " network 10.0.0.0 0.255.255.255 area 0",
+                ].join('\n'),
+              },
+              {
+                device: "CE1",
+                code: [
+                  "hostname CE1",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To PE1",
+                  " no ip address",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/0.10",
+                  " description VPWS",
+                  " encapsulation dot1Q 10",
+                  " ip address 172.16.10.1 255.255.255.0",
+                  "!",
+                  "interface GigabitEthernet0/0/0.20",
+                  " description VPLS",
+                  " encapsulation dot1Q 20",
+                  " ip address 172.16.20.1 255.255.255.0",
+                ].join('\n'),
+              },
+              {
+                device: "CE2",
+                code: [
+                  "hostname CE2",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To PE2",
+                  " no ip address",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/0.10",
+                  " description VPWS",
+                  " encapsulation dot1Q 10",
+                  " ip address 172.16.10.2 255.255.255.0",
+                  "!",
+                  "interface GigabitEthernet0/0/0.20",
+                  " description VPLS",
+                  " encapsulation dot1Q 20",
+                  " ip address 172.16.20.2 255.255.255.0",
+                ].join('\n'),
+              },
+              {
+                device: "CE3",
+                code: [
+                  "hostname CE3",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To PE3",
+                  " no ip address",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/0.20",
+                  " description VPLS",
+                  " encapsulation dot1Q 20",
+                  " ip address 172.16.20.3 255.255.255.0",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show mpls l2transport vc 100` di PE1 menampilkan status UP ke 10.255.0.2.",
+                en: "`show mpls l2transport vc 100` on PE1 shows status UP toward 10.255.0.2.",
+              },
+              {
+                id: "Dari CE1, ping 172.16.10.2 (VPWS), lalu 172.16.20.2 dan 172.16.20.3 (VPLS).",
+                en: "From CE1, ping 172.16.10.2 (VPWS), then 172.16.20.2 and 172.16.20.3 (VPLS).",
+              },
+              {
+                id: "`show bridge-domain 200` di PE1 menampilkan MAC CE1 di service instance dan MAC CE2 serta CE3 di pseudowire.",
+                en: "`show bridge-domain 200` on PE1 shows CE1's MAC on the service instance and the CE2 and CE3 MACs on pseudowires.",
+              },
+              {
+                id: "Ganti VC ID di PE2 menjadi 101. VC 100 turun, tetapi VPLS di VLAN 20 tetap berjalan.",
+                en: "Change the VC ID on PE2 to 101. VC 100 goes down, but the VPLS on VLAN 20 keeps working.",
+              },
+              {
+                id: "Hapus neighbor 10.255.0.3 dari VFI di PE1. CE1 tidak bisa menjangkau CE3, sedangkan CE2 masih bisa. Ini akibat split horizon.",
+                en: "Remove neighbor 10.255.0.3 from the VFI on PE1. CE1 cannot reach CE3, while CE2 still can. Split horizon causes this.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: {
+                id: "Pelanggan ingin dua kantornya terhubung seperti satu kabel Ethernet dan mengatur routing sendiri. Layanan mana yang paling tepat?",
+                en: "A customer wants two offices connected like one Ethernet cable and will run its own routing. Which service fits best?",
+              },
+              options: [
+                { id: "L3VPN", en: "L3VPN" },
+                { id: "VPLS dengan 10 PE", en: "VPLS with 10 PEs" },
+                { id: "DMVPN Phase 3", en: "DMVPN Phase 3" },
+                { id: "VPWS", en: "VPWS" },
+              ],
+              answer: 3,
+              why: {
+                id: "VPWS memberi hubungan Layer 2 titik ke titik. Provider tidak mempelajari MAC atau rute pelanggan.",
+                en: "VPWS gives a point-to-point Layer 2 link. The provider learns neither the customer's MACs nor its routes.",
+              },
+            },
+            {
+              q: {
+                id: "Apa perbedaan utama L2VPN dan L3VPN dari sisi pelanggan?",
+                en: "What is the main difference between L2VPN and L3VPN for the customer?",
+              },
+              options: [
+                {
+                  id: "Pada L2VPN, PE tidak ikut dalam routing pelanggan",
+                  en: "In L2VPN, the PE takes no part in customer routing",
+                },
+                { id: "Pada L3VPN, lokasi harus memakai subnet yang sama", en: "In L3VPN, sites must share one subnet" },
+                { id: "Pada L3VPN, provider tidak memakai label", en: "In L3VPN, the provider uses no labels" },
+                {
+                  id: "Pada L2VPN, semua trafik otomatis terenkripsi",
+                  en: "In L2VPN, all traffic is encrypted automatically",
+                },
+              ],
+              answer: 0,
+              why: {
+                id: "CE bertetangga routing langsung dengan CE lain lewat L2VPN. Pada L3VPN, CE bertetangga dengan PE. Keduanya tidak mengenkripsi trafik.",
+                en: "Over L2VPN, CEs are routing neighbors of each other. In L3VPN, a CE peers with the PE. Neither one encrypts traffic.",
+              },
+            },
+            {
+              q: {
+                id: "Pada pseudowire Ethernet over MPLS, apa fungsi VC label?",
+                en: "In an Ethernet over MPLS pseudowire, what does the VC label do?",
+              },
+              options: [
+                { id: "Menentukan umur MAC address", en: "Sets the MAC address aging time" },
+                { id: "Menunjuk attachment circuit di PE tujuan", en: "Identifies the attachment circuit at the egress PE" },
+                { id: "Menunjuk router P berikutnya di jalur inti", en: "Identifies the next P router on the core path" },
+                { id: "Menyimpan VLAN ID pelanggan", en: "Stores the customer VLAN ID" },
+              ],
+              answer: 1,
+              why: {
+                id: "VC label adalah label dalam. Router P hanya menukar label luar, dan PE tujuan memakai label dalam untuk memilih port.",
+                en: "The VC label is the inner label. P routers swap only the outer label, and the egress PE uses the inner one to pick the port.",
+              },
+            },
+            {
+              q: {
+                id: "Protokol apa yang menukar VC label antar PE pada konfigurasi `xconnect ... encapsulation mpls`?",
+                en: "Which protocol exchanges VC labels between PEs with `xconnect ... encapsulation mpls`?",
+              },
+              options: [
+                { id: "IGMP", en: "IGMP" },
+                { id: "RSVP-TE", en: "RSVP-TE" },
+                { id: "OSPF opaque LSA", en: "OSPF opaque LSA" },
+                { id: "Targeted LDP", en: "Targeted LDP" },
+              ],
+              answer: 3,
+              why: {
+                id: "PE yang tidak bertetangga membentuk sesi LDP langsung antar loopback. Sesi ini terpisah dari LDP biasa di setiap link.",
+                en: "PEs that are not adjacent form a direct LDP session between loopbacks. It is separate from ordinary link LDP.",
+              },
+            },
+            {
+              q: {
+                id: "Sesi LDP antar PE sudah naik, tetapi VC 100 down. PE1 memakai MTU 1500 dan PE2 memakai MTU 9000 di attachment circuit. Apa perbaikannya?",
+                en: "The LDP session between PEs is up, but VC 100 is down. PE1 uses MTU 1500 and PE2 uses 9000 on the attachment circuits. What is the fix?",
+              },
+              options: [
+                { id: "Ganti VC ID di PE1 saja", en: "Change the VC ID on PE1 only" },
+                { id: "Samakan MTU attachment circuit di kedua PE", en: "Set the same attachment circuit MTU on both PEs" },
+                { id: "Aktifkan STP di router P", en: "Enable STP on the P routers" },
+                { id: "Tambahkan full mesh iBGP", en: "Add an iBGP full mesh" },
+              ],
+              answer: 1,
+              why: {
+                id: "MTU dikirim dalam sinyal LDP dan harus sama. Mengubah VC ID di satu sisi justru menambah ketidakcocokan.",
+                en: "The MTU is signaled in LDP and must match. Changing the VC ID on one side only adds another mismatch.",
+              },
+            },
+            {
+              q: {
+                id: "Bagaimana VPLS mencegah loop di jaringan inti tanpa STP?",
+                en: "How does VPLS prevent loops in the core without STP?",
+              },
+              options: [
+                { id: "Hanya satu PE yang boleh mengirim frame", en: "Only one PE may send frames" },
+                {
+                  id: "Router P memilih satu link cadangan lalu memblokirnya",
+                  en: "P routers pick one backup link and block it",
+                },
+                { id: "TTL Ethernet dikurangi di setiap PE", en: "The Ethernet TTL drops at every PE" },
+                {
+                  id: "Frame dari satu pseudowire tidak dikirim ke pseudowire lain",
+                  en: "Frames from one pseudowire are not sent to another",
+                },
+              ],
+              answer: 3,
+              why: {
+                id: "Aturan split horizon ini aman karena setiap PE punya pseudowire langsung ke semua PE lain. Header Ethernet tidak punya TTL.",
+                en: "This split horizon rule is safe because every PE has a direct pseudowire to all others. The Ethernet header has no TTL.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa pseudowire yang dibutuhkan VPLS full mesh dengan 6 PE?",
+                en: "How many pseudowires does a full-mesh VPLS with 6 PEs need?",
+              },
+              options: [
+                { id: "15", en: "15" },
+                { id: "30", en: "30" },
+                { id: "6", en: "6" },
+                { id: "12", en: "12" },
+              ],
+              answer: 0,
+              why: {
+                id: "Rumusnya n(n-1)/2, jadi 6 x 5 / 2 = 15. Setiap PE punya 5 pseudowire.",
+                en: "The formula is n(n-1)/2, so 6 x 5 / 2 = 15. Each PE has 5 pseudowires.",
+              },
+            },
+            {
+              q: {
+                id: "VPLS punya tiga PE. Lokasi A di PE1 bisa menjangkau B di PE2, dan B bisa menjangkau C di PE3, tetapi A tidak bisa menjangkau C. Apa penyebabnya?",
+                en: "A VPLS has three PEs. Site A on PE1 reaches B on PE2, and B reaches C on PE3, but A cannot reach C. What is the cause?",
+              },
+              options: [
+                { id: "PE2 belum mengaktifkan IP routing", en: "IP routing is not enabled on PE2" },
+                { id: "MAC address A sama dengan PE2", en: "Site A has the same MAC as PE2" },
+                {
+                  id: "Pseudowire antara PE1 dan PE3 tidak ada atau down",
+                  en: "The pseudowire between PE1 and PE3 is missing or down",
+                },
+                { id: "Lokasi C memakai VLAN native", en: "Site C uses the native VLAN" },
+              ],
+              answer: 2,
+              why: {
+                id: "PE2 tidak boleh meneruskan frame dari PE1 ke PE3 karena split horizon. Itu sebabnya full mesh wajib.",
+                en: "Split horizon stops PE2 from relaying frames from PE1 to PE3. That is why the full mesh is required.",
+              },
+            },
+            {
+              q: {
+                id: "Bagaimana PE dalam VPLS klasik mempelajari MAC address dari lokasi lain?",
+                en: "How does a PE in classic VPLS learn MAC addresses from other sites?",
+              },
+              options: [
+                { id: "Dari tabel ARP di router P", en: "From the ARP table on P routers" },
+                {
+                  id: "Dari source MAC pada frame yang tiba lewat pseudowire",
+                  en: "From the source MAC of frames arriving on the pseudowire",
+                },
+                { id: "Dari database OSPF", en: "From the OSPF database" },
+                { id: "Dari rute BGP tipe 2", en: "From BGP type 2 routes" },
+              ],
+              answer: 1,
+              why: {
+                id: "VPLS bekerja seperti switch biasa: belajar dari data plane dan melakukan flooding untuk tujuan yang belum dikenal.",
+                en: "VPLS works like a normal switch: it learns from the data plane and floods unknown destinations.",
+              },
+            },
+            {
+              q: { id: "Apa keuntungan utama EVPN dibandingkan VPLS?", en: "What is the main advantage of EVPN over VPLS?" },
+              options: [
+                {
+                  id: "Router PE tidak lagi membutuhkan loopback atau IGP di jaringan inti",
+                  en: "PEs no longer need loopbacks or an IGP in the core",
+                },
+                { id: "Trafik selalu terenkripsi", en: "Traffic is always encrypted" },
+                {
+                  id: "MAC diiklankan lewat BGP sehingga flooding berkurang",
+                  en: "MACs are advertised in BGP, so flooding is reduced",
+                },
+                { id: "Jumlah VLAN tidak terbatas di setiap port", en: "The number of VLANs per port is unlimited" },
+              ],
+              answer: 2,
+              why: {
+                id: "Control plane BGP juga memungkinkan multihoming aktif-aktif dan perpindahan host yang cepat.",
+                en: "The BGP control plane also allows active-active multihoming and fast host moves.",
+              },
+            },
+            {
+              q: {
+                id: "Tipe rute EVPN mana yang mengiklankan MAC dan IP sebuah host?",
+                en: "Which EVPN route type advertises a host's MAC and IP?",
+              },
+              options: [
+                { id: "Tipe 5", en: "Type 5" },
+                { id: "Tipe 2", en: "Type 2" },
+                { id: "Tipe 3", en: "Type 3" },
+                { id: "Tipe 1", en: "Type 1" },
+              ],
+              answer: 1,
+              why: {
+                id: "Tipe 3 mendaftarkan VTEP untuk trafik BUM, dan tipe 5 membawa prefix IP.",
+                en: "Type 3 registers VTEPs for BUM traffic, and type 5 carries IP prefixes.",
+              },
+            },
+            {
+              q: {
+                id: "Leaf1 dan Leaf2 saling menerima rute EVPN tipe 2, tetapi ARP broadcast antar host tidak sampai. Rute mana yang diperiksa?",
+                en: "Leaf1 and Leaf2 receive each other's EVPN type 2 routes, but ARP broadcasts between hosts do not arrive. Which route do you check?",
+              },
+              options: [
+                { id: "Tipe 3, karena dipakai untuk trafik BUM", en: "Type 3, because it is used for BUM traffic" },
+                { id: "Tipe 5, karena membawa prefix host", en: "Type 5, because it carries host prefixes" },
+                { id: "Tipe 1, karena membawa VLAN ID", en: "Type 1, because it carries VLAN IDs" },
+                { id: "Tipe 4, karena menyimpan entri ARP", en: "Type 4, because it stores ARP entries" },
+              ],
+              answer: 0,
+              why: {
+                id: "Pada ingress replication, rute tipe 3 memberi tahu leaf ke VTEP mana salinan frame broadcast harus dikirim.",
+                en: "With ingress replication, type 3 routes tell a leaf which VTEPs must receive copies of broadcast frames.",
+              },
+            },
+            {
+              q: {
+                id: "Host dengan IP 1500 byte dan tag 802.1Q melewati pseudowire dengan control word dan dua label. Berapa MTU minimal di jaringan inti?",
+                en: "A host sends a 1500-byte IP packet with an 802.1Q tag over a pseudowire with a control word and two labels. What is the minimum core MTU?",
+              },
+              options: [
+                { id: "1518", en: "1518" },
+                { id: "1508", en: "1508" },
+                { id: "1500", en: "1500" },
+                { id: "1530", en: "1530" },
+              ],
+              answer: 3,
+              why: {
+                id: "Tambahannya Ethernet 14, tag 4, control word 4, dan label 8 byte. Jika kurang, paket kecil lewat tetapi paket besar hilang.",
+                en: "The additions are Ethernet 14, tag 4, control word 4, and labels 8 bytes. If it is lower, small packets pass but large ones are lost.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa byte overhead VXLAN di atas IPv4 untuk frame tanpa tag?",
+                en: "How many bytes of overhead does VXLAN over IPv4 add to an untagged frame?",
+              },
+              options: [
+                { id: "50", en: "50" },
+                { id: "8", en: "8" },
+                { id: "100", en: "100" },
+                { id: "24", en: "24" },
+              ],
+              answer: 0,
+              why: {
+                id: "Header VXLAN 8, UDP 8, IP 20, dan Ethernet 14 byte.",
+                en: "The VXLAN header is 8 bytes, UDP 8, IP 20, and Ethernet 14.",
+              },
+            },
+            {
+              q: {
+                id: "Apa tujuan `rewrite ingress tag pop 1 symmetric` pada service instance?",
+                en: "What does `rewrite ingress tag pop 1 symmetric` do on a service instance?",
+              },
+              options: [
+                { id: "Menghapus MAC address yang tidak dipakai", en: "Deletes unused MAC addresses" },
+                { id: "Membuang label MPLS terluar", en: "Removes the outer MPLS label" },
+                { id: "Mengubah VLAN 1 menjadi native VLAN", en: "Makes VLAN 1 the native VLAN" },
+                {
+                  id: "Membuang tag saat masuk dan memasangnya lagi saat keluar",
+                  en: "Removes the tag on entry and adds it back on exit",
+                },
+              ],
+              answer: 3,
+              why: {
+                id: "Dengan begitu bridge domain menyimpan frame tanpa tag, dan setiap lokasi bisa memakai nomor VLAN yang berbeda.",
+                en: "The bridge domain then holds untagged frames, and each site can use a different VLAN number.",
+              },
+            },
+            {
+              q: {
+                id: "CE1 dan CE2 terhubung lewat VPWS. Dengan siapa CE1 membentuk adjacency OSPF?",
+                en: "CE1 and CE2 are connected through VPWS. With which router does CE1 form an OSPF adjacency?",
+              },
+              options: [
+                { id: "Semua router PE", en: "All PE routers" },
+                { id: "PE1", en: "PE1" },
+                { id: "CE2", en: "CE2" },
+                { id: "Router P terdekat", en: "The nearest P router" },
+              ],
+              answer: 2,
+              why: {
+                id: "Pseudowire meneruskan frame apa adanya, termasuk hello OSPF, sehingga CE melihat CE lain sebagai tetangga langsung.",
+                en: "The pseudowire passes frames unchanged, including OSPF hellos, so each CE sees the other as a direct neighbor.",
+              },
+            },
+            {
+              q: {
+                id: "Jaringan inti hanya mendukung IP tanpa MPLS. Teknologi mana yang tetap bisa membawa pseudowire Ethernet?",
+                en: "The core supports only IP without MPLS. Which technology can still carry an Ethernet pseudowire?",
+              },
+              options: [
+                { id: "RSVP-TE", en: "RSVP-TE" },
+                { id: "SR-MPLS", en: "SR-MPLS" },
+                { id: "L2TPv3", en: "L2TPv3" },
+                { id: "AToM", en: "AToM" },
+              ],
+              answer: 2,
+              why: {
+                id: "L2TPv3 membungkus frame Layer 2 dalam paket IP. Tiga pilihan lainnya bergantung pada label MPLS.",
+                en: "L2TPv3 wraps Layer 2 frames in IP packets. The other three depend on MPLS labels.",
+              },
+            },
+            {
+              q: {
+                id: "Satu server terhubung ke dua leaf EVPN secara aktif-aktif. Apa peran designated forwarder?",
+                en: "A server connects to two EVPN leaves in active-active mode. What does the designated forwarder do?",
+              },
+              options: [
+                {
+                  id: "Meneruskan trafik BUM ke server agar tidak ganda",
+                  en: "Forwards BUM traffic to the server so it is not duplicated",
+                },
+                { id: "Membagikan alamat IP ke server", en: "Hands out IP addresses to the server" },
+                { id: "Mengenkripsi link antar leaf", en: "Encrypts the link between the leaves" },
+                { id: "Menjadi satu-satunya jalur untuk unicast", en: "Acts as the only path for unicast" },
+              ],
+              answer: 0,
+              why: {
+                id: "Dipilih lewat rute tipe 4. Trafik unicast tetap memakai kedua leaf.",
+                en: "It is elected through type 4 routes. Unicast traffic still uses both leaves.",
+              },
+            },
+            {
+              q: {
+                id: "`show mpls l2transport vc` menampilkan VC up, tetapi ping antar CE gagal. Pemeriksaan mana yang paling masuk akal berikutnya?",
+                en: "`show mpls l2transport vc` shows the VC up, but pings between the CEs fail. Which check makes the most sense next?",
+              },
+              options: [
+                { id: "Password enable di router P", en: "The enable password on the P router" },
+                {
+                  id: "Encapsulation dot1q dan rewrite tag di kedua PE",
+                  en: "The dot1q encapsulation and tag rewrite on both PEs",
+                },
+                { id: "Nomor AS BGP di kedua CE", en: "The BGP AS numbers on both CEs" },
+                { id: "Router ID OSPF di setiap CE", en: "The OSPF router ID on each CE" },
+              ],
+              answer: 1,
+              why: {
+                id: "VC up berarti label dan MTU sudah cocok. Tag VLAN yang berbeda membuat frame tiba tetapi dibuang.",
+                en: "A VC that is up means labels and MTU match. Different VLAN tags make frames arrive and then be dropped.",
+              },
+            },
+            {
+              q: {
+                id: "Mengapa provider memakai BGP autodiscovery pada VPLS besar?",
+                en: "Why does a provider use BGP autodiscovery in a large VPLS?",
+              },
+              options: [
+                { id: "Pseudowire tidak lagi membutuhkan label", en: "Pseudowires no longer need labels" },
+                { id: "MAC address dipelajari lewat rute tipe 2", en: "MAC addresses are learned from type 2 routes" },
+                {
+                  id: "PE baru ditemukan tanpa mengubah konfigurasi neighbor di PE lain",
+                  en: "New PEs are found without editing neighbors on the other PEs",
+                },
+                { id: "Split horizon bisa dimatikan dengan aman", en: "Split horizon can be safely disabled" },
+              ],
+              answer: 2,
+              why: {
+                id: "Autodiscovery hanya menemukan anggota VPN. MAC tetap dipelajari dari data plane, dan full mesh tetap dibuat otomatis.",
+                en: "Autodiscovery only finds VPN members. MACs are still learned from the data plane, and the full mesh is still built automatically.",
+              },
+            },
+          ],
+        },
       ],
     },
   ],
@@ -12917,12 +15147,16 @@ window.STUDY_DATA = {
     {
       day: 16,
       track: "ccnp",
-      title: { id: "eBGP, PBR, dan quiz Ch 3", en: "eBGP, PBR, and the Ch 3 quiz" },
+      title: { id: "eBGP, iBGP, PBR, dan quiz Ch 3 dan 7", en: "eBGP, iBGP, PBR, and the Ch 3 and 7 quizzes" },
       tasks: [
         { id: "Lab: eBGP ke dua ISP lalu ubah best path", en: "Lab: eBGP to two ISPs, then change the best path" },
-        { id: "Selesaikan quiz Ch 3", en: "Finish the Ch 3 quiz" },
+        {
+          id: "Lab Ch 7: iBGP dengan route reflector dan next-hop-self",
+          en: "Ch 7 lab: iBGP with a route reflector and next-hop-self",
+        },
+        { id: "Selesaikan quiz Ch 3 dan Ch 7", en: "Finish the Ch 3 and Ch 7 quizzes" },
       ],
-      chapters: ["ccnp-3"],
+      chapters: ["ccnp-3", "ccnp-7"],
     },
     {
       day: 17,
@@ -12989,12 +15223,13 @@ window.STUDY_DATA = {
     {
       day: 22,
       track: "ccie",
-      title: { id: "MEC, tuning STP, MPLS, dan SR", en: "MEC, STP tuning, MPLS, and SR" },
+      title: { id: "MEC, tuning STP, MPLS, SR, dan L2VPN", en: "MEC, STP tuning, MPLS, SR, and L2VPN" },
       tasks: [
         { id: "Lab: MPLS L3VPN dengan 2 PE dan 2 CE", en: "Lab: MPLS L3VPN with 2 PEs and 2 CEs" },
         { id: "Telusuri label dari PE ke PE", en: "Trace the labels from PE to PE" },
+        { id: "Lab dan quiz Ch 5: VPWS dan VPLS", en: "Ch 5 lab and quiz: VPWS and VPLS" },
       ],
-      chapters: ["ccie-1"],
+      chapters: ["ccie-1", "ccie-5"],
     },
     {
       day: 23,
@@ -13096,7 +15331,7 @@ window.STUDY_DATA = {
         },
         { id: "Susun rencana lab lanjutan untuk topik yang lemah", en: "Plan follow-up labs for your weak topics" },
       ],
-      chapters: ["ccie-1", "ccie-2", "ccie-3", "ccie-4"],
+      chapters: ["ccie-1", "ccie-2", "ccie-3", "ccie-4", "ccie-5"],
     },
   ],
 };

@@ -1,6 +1,6 @@
 # Network Engineering Study Hub
 
-Aplikasi belajar CCNA, CCNP ENCOR, dan CCIE Enterprise dalam bahasa Indonesia dan English: 14 chapter dengan gambar topologi dan contoh konfigurasi, 280 soal, dan roadmap 30 hari. HTML, CSS, dan JavaScript murni, tanpa proses build.
+Aplikasi belajar CCNA, CCNP ENCOR, dan CCIE Enterprise dalam bahasa Indonesia dan English: 16 chapter dengan gambar topologi dan contoh konfigurasi, 320 soal, dan roadmap 30 hari. HTML, CSS, dan JavaScript murni, tanpa proses build.
 
 ## Struktur
 
@@ -49,7 +49,7 @@ Setelah mengubah soal, isi `quizVersion` di awal `data.js` dengan tanggal hari i
 
 ### Mengganti banyak soal sekaligus
 
-Siapkan satu folder berisi `ccna-1.txt` sampai `ccie-4.txt` dengan format berikut, lalu jalankan `node tools/update-quiz.js <folder> <YYYY-MM-DD>`. Tambahkan `--add` untuk menambah soal tanpa menghapus yang lama.
+Siapkan satu folder berisi `ccna-1.txt` sampai `ccie-5.txt` dengan format berikut, lalu jalankan `node tools/update-quiz.js <folder> <YYYY-MM-DD>`. Tambahkan `--add` untuk menambah soal tanpa menghapus yang lama.
 
 ```
 ? Pertanyaan || Question

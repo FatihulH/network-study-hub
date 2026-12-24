@@ -366,6 +366,65 @@ window.STUDY_DATA = {
                     en: "Example: `172.16.45.200/27`. The block size is 32, with multiples 0, 32, 64, ..., 192, 224. Address 200 falls in subnet `172.16.45.192/27`, with hosts `.193` to `.222` and broadcast `.223`.",
                   },
                 },
+                {
+                  type: "p",
+                  text: {
+                    id: "**VLSM (Variable Length Subnet Mask)** berarti memakai ukuran subnet yang berbeda di satu jaringan, agar alamat tidak terbuang. Caranya: urutkan kebutuhan dari yang **terbesar**, pilih prefix terkecil yang cukup, lalu mulai subnet berikutnya tepat setelah subnet sebelumnya.",
+                    en: "**VLSM (Variable Length Subnet Mask)** means using different subnet sizes in one network so that addresses are not wasted. Sort the needs from **largest** to smallest, pick the smallest prefix that fits, then start the next subnet right after the previous one.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: {
+                    id: "Contoh VLSM: 192.168.10.0/24 untuk 4 departemen dan 1 link WAN",
+                    en: "VLSM example: 192.168.10.0/24 for 4 departments and 1 WAN link",
+                  },
+                  head: [
+                    { id: "Kebutuhan", en: "Need" },
+                    { id: "Prefix", en: "Prefix" },
+                    { id: "Subnet", en: "Subnet" },
+                    { id: "Host terpakai", en: "Usable hosts" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Sales, 100 host", en: "Sales, 100 hosts" },
+                      { id: "/25", en: "/25" },
+                      { id: "192.168.10.0", en: "192.168.10.0" },
+                      { id: ".1 - .126", en: ".1 - .126" },
+                    ],
+                    [
+                      { id: "Engineering, 50 host", en: "Engineering, 50 hosts" },
+                      { id: "/26", en: "/26" },
+                      { id: "192.168.10.128", en: "192.168.10.128" },
+                      { id: ".129 - .190", en: ".129 - .190" },
+                    ],
+                    [
+                      { id: "Finance, 25 host", en: "Finance, 25 hosts" },
+                      { id: "/27", en: "/27" },
+                      { id: "192.168.10.192", en: "192.168.10.192" },
+                      { id: ".193 - .222", en: ".193 - .222" },
+                    ],
+                    [
+                      { id: "HR, 10 host", en: "HR, 10 hosts" },
+                      { id: "/28", en: "/28" },
+                      { id: "192.168.10.224", en: "192.168.10.224" },
+                      { id: ".225 - .238", en: ".225 - .238" },
+                    ],
+                    [
+                      { id: "Link WAN, 2 host", en: "WAN link, 2 hosts" },
+                      { id: "/30", en: "/30" },
+                      { id: "192.168.10.240", en: "192.168.10.240" },
+                      { id: ".241 - .242", en: ".241 - .242" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Sisa 192.168.10.244 sampai .255 masih bebas untuk link lain. Mengurutkan dari yang terbesar menjaga setiap subnet mulai di kelipatan block size-nya. Jika dimulai dari yang kecil, subnet besar bisa jatuh di alamat yang tidak valid.",
+                    en: "Addresses 192.168.10.244 to .255 stay free for other links. Going from largest to smallest keeps every subnet on a multiple of its block size. Starting with the small ones can push a large subnet onto an invalid boundary.",
+                  },
+                },
               ],
             },
             {
@@ -1264,6 +1323,81 @@ window.STUDY_DATA = {
                     en: "For security, **WPA2** uses AES-CCMP. **WPA3-Personal** replaces PSK with **SAE**, which resists offline password guessing. Enterprise mode uses 802.1X with a RADIUS server.",
                   },
                 },
+                {
+                  type: "table",
+                  caption: { id: "Istilah wireless", en: "Wireless terms" },
+                  head: [
+                    { id: "Istilah", en: "Term" },
+                    { id: "Arti", en: "Meaning" },
+                  ],
+                  rows: [
+                    [
+                      { id: "SSID", en: "SSID" },
+                      { id: "Nama jaringan yang dilihat pengguna", en: "The network name users see" },
+                    ],
+                    [
+                      { id: "BSSID", en: "BSSID" },
+                      { id: "MAC address radio AP untuk satu SSID", en: "The AP radio's MAC address for one SSID" },
+                    ],
+                    [
+                      { id: "ESS", en: "ESS" },
+                      {
+                        id: "Beberapa AP dengan SSID yang sama, tempat klien bisa roaming",
+                        en: "Several APs with the same SSID, where clients can roam",
+                      },
+                    ],
+                    [
+                      { id: "RSSI", en: "RSSI" },
+                      {
+                        id: "Kuat sinyal; -67 dBm atau lebih baik untuk suara",
+                        en: "Signal strength; -67 dBm or better for voice",
+                      },
+                    ],
+                    [
+                      { id: "SNR", en: "SNR" },
+                      {
+                        id: "Selisih sinyal dan noise; 25 dB atau lebih baik untuk suara",
+                        en: "Signal minus noise; 25 dB or better for voice",
+                      },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Di Catalyst 9800, konfigurasi dibagi tiga: **WLAN** (SSID dan keamanan), **policy profile** (VLAN dan cara switching), dan **policy tag** yang memasangkan keduanya ke AP. Port switch ke AP lokal cukup access port, sedangkan port ke AP FlexConnect biasanya trunk.",
+                    en: "On a Catalyst 9800, configuration has three parts: the **WLAN** (SSID and security), the **policy profile** (VLAN and switching), and the **policy tag** that links them to APs. A switch port to a local mode AP can be an access port, while a FlexConnect AP usually needs a trunk.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: {
+                    id: "WLC 9800: SSID staf dengan 802.1X dan SSID tamu dengan PSK",
+                    en: "9800 WLC: a staff SSID with 802.1X and a guest SSID with PSK",
+                  },
+                  code: [
+                    "WLC(config)# wlan STAF 1 Kantor-Staf",
+                    "WLC(config-wlan)# security dot1x authentication-list ISE",
+                    "WLC(config-wlan)# no shutdown",
+                    "WLC(config)# wlan TAMU 2 Kantor-Tamu",
+                    "WLC(config-wlan)# no security wpa akm dot1x",
+                    "WLC(config-wlan)# security wpa akm psk",
+                    "WLC(config-wlan)# security wpa psk set-key ascii 0 TamuLab123",
+                    "WLC(config-wlan)# no shutdown",
+                    "!",
+                    "WLC(config)# wireless profile policy PP-STAF",
+                    "WLC(config-wireless-policy)# vlan 10",
+                    "WLC(config-wireless-policy)# no shutdown",
+                    "WLC(config)# wireless profile policy PP-TAMU",
+                    "WLC(config-wireless-policy)# vlan 99",
+                    "WLC(config-wireless-policy)# no shutdown",
+                    "!",
+                    "WLC(config)# wireless tag policy KANTOR",
+                    "WLC(config-policy-tag)# wlan STAF policy PP-STAF",
+                    "WLC(config-policy-tag)# wlan TAMU policy PP-TAMU",
+                  ].join('\n'),
+                },
               ],
             },
           ],
@@ -1303,6 +1437,27 @@ window.STUDY_DATA = {
             {
               cmd: "show cdp neighbors detail",
               note: { id: "Model, IP manajemen, dan port tetangga.", en: "Neighbor model, management IP, and port." },
+            },
+            {
+              cmd: "show wlan summary",
+              note: {
+                id: "Di WLC 9800: SSID, status, dan metode keamanannya.",
+                en: "On a 9800 WLC: SSIDs, their status, and security method.",
+              },
+            },
+            {
+              cmd: "show ap summary",
+              note: {
+                id: "Di WLC 9800: AP yang bergabung, model, dan IP address.",
+                en: "On a 9800 WLC: joined APs, models, and IP addresses.",
+              },
+            },
+            {
+              cmd: "show wireless client summary",
+              note: {
+                id: "Di WLC 9800: klien, AP yang dipakai, dan statusnya (Run berarti siap).",
+                en: "On a 9800 WLC: clients, their AP, and state (Run means ready).",
+              },
             },
           ],
           takeaways: [
@@ -5437,6 +5592,68 @@ window.STUDY_DATA = {
                     en: "A **virtual switch** connects VMs to the physical network through the host NIC. A **container** differs from a VM: it shares the host kernel, so it is lighter and starts faster. For high-speed network VMs, **SR-IOV** gives a VM near-direct access to the NIC and bypasses the virtual switch.",
                   },
                 },
+                {
+                  type: "table",
+                  caption: { id: "Pilihan jaringan untuk VM", en: "Networking options for VMs" },
+                  head: [
+                    { id: "Pilihan", en: "Option" },
+                    { id: "Cara kerja", en: "How it works" },
+                    { id: "Cocok untuk", en: "Good for" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Virtual switch", en: "Virtual switch" },
+                      {
+                        id: "Hypervisor meneruskan frame antar VM dan ke NIC fisik",
+                        en: "The hypervisor forwards frames between VMs and to the physical NIC",
+                      },
+                      { id: "Server umum", en: "General servers" },
+                    ],
+                    [
+                      { id: "SR-IOV", en: "SR-IOV" },
+                      { id: "NIC dibagi menjadi beberapa virtual function", en: "The NIC is split into virtual functions" },
+                      { id: "Router atau firewall virtual yang cepat", en: "Fast virtual routers or firewalls" },
+                    ],
+                    [
+                      { id: "PCI passthrough", en: "PCI passthrough" },
+                      { id: "Satu NIC utuh dimiliki satu VM", en: "One VM owns an entire NIC" },
+                      { id: "Performa tertinggi, tanpa berbagi", en: "Highest performance, no sharing" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Port switch fisik ke host hypervisor biasanya **trunk**, karena satu host menjalankan VM dari banyak VLAN. Setiap VM masuk ke **port group** dengan VLAN tertentu. Jika VM tidak punya koneksi, periksa tiga tempat: VLAN di port group, VLAN yang diizinkan di trunk, dan VLAN di switch.",
+                    en: "The physical switch port to a hypervisor host is usually a **trunk**, because one host runs VMs from many VLANs. Each VM joins a **port group** with a specific VLAN. If a VM has no connectivity, check three places: the port group VLAN, the VLANs allowed on the trunk, and the VLAN on the switch.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Port switch ke host hypervisor", en: "Switch port to a hypervisor host" },
+                  code: [
+                    "SW1(config)# interface TenGigabitEthernet1/1/1",
+                    "SW1(config-if)# description ESXi-01 vmnic0",
+                    "SW1(config-if)# switchport mode trunk",
+                    "SW1(config-if)# switchport trunk allowed vlan 10,20,30",
+                    "SW1(config-if)# spanning-tree portfast trunk",
+                    "SW1(config-if)# spanning-tree bpduguard enable",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Kelebihan VM: isolasi penuh, snapshot, dan bisa pindah host saat berjalan (live migration).",
+                      en: "VM strengths: full isolation, snapshots, and moving between hosts while running (live migration).",
+                    },
+                    {
+                      id: "**NFV** menjalankan router, firewall, atau WLC sebagai VM, misalnya Catalyst 8000V dan C9800-CL.",
+                      en: "**NFV** runs routers, firewalls, or WLCs as VMs, such as the Catalyst 8000V and C9800-CL.",
+                    },
+                  ],
+                },
               ],
             },
             {
@@ -5610,6 +5827,41 @@ window.STUDY_DATA = {
                     en: "**VXLAN** carries Ethernet frames inside UDP (port 4789) across a Layer 3 network. The 24-bit **VNI** gives about 16 million segments. A **VTEP** encapsulates and decapsulates. The overhead is about 50 bytes, so raise the underlay MTU (commonly 9100 or 9216).",
                   },
                 },
+                {
+                  type: "p",
+                  text: {
+                    id: "Alur LISP: ETR mendaftarkan EID ke map server. Saat paket pertama datang, ITR bertanya ke map resolver, menerima RLOC tujuan, menyimpannya di **map-cache**, lalu membungkus paket ke RLOC itu.",
+                    en: "The LISP flow: the ETR registers its EIDs with the map server. When the first packet arrives, the ITR asks the map resolver, receives the destination RLOC, stores it in the **map-cache**, and encapsulates packets to that RLOC.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "LISP: router site (xTR) dan map server", en: "LISP: a site router (xTR) and the map server" },
+                  code: [
+                    "XTR1(config)# router lisp",
+                    "XTR1(config-router-lisp)# database-mapping 10.1.1.0/24 192.0.2.1 priority 1 weight 100",
+                    "XTR1(config-router-lisp)# ipv4 itr map-resolver 192.0.2.100",
+                    "XTR1(config-router-lisp)# ipv4 itr",
+                    "XTR1(config-router-lisp)# ipv4 etr map-server 192.0.2.100 key KunciLab",
+                    "XTR1(config-router-lisp)# ipv4 etr",
+                    "!",
+                    "MSMR(config)# router lisp",
+                    "MSMR(config-router-lisp)# site CABANG-1",
+                    "MSMR(config-router-lisp-site)# authentication-key KunciLab",
+                    "MSMR(config-router-lisp-site)# eid-prefix 10.1.1.0/24",
+                    "MSMR(config-router-lisp-site)# exit",
+                    "MSMR(config-router-lisp)# ipv4 map-server",
+                    "MSMR(config-router-lisp)# ipv4 map-resolver",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Contoh konfigurasi VXLAN dengan EVPN ada di CCIE Chapter 5.",
+                    en: "CCIE Chapter 5 has a VXLAN with EVPN configuration example.",
+                  },
+                },
               ],
             },
           ],
@@ -5649,6 +5901,14 @@ window.STUDY_DATA = {
                 id: "Counter encaps dan decaps harus naik di kedua sisi.",
                 en: "The encaps and decaps counters must rise on both sides.",
               },
+            },
+            {
+              cmd: "show ip lisp map-cache",
+              note: { id: "Pemetaan EID ke RLOC yang sudah dipelajari ITR.", en: "EID-to-RLOC mappings the ITR has learned." },
+            },
+            {
+              cmd: "show lisp site",
+              note: { id: "Di map server: site dan EID yang terdaftar.", en: "On the map server: registered sites and EIDs." },
             },
           ],
           takeaways: [
@@ -6349,8 +6609,8 @@ window.STUDY_DATA = {
                 {
                   type: "p",
                   text: {
-                    id: "Dalam EIGRP, **feasible distance (FD)** adalah metric terbaik menuju tujuan dan **reported distance (RD)** adalah metric yang dilaporkan tetangga. Tetangga menjadi **feasible successor** jika RD-nya lebih kecil dari FD (**feasibility condition**), sehingga dapat mengambil alih tanpa query.",
-                    en: "In EIGRP, the **feasible distance (FD)** is the best metric to a destination and the **reported distance (RD)** is the metric a neighbor reports. A neighbor becomes a **feasible successor** when its RD is lower than the FD (the **feasibility condition**), so it can take over without queries.",
+                    id: "Dalam EIGRP, **feasible distance (FD)** adalah metric terbaik menuju tujuan dan **reported distance (RD)** adalah metric yang dilaporkan tetangga. Tetangga menjadi **feasible successor** jika RD-nya lebih kecil dari FD (**feasibility condition**), sehingga dapat mengambil alih tanpa query. Pembahasan lengkap EIGRP ada di Chapter 9.",
+                    en: "In EIGRP, the **feasible distance (FD)** is the best metric to a destination and the **reported distance (RD)** is the metric a neighbor reports. A neighbor becomes a **feasible successor** when its RD is lower than the FD (the **feasibility condition**), so it can take over without queries. Chapter 9 covers EIGRP in full.",
                   },
                 },
               ],
@@ -7249,6 +7509,24 @@ window.STUDY_DATA = {
                     "R1(config)# ntp source Loopback0",
                   ].join('\n'),
                 },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "PTP boundary clock di switch Catalyst", en: "A PTP boundary clock on a Catalyst switch" },
+                  code: [
+                    "SW1(config)# ptp mode boundary delay-req",
+                    "SW1(config)# ptp transport ipv4 udp",
+                    "SW1(config)# ptp domain 0",
+                    "SW1(config)# ptp priority1 100",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Pada PTP, nilai **priority1** yang lebih kecil lebih disukai saat memilih grandmaster. Dukungan mode dan perintah PTP berbeda di setiap model Catalyst dan lisensinya, jadi cek dokumentasi switch Anda.",
+                    en: "In PTP, a lower **priority1** is preferred when electing the grandmaster. PTP modes and commands differ by Catalyst model and license, so check your switch's documentation.",
+                  },
+                },
               ],
             },
             {
@@ -7351,6 +7629,27 @@ window.STUDY_DATA = {
                     "R1(config-if)# standby 10 track 10 decrement 20",
                   ].join('\n'),
                 },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "VRRPv3 dengan object tracking", en: "VRRPv3 with object tracking" },
+                  code: [
+                    "R1(config)# fhrp version vrrp v3",
+                    "R1(config)# interface GigabitEthernet0/0/1",
+                    "R1(config-if)# vrrp 10 address-family ipv4",
+                    "R1(config-if-vrrp)# address 10.10.10.1 primary",
+                    "R1(config-if-vrrp)# priority 110",
+                    "R1(config-if-vrrp)# track 10 decrement 20",
+                    "R1(config-if-vrrp)# timers advertise 1000",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Di VRRPv3, timer ditulis dalam **milidetik** dan preempt sudah aktif tanpa perintah tambahan. Setelah `fhrp version vrrp v3` dipasang, VRRPv2 tidak bisa dipakai di router itu. VRRP adalah standar terbuka, jadi pilih VRRP jika gateway-nya berasal dari vendor yang berbeda.",
+                    en: "In VRRPv3, timers are in **milliseconds** and preemption is on without an extra command. Once `fhrp version vrrp v3` is set, VRRPv2 is not available on that router. VRRP is an open standard, so choose it when the gateways come from different vendors.",
+                  },
+                },
               ],
             },
             {
@@ -7433,6 +7732,37 @@ window.STUDY_DATA = {
                     "R1(config-if)# ip igmp version 3",
                   ].join('\n'),
                 },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Anycast RP** membuat dua RP memakai alamat yang sama di Loopback1, sehingga setiap router memakai RP terdekat. MSDP menyamakan daftar sumber di antara keduanya lewat Loopback0 yang unik.",
+                    en: "**Anycast RP** gives two RPs the same address on Loopback1, so each router uses the nearest one. MSDP keeps their source lists in sync through the unique Loopback0.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "RP1: Anycast RP dengan MSDP", en: "RP1: Anycast RP with MSDP" },
+                  code: [
+                    "RP1(config)# interface Loopback0",
+                    "RP1(config-if)# ip address 10.255.255.11 255.255.255.255",
+                    "RP1(config)# interface Loopback1",
+                    "RP1(config-if)# description Anycast RP, same address on RP2",
+                    "RP1(config-if)# ip address 10.255.255.1 255.255.255.255",
+                    "RP1(config-if)# ip pim sparse-mode",
+                    "!",
+                    "RP1(config)# ip pim rp-address 10.255.255.1",
+                    "RP1(config)# ip msdp peer 10.255.255.12 connect-source Loopback0",
+                    "RP1(config)# ip msdp originator-id Loopback0",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "`originator-id` wajib memakai loopback yang unik. Jika kedua RP mengirim alamat RP yang sama, pesan **Source-Active (SA)** ditolak oleh lawannya.",
+                    en: "`originator-id` must use the unique loopback. If both RPs send the same RP address, each rejects the other's **Source-Active (SA)** messages.",
+                  },
+                },
               ],
             },
           ],
@@ -7476,6 +7806,38 @@ window.STUDY_DATA = {
             {
               cmd: "show ip pim rp mapping",
               note: { id: "RP yang dikenal untuk setiap rentang grup.", en: "The RP known for each group range." },
+            },
+            {
+              cmd: "show ptp brief",
+              note: {
+                id: "Domain dan state PTP setiap port: MASTER, SLAVE, atau PASSIVE.",
+                en: "PTP domain and state per port: MASTER, SLAVE, or PASSIVE.",
+              },
+            },
+            {
+              cmd: "show ptp clock",
+              note: {
+                id: "Mode clock, identity, domain, dan jumlah port PTP.",
+                en: "Clock mode, identity, domain, and number of PTP ports.",
+              },
+            },
+            {
+              cmd: "show vrrp",
+              note: {
+                id: "State MASTER atau BACKUP, priority, virtual MAC, dan tracking.",
+                en: "MASTER or BACKUP state, priority, virtual MAC, and tracking.",
+              },
+            },
+            {
+              cmd: "show ip msdp summary",
+              note: {
+                id: "Status sesi MSDP (Up) dan jumlah pesan SA dari setiap peer.",
+                en: "MSDP session state (Up) and the SA count from each peer.",
+              },
+            },
+            {
+              cmd: "show ip msdp sa-cache",
+              note: { id: "Sumber dan grup yang dipelajari dari RP lain.", en: "Sources and groups learned from other RPs." },
             },
           ],
           takeaways: [
@@ -9232,6 +9594,104 @@ window.STUDY_DATA = {
                     {
                       id: "**Prompt** yang baik menyebutkan platform, versi, tujuan, dan batasan. **RAG** menambahkan dokumen terpercaya agar jawaban lebih akurat.",
                       en: "A good **prompt** states platform, version, goal, and constraints. **RAG** adds trusted documents to make answers more accurate.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Zero Trust dan SASE lebih dalam", en: "Zero Trust and SASE in depth" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Zero Trust** mengganti pertanyaan \"dari mana koneksi ini datang?\" menjadi \"siapa, dengan perangkat apa, dan boleh mengakses apa?\". Berada di jaringan kantor tidak lagi berarti dipercaya. Akses diberikan sesempit mungkin, lalu dievaluasi terus selama sesi berjalan.",
+                    en: "**Zero Trust** replaces \"where does this connection come from?\" with \"who is it, on which device, and what may they access?\". Being on the office network no longer means being trusted. Access is as narrow as possible and is evaluated throughout the session.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Zero Trust di tiga area Cisco", en: "Zero Trust in three Cisco areas" },
+                  head: [
+                    { id: "Area", en: "Area" },
+                    { id: "Yang dilindungi", en: "What it protects" },
+                    { id: "Contoh kontrol", en: "Example controls" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Workforce", en: "Workforce" },
+                      { id: "Pengguna dan perangkatnya", en: "Users and their devices" },
+                      { id: "MFA dan pemeriksaan postur dengan Duo", en: "MFA and posture checks with Duo" },
+                    ],
+                    [
+                      { id: "Workplace", en: "Workplace" },
+                      { id: "Jaringan kantor dan IoT", en: "Office network and IoT" },
+                      { id: "802.1X, ISE, SGT, dan SD-Access", en: "802.1X, ISE, SGTs, and SD-Access" },
+                    ],
+                    [
+                      { id: "Workload", en: "Workload" },
+                      { id: "Aplikasi dan server", en: "Applications and servers" },
+                      { id: "Microsegmentation dengan Secure Workload", en: "Microsegmentation with Secure Workload" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**SASE (Secure Access Service Edge)** memindahkan keamanan ke cloud, dekat dengan pengguna. Bagian jaringannya adalah SD-WAN, dan bagian keamanannya disebut **SSE (Security Service Edge)**.",
+                    en: "**SASE (Secure Access Service Edge)** moves security into the cloud, close to users. Its network half is SD-WAN, and its security half is called **SSE (Security Service Edge)**.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Komponen keamanan SASE", en: "SASE security components" },
+                  head: [
+                    { id: "Komponen", en: "Component" },
+                    { id: "Tugas", en: "Job" },
+                  ],
+                  rows: [
+                    [
+                      { id: "SWG (secure web gateway)", en: "SWG (secure web gateway)" },
+                      { id: "Menyaring trafik web dan malware", en: "Filters web traffic and malware" },
+                    ],
+                    [
+                      { id: "CASB", en: "CASB" },
+                      { id: "Mengawasi pemakaian aplikasi SaaS dan data di dalamnya", en: "Watches SaaS use and the data in it" },
+                    ],
+                    [
+                      { id: "ZTNA", en: "ZTNA" },
+                      {
+                        id: "Memberi akses per aplikasi, pengganti VPN penuh",
+                        en: "Gives per-application access instead of a full VPN",
+                      },
+                    ],
+                    [
+                      { id: "FWaaS", en: "FWaaS" },
+                      { id: "Firewall di cloud untuk semua port dan protokol", en: "A cloud firewall for all ports and protocols" },
+                    ],
+                    [
+                      { id: "DNS security", en: "DNS security" },
+                      {
+                        id: "Memblokir domain berbahaya sebelum koneksi dibuat",
+                        en: "Blocks malicious domains before a connection starts",
+                      },
+                    ],
+                  ],
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "VPN klasik memasukkan pengguna ke jaringan. ZTNA hanya membuka satu aplikasi, sehingga akun yang dicuri tidak bisa menjelajah server lain.",
+                      en: "A classic VPN places users on the network. ZTNA opens one application only, so a stolen account cannot roam to other servers.",
+                    },
+                    {
+                      id: "Contoh alur: karyawan di rumah membuka aplikasi internal. Identitas diperiksa dengan MFA, laptop diperiksa posturnya, lalu ZTNA membuka aplikasi itu saja dan mencatat aksesnya.",
+                      en: "Example flow: an employee at home opens an internal application. MFA checks the identity, posture checks the laptop, then ZTNA opens only that application and logs the access.",
+                    },
+                    {
+                      id: "Mulai bertahap: inventaris pengguna dan perangkat, aktifkan MFA, jalankan 802.1X dalam monitor mode, lalu terapkan segmentasi.",
+                      en: "Go step by step: inventory users and devices, turn on MFA, run 802.1X in monitor mode, then enforce segmentation.",
                     },
                   ],
                 },
@@ -11854,6 +12314,957 @@ window.STUDY_DATA = {
               why: {
                 id: "Database juga lebih sederhana karena tidak ada pseudonode. Kedua sisi harus sama, karena format hello-nya berbeda.",
                 en: "The database is also simpler because there is no pseudonode. Both sides must match, because the hello formats differ.",
+              },
+            },
+          ],
+        },
+        {
+          id: "ccnp-9",
+          title: { id: "EIGRP: DUAL, metric, dan named mode", en: "EIGRP: DUAL, metrics, and named mode" },
+          summary: {
+            id: "Cara EIGRP memilih jalur dan cadangannya, konfigurasi classic dan named mode, variance, summarization, stub, serta troubleshooting.",
+            en: "How EIGRP picks a path and its backup, classic and named mode configuration, variance, summarization, stub routing, and troubleshooting.",
+          },
+          sections: [
+            {
+              title: { id: "Cara kerja EIGRP", en: "How EIGRP works" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**EIGRP** adalah protokol **advanced distance vector** buatan Cisco. Router mengenal rute dari laporan tetangganya, bukan dari peta lengkap seperti OSPF. EIGRP hanya mengirim perubahan, dan bisa pindah ke jalur cadangan hampir seketika karena cadangannya sudah dihitung lebih dulu.",
+                    en: "**EIGRP** is Cisco's **advanced distance vector** protocol. Routers learn routes from what neighbors report, not from a full map as in OSPF. EIGRP sends only changes, and it can switch to a backup path almost instantly because the backup is computed in advance.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Cakupan ujian: ENCOR v1.2 meminta perbandingan konsep EIGRP dan OSPF. Konfigurasi, named mode, dan optimasi EIGRP diuji di CCIE Enterprise.",
+                    en: "Exam scope: ENCOR v1.2 asks you to compare EIGRP and OSPF concepts. EIGRP configuration, named mode, and tuning are tested in CCIE Enterprise.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Paket EIGRP", en: "EIGRP packets" },
+                  head: [
+                    { id: "Paket", en: "Packet" },
+                    { id: "Fungsi", en: "Purpose" },
+                    { id: "Cara kirim", en: "Delivery" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Hello", en: "Hello" },
+                      { id: "Menemukan dan menjaga tetangga", en: "Finds and maintains neighbors" },
+                      { id: "Multicast 224.0.0.10", en: "Multicast 224.0.0.10" },
+                    ],
+                    [
+                      { id: "Update", en: "Update" },
+                      { id: "Mengirim rute", en: "Sends routes" },
+                      { id: "Reliable (butuh ACK)", en: "Reliable (needs an ACK)" },
+                    ],
+                    [
+                      { id: "Query", en: "Query" },
+                      { id: "Menanyakan jalur lain saat rute hilang", en: "Asks for another path when a route is lost" },
+                      { id: "Reliable", en: "Reliable" },
+                    ],
+                    [
+                      { id: "Reply", en: "Reply" },
+                      { id: "Menjawab query", en: "Answers a query" },
+                      { id: "Reliable, unicast", en: "Reliable, unicast" },
+                    ],
+                    [
+                      { id: "ACK", en: "ACK" },
+                      { id: "Konfirmasi penerimaan", en: "Confirms receipt" },
+                      { id: "Unicast", en: "Unicast" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "EIGRP memakai IP protocol 88. Default di Ethernet: hello 5 detik dan hold time 15 detik. Timer **tidak harus sama**, tetapi **nomor AS**, **K-value**, autentikasi, dan subnet harus cocok.",
+                    en: "EIGRP uses IP protocol 88. Ethernet defaults are a 5-second hello and a 15-second hold time. Timers **do not have to match**, but the **AS number**, **K values**, authentication, and subnet must.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Metric dan DUAL", en: "Metrics and DUAL" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Secara default metric dihitung dari **bandwidth terkecil** di sepanjang jalur dan **jumlah delay** semua interface keluar. Rumus classic: `256 x (10^7 / bandwidth terkecil dalam kbps + total delay dalam puluhan mikrodetik)`.",
+                    en: "By default the metric comes from the **lowest bandwidth** along the path and the **sum of delays** on all outgoing interfaces. The classic formula is `256 x (10^7 / lowest bandwidth in kbps + total delay in tens of microseconds)`.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Contoh: bandwidth terkecil 100000 kbps dan total delay 200 mikrodetik (20 puluhan). Metric = 256 x (100 + 20) = **30720**.",
+                    en: "Example: the lowest bandwidth is 100000 kbps and the total delay is 200 microseconds (20 tens). Metric = 256 x (100 + 20) = **30720**.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Istilah DUAL", en: "DUAL terms" },
+                  head: [
+                    { id: "Istilah", en: "Term" },
+                    { id: "Arti", en: "Meaning" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Reported distance (RD)", en: "Reported distance (RD)" },
+                      { id: "Metric tetangga menuju tujuan", en: "The neighbor's own metric to the destination" },
+                    ],
+                    [
+                      { id: "Feasible distance (FD)", en: "Feasible distance (FD)" },
+                      { id: "Metric terbaik router ini menuju tujuan", en: "This router's best metric to the destination" },
+                    ],
+                    [
+                      { id: "Successor", en: "Successor" },
+                      { id: "Tetangga dengan jalur terbaik", en: "The neighbor on the best path" },
+                    ],
+                    [
+                      { id: "Feasible successor (FS)", en: "Feasible successor (FS)" },
+                      { id: "Cadangan yang dijamin bebas loop", en: "A backup guaranteed to be loop-free" },
+                    ],
+                    [
+                      { id: "Feasibility condition", en: "Feasibility condition" },
+                      { id: "RD tetangga < FD router ini", en: "Neighbor's RD < this router's FD" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Jika successor hilang dan ada feasible successor, router langsung memakainya. Jika tidak ada, rute menjadi **active** dan router mengirim **query** ke semua tetangga. Rute yang stabil berstatus **passive (P)**.",
+                    en: "If the successor fails and a feasible successor exists, the router uses it at once. If none exists, the route becomes **active** and the router sends a **query** to all neighbors. A stable route is **passive (P)**.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Untuk mengarahkan jalur, ubah **delay**, bukan bandwidth. Nilai `bandwidth` juga dipakai QoS dan protokol lain.",
+                    en: "To steer paths, change **delay**, not bandwidth. The `bandwidth` value is also used by QoS and other protocols.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Konfigurasi classic dan named mode", en: "Classic and named mode configuration" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Classic mode** memakai nomor AS di perintah `router eigrp` dan sebagian pengaturan ditulis di interface. **Named mode** mengumpulkan semuanya di satu tempat, mendukung IPv4 dan IPv6, serta memakai **wide metric** 64-bit yang bisa membedakan link di atas 1 Gbps. Kedua mode bisa saling bertetangga.",
+                    en: "**Classic mode** puts the AS number in `router eigrp` and some settings on interfaces. **Named mode** keeps everything in one place, supports IPv4 and IPv6, and uses 64-bit **wide metrics** that can tell apart links above 1 Gbps. The two modes can be neighbors.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Classic mode", en: "Classic mode" },
+                  code: [
+                    "R1(config)# router eigrp 100",
+                    "R1(config-router)# eigrp router-id 10.255.3.1",
+                    "R1(config-router)# network 10.2.0.0 0.0.255.255",
+                    "R1(config-router)# network 172.16.1.0 0.0.0.255",
+                    "R1(config-router)# passive-interface Loopback10",
+                    "R1(config-router)# no auto-summary",
+                  ].join('\n'),
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Named mode dengan autentikasi", en: "Named mode with authentication" },
+                  code: [
+                    "R1(config)# router eigrp KAMPUS",
+                    "R1(config-router)# address-family ipv4 unicast autonomous-system 100",
+                    "R1(config-router-af)# eigrp router-id 10.255.3.1",
+                    "R1(config-router-af)# network 10.2.0.0 0.0.255.255",
+                    "R1(config-router-af)# af-interface default",
+                    "R1(config-router-af-interface)# authentication mode hmac-sha-256 KunciLab",
+                    "R1(config-router-af-interface)# exit-af-interface",
+                    "R1(config-router-af)# topology base",
+                    "R1(config-router-af-topology)# variance 2",
+                    "R1(config-router-af-topology)# exit-af-topology",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Nama `KAMPUS` hanya berlaku lokal. Yang harus sama antar tetangga adalah nomor di `autonomous-system`. Perintah `eigrp upgrade-cli` mengubah konfigurasi classic menjadi named mode.",
+                    en: "The name `KAMPUS` is local only. What must match between neighbors is the number after `autonomous-system`. The `eigrp upgrade-cli` command converts a classic configuration to named mode.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Variance, summary, dan stub", en: "Variance, summaries, and stub" },
+              blocks: [
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "**Variance** mengaktifkan unequal-cost load balancing. Dengan `variance 2`, jalur ikut dipakai jika metric-nya kurang dari 2 x FD **dan** jalur itu feasible successor. Trafik dibagi sebanding dengan metric.",
+                      en: "**Variance** enables unequal-cost load balancing. With `variance 2`, a path is used if its metric is below 2 x FD **and** it is a feasible successor. Traffic is shared in proportion to the metric.",
+                    },
+                    {
+                      id: "**Summary** bisa dibuat di interface mana pun. Router otomatis memasang rute ke **Null0** dengan AD 5 untuk mencegah loop.",
+                      en: "A **summary** can be created on any interface. The router automatically installs a route to **Null0** with AD 5 to prevent loops.",
+                    },
+                    {
+                      id: "**Stub** memberi tahu tetangga bahwa router ini bukan jalur transit, sehingga tetangga tidak mengirim query kepadanya. Default-nya hanya mengiklankan rute connected dan summary.",
+                      en: "**Stub** tells neighbors that this router is not a transit path, so they do not send it queries. By default it advertises only connected and summary routes.",
+                    },
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Summary dan stub di router cabang", en: "Summary and stub on a branch router" },
+                  code: [
+                    "R4(config)# router eigrp KAMPUS",
+                    "R4(config-router)# address-family ipv4 unicast autonomous-system 100",
+                    "R4(config-router-af)# eigrp stub connected summary",
+                    "R4(config-router-af)# af-interface GigabitEthernet0/0/0",
+                    "R4(config-router-af-interface)# summary-address 172.16.40.0 255.255.254.0",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Stuck-in-active (SIA)** terjadi jika jawaban query tidak datang sampai active timer habis (default 3 menit), lalu tetangga diputus. Stub dan summary mengurangi risikonya karena **membatasi jangkauan query**.",
+                    en: "**Stuck-in-active (SIA)** happens when a query reply does not arrive before the active timer expires (3 minutes by default), and the neighbor is then reset. Stub and summaries reduce the risk by **limiting how far queries travel**.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Troubleshooting EIGRP", en: "Troubleshooting EIGRP" },
+              blocks: [
+                {
+                  type: "table",
+                  caption: { id: "Gejala dan penyebab", en: "Symptoms and causes" },
+                  head: [
+                    { id: "Gejala", en: "Symptom" },
+                    { id: "Penyebab yang sering", en: "Common cause" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Tidak ada tetangga", en: "No neighbors" },
+                      {
+                        id: "Nomor AS, K-value, subnet, atau passive interface",
+                        en: "AS number, K values, subnet, or a passive interface",
+                      },
+                    ],
+                    [
+                      { id: "Log `K-value mismatch`", en: "The `K-value mismatch` log" },
+                      { id: "Perintah `metric weights` berbeda", en: "Different `metric weights`" },
+                    ],
+                    [
+                      { id: "Tetangga naik turun", en: "Neighbors flap" },
+                      {
+                        id: "Unicast atau multicast hanya lolos satu arah",
+                        en: "Unicast or multicast passes in one direction only",
+                      },
+                    ],
+                    [
+                      { id: "Rute cabang lain tidak muncul di DMVPN", en: "Other branch routes missing in DMVPN" },
+                      { id: "Split horizon di tunnel hub", en: "Split horizon on the hub tunnel" },
+                    ],
+                    [
+                      { id: "Rute tidak masuk ke tabel", en: "A route is not installed" },
+                      {
+                        id: "Router ID ganda (rute eksternal) atau AD kalah",
+                        en: "Duplicate router ID (external routes) or a losing AD",
+                      },
+                    ],
+                  ],
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show ip eigrp neighbors",
+              note: {
+                id: "Tetangga, hold time, SRTT, dan antrean (Q Cnt harus 0).",
+                en: "Neighbors, hold time, SRTT, and queue (Q Cnt should be 0).",
+              },
+            },
+            {
+              cmd: "show ip eigrp topology",
+              note: {
+                id: "Successor dan feasible successor. Angka dalam kurung: FD atau metric jalur, lalu RD.",
+                en: "Successors and feasible successors. In parentheses: the path metric, then the RD.",
+              },
+            },
+            {
+              cmd: "show ip eigrp topology all-links",
+              note: {
+                id: "Semua jalur, termasuk yang gagal feasibility condition.",
+                en: "All paths, including those that fail the feasibility condition.",
+              },
+            },
+            {
+              cmd: "show ip route eigrp",
+              note: {
+                id: "Kode D untuk internal (AD 90) dan D EX untuk external (AD 170).",
+                en: "Code D for internal (AD 90) and D EX for external (AD 170).",
+              },
+            },
+            {
+              cmd: "show ip eigrp interfaces detail",
+              note: {
+                id: "Timer, autentikasi, split horizon, dan status stub per interface.",
+                en: "Timers, authentication, split horizon, and stub status per interface.",
+              },
+            },
+            {
+              cmd: "show ip protocols",
+              note: {
+                id: "Nomor AS, K-value, variance, router ID, dan passive interface.",
+                en: "AS number, K values, variance, router ID, and passive interfaces.",
+              },
+            },
+            {
+              cmd: "show eigrp address-family ipv4 events",
+              note: {
+                id: "Riwayat perubahan rute dan query untuk mencari penyebab SIA.",
+                en: "History of route changes and queries, for tracing SIA causes.",
+              },
+            },
+          ],
+          takeaways: [
+            {
+              id: "Feasible successor: RD tetangga harus lebih kecil dari FD router ini.",
+              en: "Feasible successor: the neighbor's RD must be lower than this router's FD.",
+            },
+            {
+              id: "Nomor AS dan K-value harus sama; timer tidak harus sama.",
+              en: "AS numbers and K values must match; timers need not.",
+            },
+            {
+              id: "Ubah delay untuk mengarahkan jalur, bukan bandwidth.",
+              en: "Change delay to steer paths, not bandwidth.",
+            },
+            {
+              id: "Variance hanya memakai jalur yang menjadi feasible successor.",
+              en: "Variance uses only paths that are feasible successors.",
+            },
+            {
+              id: "Stub di cabang dan summary di distribusi membatasi query dan mencegah SIA.",
+              en: "Stub at branches and summaries at distribution limit queries and prevent SIA.",
+            },
+          ],
+          lab: {
+            title: {
+              id: "EIGRP named mode dengan cadangan, variance, dan stub",
+              en: "EIGRP named mode with a backup, variance, and stub",
+            },
+            goal: {
+              id: "R1 mencapai LAN cabang di R4 lewat R2 (successor) atau R3 (feasible successor). Delay di link R1 ke R3 dinaikkan agar R2 lebih disukai, dan variance 2 membuat kedua jalur dipakai. R4 adalah stub yang meringkas dua LAN menjadi 172.16.40.0/23.",
+              en: "R1 reaches the branch LANs on R4 through R2 (successor) or R3 (feasible successor). A higher delay on the R1 to R3 link makes R2 preferred, and variance 2 puts both paths to use. R4 is a stub that summarizes two LANs into 172.16.40.0/23.",
+            },
+            topology: {
+              height: 400,
+              nodes: [
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 110,
+                  y: 200,
+                  notes: ["LAN 172.16.1.0/24", "Variance 2"],
+                },
+                {
+                  name: "R2",
+                  type: "router",
+                  x: 400,
+                  y: 75,
+                  notes: ["Successor"],
+                },
+                {
+                  name: "R3",
+                  type: "router",
+                  x: 400,
+                  y: 325,
+                  notes: ["Feasible successor"],
+                },
+                {
+                  name: "R4",
+                  type: "router",
+                  x: 680,
+                  y: 200,
+                  notes: ["Stub", "172.16.40.0/23"],
+                },
+              ],
+              links: [
+                {
+                  a: "R1",
+                  b: "R2",
+                  aPort: "Gi0/0/0",
+                  bPort: "Gi0/0/0",
+                  net: "10.2.12.0/30",
+                },
+                {
+                  a: "R1",
+                  b: "R3",
+                  aPort: "Gi0/0/1",
+                  bPort: "Gi0/0/0",
+                  net: "10.2.13.0/30",
+                },
+                {
+                  a: "R2",
+                  b: "R4",
+                  aPort: "Gi0/0/1",
+                  bPort: "Gi0/0/0",
+                  net: "10.2.24.0/30",
+                },
+                {
+                  a: "R3",
+                  b: "R4",
+                  aPort: "Gi0/0/1",
+                  bPort: "Gi0/0/1",
+                  net: "10.2.34.0/30",
+                },
+              ],
+              zones: [
+                {
+                  x: 10,
+                  y: 8,
+                  w: 780,
+                  h: 384,
+                  label: { id: "EIGRP AS 100", en: "EIGRP AS 100" },
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "R1",
+                code: [
+                  "hostname R1",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.3.1 255.255.255.255",
+                  "!",
+                  "interface Loopback10",
+                  " description LAN 10",
+                  " ip address 172.16.1.1 255.255.255.0",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To R2",
+                  " ip address 10.2.12.1 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To R3, higher delay",
+                  " ip address 10.2.13.1 255.255.255.252",
+                  " delay 2",
+                  " no shutdown",
+                  "!",
+                  "router eigrp KAMPUS",
+                  " address-family ipv4 unicast autonomous-system 100",
+                  "  af-interface default",
+                  "   authentication mode hmac-sha-256 KunciLab",
+                  "  exit-af-interface",
+                  "  af-interface Loopback10",
+                  "   passive-interface",
+                  "  exit-af-interface",
+                  "  topology base",
+                  "   variance 2",
+                  "  exit-af-topology",
+                  "  eigrp router-id 10.255.3.1",
+                  "  network 10.0.0.0",
+                  "  network 172.16.0.0",
+                  " exit-address-family",
+                ].join('\n'),
+              },
+              {
+                device: "R2",
+                code: [
+                  "hostname R2",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.3.2 255.255.255.255",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To R1",
+                  " ip address 10.2.12.2 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To R4",
+                  " ip address 10.2.24.1 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "router eigrp KAMPUS",
+                  " address-family ipv4 unicast autonomous-system 100",
+                  "  af-interface default",
+                  "   authentication mode hmac-sha-256 KunciLab",
+                  "  exit-af-interface",
+                  "  topology base",
+                  "  exit-af-topology",
+                  "  eigrp router-id 10.255.3.2",
+                  "  network 10.0.0.0",
+                  " exit-address-family",
+                ].join('\n'),
+              },
+              {
+                device: "R3",
+                code: [
+                  "hostname R3",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.3.3 255.255.255.255",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To R1",
+                  " ip address 10.2.13.2 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To R4",
+                  " ip address 10.2.34.1 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "router eigrp KAMPUS",
+                  " address-family ipv4 unicast autonomous-system 100",
+                  "  af-interface default",
+                  "   authentication mode hmac-sha-256 KunciLab",
+                  "  exit-af-interface",
+                  "  topology base",
+                  "  exit-af-topology",
+                  "  eigrp router-id 10.255.3.3",
+                  "  network 10.0.0.0",
+                  " exit-address-family",
+                ].join('\n'),
+              },
+              {
+                device: "R4",
+                code: [
+                  "hostname R4",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.3.4 255.255.255.255",
+                  "!",
+                  "interface Loopback40",
+                  " description LAN 40",
+                  " ip address 172.16.40.1 255.255.255.0",
+                  "!",
+                  "interface Loopback41",
+                  " description LAN 41",
+                  " ip address 172.16.41.1 255.255.255.0",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To R2",
+                  " ip address 10.2.24.2 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To R3",
+                  " ip address 10.2.34.2 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "router eigrp KAMPUS",
+                  " address-family ipv4 unicast autonomous-system 100",
+                  "  af-interface default",
+                  "   authentication mode hmac-sha-256 KunciLab",
+                  "  exit-af-interface",
+                  "  af-interface Loopback40",
+                  "   passive-interface",
+                  "  exit-af-interface",
+                  "  af-interface Loopback41",
+                  "   passive-interface",
+                  "  exit-af-interface",
+                  "  af-interface GigabitEthernet0/0/0",
+                  "   summary-address 172.16.40.0 255.255.254.0",
+                  "  exit-af-interface",
+                  "  af-interface GigabitEthernet0/0/1",
+                  "   summary-address 172.16.40.0 255.255.254.0",
+                  "  exit-af-interface",
+                  "  topology base",
+                  "  exit-af-topology",
+                  "  eigrp router-id 10.255.3.4",
+                  "  network 10.0.0.0",
+                  "  network 172.16.0.0",
+                  "  eigrp stub connected summary",
+                  " exit-address-family",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show ip eigrp neighbors detail` di R2 menampilkan R4 sebagai stub peer.",
+                en: "`show ip eigrp neighbors detail` on R2 shows R4 as a stub peer.",
+              },
+              {
+                id: "`show ip eigrp topology 172.16.40.0/23` di R1 menampilkan dua jalur. RD dari R3 lebih kecil dari FD, sehingga R3 menjadi feasible successor.",
+                en: "`show ip eigrp topology 172.16.40.0/23` on R1 shows two paths. R3's RD is lower than the FD, so R3 is a feasible successor.",
+              },
+              {
+                id: "`show ip route 172.16.40.0` di R1 menampilkan kedua next hop. Hapus `variance 2`, dan hanya 10.2.12.2 yang tersisa.",
+                en: "`show ip route 172.16.40.0` on R1 shows both next hops. Remove `variance 2` and only 10.2.12.2 remains.",
+              },
+              {
+                id: "Jalankan `ping 172.16.40.1 source Loopback10 repeat 1000` dari R1, lalu matikan Gi0/0/0 di R1. Hampir tidak ada paket yang hilang.",
+                en: "Run `ping 172.16.40.1 source Loopback10 repeat 1000` from R1, then shut down Gi0/0/0 on R1. Almost no packets are lost.",
+              },
+              {
+                id: "Hapus perintah stub di R4 dan matikan Gi0/0/0 di R1. R1 kini mencapai loopback R2 (10.255.3.2) lewat R3 dan R4, karena cabang menjadi jalur transit. Dengan stub, rute itu hilang.",
+                en: "Remove the stub command on R4 and shut down Gi0/0/0 on R1. R1 now reaches R2's loopback (10.255.3.2) through R3 and R4, because the branch has become a transit path. With stub, that route disappears.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: {
+                id: "Dua router EIGRP memakai hello 5 dan 10 detik, dengan AS dan K-value yang sama. Apa yang terjadi?",
+                en: "Two EIGRP routers use hello intervals of 5 and 10 seconds, with the same AS and K values. What happens?",
+              },
+              options: [
+                { id: "Gagal karena hello harus sama", en: "They fail because hellos must match" },
+                { id: "Keduanya memakai nilai 10 detik", en: "Both switch to 10 seconds" },
+                { id: "Adjacency hanya terbentuk satu arah", en: "The adjacency forms in one direction only" },
+                { id: "Tetap menjadi tetangga", en: "They still become neighbors" },
+              ],
+              answer: 3,
+              why: {
+                id: "Hold time dikirim di dalam hello dan dipakai oleh tetangga. Pastikan hold time tetap lebih besar dari hello interval.",
+                en: "The hold time travels in the hello and the neighbor uses it. Just keep the hold time larger than the hello interval.",
+              },
+            },
+            {
+              q: {
+                id: "Multicast dan IP protocol mana yang dipakai EIGRP untuk IPv4?",
+                en: "Which multicast address and IP protocol does EIGRP use for IPv4?",
+              },
+              options: [
+                { id: "224.0.0.18 dan protocol 112", en: "224.0.0.18 and protocol 112" },
+                { id: "224.0.0.9 dan UDP 520", en: "224.0.0.9 and UDP 520" },
+                { id: "224.0.0.5 dan protocol 89", en: "224.0.0.5 and protocol 89" },
+                { id: "224.0.0.10 dan protocol 88", en: "224.0.0.10 and protocol 88" },
+              ],
+              answer: 3,
+              why: {
+                id: "224.0.0.5 dipakai OSPF, 224.0.0.9 dipakai RIPv2, dan 224.0.0.18 dipakai VRRP. ACL harus mengizinkan protocol 88.",
+                en: "224.0.0.5 is OSPF, 224.0.0.9 is RIPv2, and 224.0.0.18 is VRRP. ACLs must permit protocol 88.",
+              },
+            },
+            {
+              q: {
+                id: "Dengan K-value default, komponen apa yang menentukan metric EIGRP?",
+                en: "With default K values, which components decide the EIGRP metric?",
+              },
+              options: [
+                { id: "Total bandwidth dan delay terkecil", en: "Total bandwidth and lowest delay" },
+                { id: "Load dan MTU terkecil", en: "Load and lowest MTU" },
+                { id: "Bandwidth terkecil dan total delay", en: "Lowest bandwidth and total delay" },
+                { id: "Jumlah hop dan reliability", en: "Hop count and reliability" },
+              ],
+              answer: 2,
+              why: {
+                id: "Hanya K1 dan K3 yang bernilai 1. MTU dikirim bersama rute, tetapi tidak dipakai di perhitungan.",
+                en: "Only K1 and K3 are set to 1. The MTU is carried with the route but is not used in the calculation.",
+              },
+            },
+            {
+              q: {
+                id: "Bandwidth terkecil 10000 kbps dan total delay 1000 mikrodetik. Berapa metric classic-nya?",
+                en: "The lowest bandwidth is 10000 kbps and the total delay is 1000 microseconds. What is the classic metric?",
+              },
+              options: [
+                { id: "281600", en: "281600" },
+                { id: "256000", en: "256000" },
+                { id: "28160", en: "28160" },
+                { id: "512000", en: "512000" },
+              ],
+              answer: 0,
+              why: {
+                id: "10^7 / 10000 = 1000, delay = 100 puluhan mikrodetik, jadi 256 x 1100 = 281600.",
+                en: "10^7 / 10000 = 1000, and the delay is 100 tens of microseconds, so 256 x 1100 = 281600.",
+              },
+            },
+            {
+              q: {
+                id: "FD router adalah 5000. Jalur lewat R3 bernilai total 7000 dengan RD 5200. Apa status R3?",
+                en: "A router's FD is 5000. The path through R3 has a total of 7000 and an RD of 5200. What is R3's status?",
+              },
+              options: [
+                {
+                  id: "Bukan feasible successor karena RD melebihi FD",
+                  en: "Not a feasible successor, because the RD exceeds the FD",
+                },
+                {
+                  id: "Feasible successor karena total di bawah 2 x FD",
+                  en: "A feasible successor, because the total is below 2 x FD",
+                },
+                { id: "Successor karena punya jalur alternatif", en: "The successor, because it has an alternate path" },
+                { id: "Tetangga yang ditolak karena metric berbeda", en: "A rejected neighbor, because the metrics differ" },
+              ],
+              answer: 0,
+              why: {
+                id: "Yang diperiksa adalah RD, bukan total. RD 5200 berarti R3 mungkin melewati router ini sendiri, sehingga ada risiko loop.",
+                en: "The check uses the RD, not the total. An RD of 5200 means R3 might route through this very router, so a loop is possible.",
+              },
+            },
+            {
+              q: {
+                id: "Apa yang dilakukan router saat successor hilang dan tidak ada feasible successor?",
+                en: "What does a router do when the successor is lost and there is no feasible successor?",
+              },
+              options: [
+                { id: "Menunggu update berkala berikutnya", en: "Waits for the next periodic update" },
+                { id: "Memakai jalur dengan RD terbesar", en: "Uses the path with the highest RD" },
+                { id: "Mengirim query ke tetangga", en: "Sends queries to its neighbors" },
+                { id: "Menghitung ulang SPF di area itu", en: "Reruns SPF for the area" },
+              ],
+              answer: 2,
+              why: {
+                id: "Rute masuk ke state active sampai semua tetangga menjawab. EIGRP tidak mengirim update berkala.",
+                en: "The route goes active until every neighbor replies. EIGRP does not send periodic updates.",
+              },
+            },
+            {
+              q: {
+                id: "Huruf P di `show ip eigrp topology` berarti apa?",
+                en: "What does the letter P mean in `show ip eigrp topology`?",
+              },
+              options: [
+                { id: "Rute ditahan karena bermasalah", en: "The route is on hold because of a problem" },
+                { id: "Rute stabil dan siap dipakai", en: "The route is stable and usable" },
+                { id: "Rute diterima dari passive interface", en: "The route came from a passive interface" },
+                { id: "Rute sedang mengirim query", en: "The route is sending queries" },
+              ],
+              answer: 1,
+              why: {
+                id: "P berarti passive. Yang perlu dicurigai adalah A (active) yang bertahan lama.",
+                en: "P means passive. The one to worry about is A (active) that lasts a long time.",
+              },
+            },
+            {
+              q: {
+                id: "`variance 3` sudah dipasang, tetapi jalur kedua dengan metric 2 x FD tidak dipakai. Mengapa?",
+                en: "`variance 3` is set, but a second path with a metric of 2 x FD is not used. Why?",
+              },
+              options: [
+                { id: "Jalur itu bukan feasible successor", en: "The path is not a feasible successor" },
+                { id: "Jalur kedua harus punya metric yang sama", en: "The second path must have an equal metric" },
+                { id: "Variance hanya berlaku untuk rute OSPF", en: "Variance applies only to OSPF routes" },
+                { id: "Variance maksimal di EIGRP adalah 2", en: "The maximum variance in EIGRP is 2" },
+              ],
+              answer: 0,
+              why: {
+                id: "Variance tidak mengabaikan feasibility condition. Periksa RD jalur itu dengan `show ip eigrp topology all-links`.",
+                en: "Variance does not bypass the feasibility condition. Check that path's RD with `show ip eigrp topology all-links`.",
+              },
+            },
+            {
+              q: {
+                id: "Router cabang punya dua uplink dan tidak boleh menjadi jalur transit. Fitur mana yang paling tepat?",
+                en: "A branch router has two uplinks and must not become a transit path. Which feature fits best?",
+              },
+              options: [
+                { id: "Split horizon dimatikan", en: "Disabling split horizon" },
+                { id: "Passive interface di kedua uplink", en: "Passive interface on both uplinks" },
+                { id: "EIGRP stub", en: "EIGRP stub" },
+                { id: "Variance", en: "Variance" },
+              ],
+              answer: 2,
+              why: {
+                id: "Stub juga menghentikan query ke cabang itu. Passive interface di uplink justru memutus adjacency.",
+                en: "Stub also stops queries to that branch. A passive interface on the uplinks would drop the adjacency.",
+              },
+            },
+            {
+              q: {
+                id: "Rute apa yang diiklankan router dengan `eigrp stub` tanpa opsi tambahan?",
+                en: "Which routes does a router advertise with plain `eigrp stub` and no options?",
+              },
+              options: [
+                { id: "Semua rute yang dipelajari", en: "All learned routes" },
+                { id: "Connected dan summary", en: "Connected and summary" },
+                { id: "Static dan redistributed", en: "Static and redistributed" },
+                { id: "Hanya default route", en: "Only a default route" },
+              ],
+              answer: 1,
+              why: {
+                id: "Tambahkan kata static atau redistributed jika dibutuhkan. Opsi receive-only tidak mengiklankan rute apa pun.",
+                en: "Add the static or redistributed keyword when needed. The receive-only option advertises nothing.",
+              },
+            },
+            {
+              q: {
+                id: "Mengapa EIGRP memasang rute summary ke Null0 secara otomatis?",
+                en: "Why does EIGRP install a summary route to Null0 automatically?",
+              },
+              options: [
+                { id: "Memblokir semua trafik ke subnet anggota", en: "To block all traffic to the member subnets" },
+                { id: "Menurunkan metric rute summary", en: "To lower the metric of the summary route" },
+                { id: "Mencegah loop untuk subnet yang tidak ada", en: "To prevent loops for subnets that do not exist" },
+                { id: "Mematikan split horizon di interface", en: "To disable split horizon on the interface" },
+              ],
+              answer: 2,
+              why: {
+                id: "Rute itu punya AD 5 dan hanya ada di router yang membuat summary. Subnet anggota tetap menang karena lebih spesifik.",
+                en: "It has AD 5 and exists only on the summarizing router. Member subnets still win because they are more specific.",
+              },
+            },
+            {
+              q: {
+                id: "Apa yang membatasi jangkauan query EIGRP di jaringan besar?",
+                en: "What limits how far EIGRP queries travel in a large network?",
+              },
+              options: [
+                { id: "Nomor AS yang lebih tinggi", en: "Higher AS numbers" },
+                { id: "Autentikasi HMAC-SHA-256", en: "HMAC-SHA-256 authentication" },
+                { id: "Hello interval yang lebih pendek", en: "Shorter hello intervals" },
+                { id: "Summary route dan router stub", en: "Summary routes and stub routers" },
+              ],
+              answer: 3,
+              why: {
+                id: "Router yang hanya mengenal summary langsung menjawab query untuk subnet spesifik, sehingga query tidak diteruskan lebih jauh.",
+                en: "A router that knows only the summary answers a query for a specific subnet immediately, so the query goes no further.",
+              },
+            },
+            {
+              q: {
+                id: "Log menampilkan \"stuck in active\" untuk satu rute. Apa artinya?",
+                en: "The log shows \"stuck in active\" for a route. What does it mean?",
+              },
+              options: [
+                { id: "Dua router memakai hostname yang sama", en: "Two routers use the same hostname" },
+                { id: "Ada tetangga yang tidak menjawab query tepat waktu", en: "A neighbor did not answer a query in time" },
+                { id: "Interface tidak bisa keluar dari status up", en: "An interface cannot leave the up state" },
+                { id: "Rute berhasil dipasang terlalu cepat", en: "The route was installed too quickly" },
+              ],
+              answer: 1,
+              why: {
+                id: "Penyebabnya sering link yang padat, CPU tinggi, atau query yang menyebar terlalu jauh. Mulai dari tetangga yang belum menjawab.",
+                en: "Common causes are congested links, high CPU, or queries that spread too far. Start with the neighbor that has not replied.",
+              },
+            },
+            {
+              q: { id: "Apa keuntungan wide metric di named mode?", en: "What is the benefit of wide metrics in named mode?" },
+              options: [
+                { id: "Mempercepat hello menjadi 1 detik", en: "Speeding hellos up to 1 second" },
+                { id: "Mengubah EIGRP menjadi link-state", en: "Turning EIGRP into a link-state protocol" },
+                { id: "Menghapus kebutuhan nomor AS", en: "Removing the need for an AS number" },
+                { id: "Membedakan link 10 Gbps dan 100 Gbps", en: "Telling 10 Gbps and 100 Gbps links apart" },
+              ],
+              answer: 3,
+              why: {
+                id: "Rumus classic membulatkan delay ke puluhan mikrodetik, sehingga link yang sangat cepat terlihat sama.",
+                en: "The classic formula rounds delay to tens of microseconds, so very fast links look the same.",
+              },
+            },
+            {
+              q: {
+                id: "R1 memakai `router eigrp KAMPUS` dan R2 memakai `router eigrp CABANG`, keduanya dengan autonomous-system 100. Apakah mereka bisa bertetangga?",
+                en: "R1 uses `router eigrp KAMPUS` and R2 uses `router eigrp CABANG`, both with autonomous-system 100. Can they be neighbors?",
+              },
+              options: [
+                {
+                  id: "Tidak, karena named mode butuh AS yang berbeda",
+                  en: "No, because named mode needs different AS numbers",
+                },
+                { id: "Tidak, karena nama harus sama", en: "No, because the names must match" },
+                { id: "Ya, tetapi hanya untuk IPv6", en: "Yes, but only for IPv6" },
+                { id: "Ya, karena nama hanya berlaku lokal", en: "Yes, because the name is local only" },
+              ],
+              answer: 3,
+              why: {
+                id: "Yang diperiksa di paket hello adalah nomor AS. Router named mode juga bisa bertetangga dengan router classic mode.",
+                en: "Hellos carry and check the AS number. A named mode router can also be a neighbor of a classic mode router.",
+              },
+            },
+            {
+              q: {
+                id: "Anda ingin trafik lebih memilih R2 daripada R3 tanpa memengaruhi QoS. Apa yang sebaiknya diubah?",
+                en: "You want traffic to prefer R2 over R3 without affecting QoS. What should you change?",
+              },
+              options: [
+                { id: "Delay di interface menuju R3", en: "The delay on the interface toward R3" },
+                { id: "K-value di router ini saja", en: "The K values on this router only" },
+                { id: "MTU di interface menuju R2", en: "The MTU on the interface toward R2" },
+                { id: "Bandwidth di interface menuju R3", en: "The bandwidth on the interface toward R3" },
+              ],
+              answer: 0,
+              why: {
+                id: "Bandwidth juga dipakai QoS dan membatasi porsi trafik EIGRP. Mengubah K-value di satu router memutus tetangganya.",
+                en: "Bandwidth is also used by QoS and by the EIGRP bandwidth limit. Changing K values on one router drops its neighbors.",
+              },
+            },
+            {
+              q: {
+                id: "Apa arti `D EX` dan angka 170 di routing table?",
+                en: "What do `D EX` and the number 170 mean in the routing table?",
+              },
+              options: [
+                { id: "Rute EIGRP dengan 170 hop", en: "An EIGRP route 170 hops away" },
+                { id: "Rute EIGRP hasil redistribution", en: "An EIGRP route from redistribution" },
+                { id: "Rute EIGRP yang sudah kedaluwarsa", en: "An EIGRP route that expired" },
+                { id: "Rute EIGRP dari router stub", en: "An EIGRP route from a stub router" },
+              ],
+              answer: 1,
+              why: {
+                id: "Rute eksternal diberi AD lebih tinggi agar rute internal dari protokol lain, seperti OSPF, lebih dipercaya.",
+                en: "External routes get a higher AD so that internal routes from other protocols, such as OSPF, are trusted more.",
+              },
+            },
+            {
+              q: {
+                id: "`passive-interface GigabitEthernet0/0/1` dipasang di EIGRP. Apa efeknya?",
+                en: "`passive-interface GigabitEthernet0/0/1` is configured in EIGRP. What is the effect?",
+              },
+              options: [
+                {
+                  id: "Tidak ada tetangga, tetapi subnet-nya diiklankan",
+                  en: "No neighbors form, but the subnet is advertised",
+                },
+                { id: "Tetangga terbentuk hanya lewat unicast", en: "Neighbors form through unicast only" },
+                { id: "Tetangga terbentuk, tetapi subnet-nya disembunyikan", en: "Neighbors form, but the subnet is hidden" },
+                { id: "Interface menerima rute tanpa mengirim", en: "The interface receives routes without sending" },
+              ],
+              answer: 0,
+              why: {
+                id: "Router berhenti mengirim hello di interface itu, sehingga adjacency tidak bisa terbentuk ke arah mana pun.",
+                en: "The router stops sending hellos on that interface, so no adjacency can form in either direction.",
+              },
+            },
+            {
+              q: {
+                id: "`show ip eigrp topology` menampilkan `via 10.2.13.2 (3328/3072)`. Angka mana yang merupakan reported distance?",
+                en: "`show ip eigrp topology` shows `via 10.2.13.2 (3328/3072)`. Which number is the reported distance?",
+              },
+              options: [
+                { id: "256, selisih keduanya", en: "256, the difference" },
+                { id: "3072", en: "3072" },
+                { id: "3328", en: "3328" },
+                { id: "6400, jumlah keduanya", en: "6400, the sum" },
+              ],
+              answer: 1,
+              why: {
+                id: "Angka pertama adalah metric total dari router ini. Angka kedua adalah metric yang dilaporkan tetangga.",
+                en: "The first number is the total metric from this router. The second is the metric the neighbor reported.",
+              },
+            },
+            {
+              q: {
+                id: "Router mengiklankan 172.16.40.0/23 lewat `summary-address`, tetapi subnet anggotanya semua down. Apa yang terjadi?",
+                en: "A router advertises 172.16.40.0/23 with `summary-address`, but every member subnet is down. What happens?",
+              },
+              options: [
+                { id: "Summary berubah menjadi default route", en: "The summary becomes a default route" },
+                { id: "Router menghapus konfigurasi summary", en: "The router deletes the summary configuration" },
+                { id: "Summary berhenti diiklankan", en: "The summary is no longer advertised" },
+                { id: "Summary tetap diiklankan selamanya", en: "The summary is advertised forever" },
+              ],
+              answer: 2,
+              why: {
+                id: "Summary EIGRP hanya ada selama minimal satu subnet yang lebih spesifik ada di tabel topology.",
+                en: "An EIGRP summary exists only while at least one more specific subnet is in the topology table.",
               },
             },
           ],
@@ -16956,8 +18367,9 @@ window.STUDY_DATA = {
         },
         { id: "Bandingkan LSA tipe 1 sampai 7", en: "Compare LSA types 1 through 7" },
         { id: "Lab dan quiz Ch 8: IS-IS dua area", en: "Ch 8 lab and quiz: two-area IS-IS" },
+        { id: "Lab dan quiz Ch 9: EIGRP named mode", en: "Ch 9 lab and quiz: EIGRP named mode" },
       ],
-      chapters: ["ccnp-3", "ccnp-8"],
+      chapters: ["ccnp-3", "ccnp-8", "ccnp-9"],
     },
     {
       day: 16,

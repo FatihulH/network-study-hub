@@ -1,6 +1,6 @@
 # Network Engineering Study Hub
 
-Aplikasi belajar CCNA, CCNP ENCOR, dan CCIE Enterprise dalam bahasa Indonesia dan English: 18 chapter dengan gambar topologi dan contoh konfigurasi, 360 soal, dan roadmap 30 hari. HTML, CSS, dan JavaScript murni, tanpa proses build.
+Aplikasi belajar CCNA, CCNP ENCOR, dan CCIE Enterprise dalam bahasa Indonesia dan English: 19 chapter dengan gambar topologi dan contoh konfigurasi, 380 soal, dan roadmap 30 hari. HTML, CSS, dan JavaScript murni, tanpa proses build.
 
 ## Struktur
 

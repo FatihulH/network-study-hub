@@ -14,10 +14,11 @@
   --accent-ink: #ffffff;
   --focus: #0b6b78;
 
-  /* Warna selubung kabel: tembaga biru, OM4 aqua, single-mode kuning */
+  /* Warna selubung kabel: tembaga biru, OM4 aqua, single-mode kuning, OM4 ungu */
   --ccna: #2660b8;
   --ccnp: #08807c;
   --ccie: #8f6500;
+  --juniper: #8a3a86;
 
   /* LED port */
   --up: #15803f;
@@ -53,6 +54,7 @@
   --ccna: #86b0f0;
   --ccnp: #55c4bd;
   --ccie: #e2b84a;
+  --juniper: #d79bd6;
   --up: #58c583;
   --up-bg: #16362a;
   --warn: #e6a53d;
@@ -131,6 +133,7 @@
   [data-track="ccna"] { --cable: var(--ccna); }
   [data-track="ccnp"] { --cable: var(--ccnp); }
   [data-track="ccie"] { --cable: var(--ccie); }
+  [data-track="juniper"] { --cable: var(--juniper); }
 
   /* ---------- Teks ---------- */
   h1, h2, h3 { font-family: var(--label); font-weight: 700; line-height: 1.12; text-wrap: balance; }

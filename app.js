@@ -75,7 +75,7 @@
   /* ---------- Syntax highlighting ---------- */
 
   const TOKENS = {
-    cli: /(?<str>"[^"]*")|(?<num>\b\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?\b|\b[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,}(?:\/\d{1,3})?|\b\d+(?:[\/.:]\d+)*\b)|(?<bad>\b(?:no|deny|drop|shutdown)\b)/gi,
+    cli: /(?<str>"[^"]*")|(?<num>\b\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?\b|\b[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,}(?:\/\d{1,3})?|\b\d+(?:[\/.:]\d+)*\b)|(?<bad>\b(?:no|deny|drop|shutdown|discard|reject)\b)/gi,
     py: /(?<com>#.*$)|(?<str>"[^"]*"|'[^']*')|(?<key>\b(?:import|from|as|def|return|for|in|if|else|elif|with|print|try|except|True|False|None)\b)|(?<num>\b\d+\b)/gm,
     json: /(?<key>"[^"]*"(?=\s*:))|(?<str>"[^"]*")|(?<num>\b\d+(?:\.\d+)?\b|\btrue\b|\bfalse\b|\bnull\b)/g,
     yaml: /(?<com>#.*$)|(?<key>^[\s-]*[\w.\-]+(?=:))|(?<str>"[^"]*"|'[^']*')|(?<num>\b\d+\b)/gm,
@@ -96,8 +96,8 @@
   function highlight(code, lang) {
     if (lang !== 'cli') return paint(code, lang === 'out' ? 'cli' : lang);
     return code.split('\n').map((line) => {
-      if (/^\s*!/.test(line)) return `<span class="tk-c">${esc(line)}</span>`;
-      const [, prompt, indent, word, rest] = line.match(/^([\w.\-]+(?:\([\w.\-]+\))?[#>]\s?)?(\s*)(\S*)(.*)$/);
+      if (/^\s*!|^#/.test(line)) return `<span class="tk-c">${esc(line)}</span>`;
+      const [, prompt, indent, word, rest] = line.match(/^([\w.@\-]+(?:\([\w.\-]+\))?[#>]\s?)?(\s*)(\S*)(.*)$/);
       return (prompt ? `<span class="tk-p">${esc(prompt)}</span>` : '') + indent
         + (/^(no|deny)$/.test(word) ? `<span class="tk-x">${word}</span>` : `<span class="tk-k">${esc(word)}</span>`)
         + paint(rest, 'cli');

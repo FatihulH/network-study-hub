@@ -1,6 +1,6 @@
 # Network Engineering Study Hub
 
-Aplikasi belajar CCNA, CCNP ENCOR, dan CCIE Enterprise dalam bahasa Indonesia dan English: 14 chapter, 280 soal, dan roadmap 30 hari. HTML, CSS, dan JavaScript murni, tanpa proses build.
+Aplikasi belajar CCNA, CCNP ENCOR, dan CCIE Enterprise dalam bahasa Indonesia dan English: 14 chapter dengan gambar topologi dan contoh konfigurasi, 280 soal, dan roadmap 30 hari. HTML, CSS, dan JavaScript murni, tanpa proses build.
 
 ## Struktur
 
@@ -8,7 +8,7 @@ Aplikasi belajar CCNA, CCNP ENCOR, dan CCIE Enterprise dalam bahasa Indonesia da
 ├── index.html    kerangka halaman, font, dan Tailwind CSS (CDN)
 ├── style.css     warna, tema gelap/terang, dan komponen
 ├── app.js        navigasi, bahasa, quiz, dan penyimpanan progres
-├── data.js       semua teks: UI, teori, soal, dan roadmap { id, en }
+├── data.js       semua teks: UI, teori, lab, soal, dan roadmap { id, en }
 ├── .nojekyll     membuat GitHub Pages menyajikan file apa adanya
 ├── tools/update-quiz.js   memeriksa dan memasang kumpulan soal baru
 └── README.md
@@ -61,6 +61,10 @@ Siapkan satu folder berisi `ccna-1.txt` sampai `ccie-4.txt` dengan format beriku
 ```
 
 Opsi yang sama di kedua bahasa cukup ditulis sekali. Script menolak soal yang tidak lengkap atau sudah pernah dipakai (menurut riwayat Git), dan mengacak posisi jawaban.
+
+## Mengubah lab
+
+Setiap chapter punya satu `lab` di `data.js`: `topology` berisi perangkat (`nodes`, posisi `x` 0 sampai 800) dan kabel (`links`), `configs` berisi konfigurasi per perangkat, dan `tests` berisi langkah uji. Nama `device` di `configs` harus sama dengan `name` di `nodes`. Posisi label port dan subnet dihitung otomatis.
 
 ## Progres
 

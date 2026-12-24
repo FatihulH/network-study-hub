@@ -4,7 +4,7 @@
      quizVersion  tanggal kumpulan soal; ubah jika soal diganti
      ui       teks antarmuka
      tracks   4 jalur; tiap chapter berisi sections, verify, takeaways, lab, dan quiz
-     roadmap  jadwal 40 hari (30 Cisco, 10 Juniper)
+     roadmap  jadwal 46 hari (30 Cisco, 16 Juniper)
 
    Lab: "topology" menggambar perangkat (posisi x 0-800) dan kabelnya; "configs"
      berisi konfigurasi per perangkat dengan nama yang sama seperti di gambar.
@@ -29,8 +29,8 @@ window.STUDY_DATA = {
     navTrack: { id: "Materi {name}", en: "{name} Material" },
     dashTitle: { id: "Progres belajar", en: "Learning progress" },
     dashLead: {
-      id: "{chapters} chapter, {questions} soal, dan jadwal {days} hari: 30 hari untuk Cisco, lalu 10 hari untuk Juniper. Progres tersimpan di browser ini.",
-      en: "{chapters} chapters, {questions} questions, and a {days}-day plan: 30 days for Cisco, then 10 for Juniper. Progress is saved in this browser.",
+      id: "{chapters} chapter, {questions} soal, dan jadwal {days} hari: 30 hari untuk Cisco, lalu 16 hari untuk Juniper. Progres tersimpan di browser ini.",
+      en: "{chapters} chapters, {questions} questions, and a {days}-day plan: 30 days for Cisco, then 16 for Juniper. Progress is saved in this browser.",
     },
     chapterStatus: { id: "Status chapter", en: "Chapter status" },
     overall: { id: "{pct}% selesai", en: "{pct}% complete" },
@@ -69,12 +69,12 @@ window.STUDY_DATA = {
     },
     resetOk: { id: "Hapus progres", en: "Clear progress" },
     roadmapLead: {
-      id: "Empat puluh hari dengan porsi sekitar 3 sampai 4 jam per hari. Centang setiap hari yang selesai.",
-      en: "Forty days at roughly 3 to 4 hours a day. Check off each day as you finish it.",
+      id: "Empat puluh enam hari dengan porsi sekitar 3 sampai 4 jam per hari. Centang setiap hari yang selesai.",
+      en: "Forty-six days at roughly 3 to 4 hours a day. Check off each day as you finish it.",
     },
     roadmapNote: {
-      id: "Roadmap ini menuntaskan materi Cisco dalam 30 hari dan Juniper dalam 10 hari berikutnya. Jika hanya belajar Juniper, mulai dari hari ke-31. Untuk lab CCIE yang berdurasi 8 jam, lanjutkan dengan latihan lab langsung selama berbulan-bulan setelah hari ke-30.",
-      en: "This roadmap covers the Cisco material in 30 days and Juniper in the next 10. If you study only Juniper, start at day 31. For the 8-hour CCIE lab, continue with months of hands-on lab practice after day 30.",
+      id: "Roadmap ini menuntaskan materi Cisco dalam 30 hari dan Juniper dalam 16 hari berikutnya. Jika hanya belajar Juniper, mulai dari hari ke-31. Untuk lab CCIE yang berdurasi 8 jam, lanjutkan dengan latihan lab langsung selama berbulan-bulan setelah hari ke-30.",
+      en: "This roadmap covers the Cisco material in 30 days and Juniper in the next 16. If you study only Juniper, start at day 31. For the 8-hour CCIE lab, continue with months of hands-on lab practice after day 30.",
     },
     daysDone: { id: "{done} dari {total} hari selesai", en: "{done} of {total} days done" },
     dayDone: { id: "Selesai", en: "Done" },
@@ -7518,15 +7518,15 @@ window.STUDY_DATA = {
                   code: [
                     "SW1(config)# ptp mode boundary delay-req",
                     "SW1(config)# ptp transport ipv4 udp",
-                    "SW1(config)# ptp domain 0",
+                    "SW1(config)# ptp domain 10",
                     "SW1(config)# ptp priority1 100",
                   ].join('\n'),
                 },
                 {
                   type: "p",
                   text: {
-                    id: "Pada PTP, nilai **priority1** yang lebih kecil lebih disukai saat memilih grandmaster. Dukungan mode dan perintah PTP berbeda di setiap model Catalyst dan lisensinya, jadi cek dokumentasi switch Anda.",
-                    en: "In PTP, a lower **priority1** is preferred when electing the grandmaster. PTP modes and commands differ by Catalyst model and license, so check your switch's documentation.",
+                    id: "Pada PTP, nilai **priority1** yang lebih kecil lebih disukai saat memilih grandmaster. Domain default adalah 0, dan semua perangkat di satu jaringan PTP harus memakai domain yang sama. Dukungan mode dan perintah PTP berbeda di setiap model Catalyst dan lisensinya, jadi cek dokumentasi switch Anda.",
+                    en: "In PTP, a lower **priority1** is preferred when electing the grandmaster. The default domain is 0, and every device in one PTP network must use the same domain. PTP modes and commands differ by Catalyst model and license, so check your switch's documentation.",
                   },
                 },
               ],
@@ -18173,15 +18173,15 @@ window.STUDY_DATA = {
     {
       id: "juniper",
       name: "Juniper",
-      exam: "JNCIA-Junos (JN0-106), JNCIS-ENT (JN0-352)",
+      exam: "JNCIA-Junos (JN0-106), JNCIS-ENT (JN0-352), JNCIP-ENT (JN0-650)",
       title: { id: "Juniper: Junos, routing, dan switching", en: "Juniper: Junos, routing, and switching" },
       summary: {
-        id: "Dari CLI Junos dan commit sampai OSPF, IS-IS, BGP, switching EX, dan high availability.",
-        en: "From the Junos CLI and commits to OSPF, IS-IS, BGP, EX switching, and high availability.",
+        id: "Dari CLI Junos dan commit sampai OSPF, IS-IS, BGP, switching EX, multicast, CoS, 802.1X, dan EVPN-VXLAN.",
+        en: "From the Junos CLI and commits to OSPF, IS-IS, BGP, EX switching, multicast, CoS, 802.1X, and EVPN-VXLAN.",
       },
       note: {
-        id: "Chapter 1 sampai 3 mengikuti topik **JNCIA-Junos**, dan Chapter 4 sampai 8 mengikuti **JNCIS-ENT**. Ujian JNCIS-ENT memakai kode **JN0-352** sejak 8 Juni 2026. Ujian JNCIA-Junos memakai kode **JN0-106** sejak April 2026, menurut panduan belajar pihak ketiga. JNCIP-ENT dan JNCIE-ENT belum dibahas. Cek halaman resmi HPE Juniper sebelum mendaftar ujian.",
-        en: "Chapters 1 to 3 follow the **JNCIA-Junos** topics, and Chapters 4 to 8 follow **JNCIS-ENT**. The JNCIS-ENT exam has used code **JN0-352** since June 8, 2026. The JNCIA-Junos exam has used code **JN0-106** since April 2026, according to a third-party study guide. JNCIP-ENT and JNCIE-ENT are not covered yet. Check the official HPE Juniper pages before you register.",
+        id: "Chapter 1 sampai 3 mengikuti topik **JNCIA-Junos**, Chapter 4 sampai 8 mengikuti **JNCIS-ENT**, dan Chapter 9 sampai 13 mengikuti **JNCIP-ENT**. Ujian JNCIS-ENT memakai kode **JN0-352** sejak 8 Juni 2026. Ujian JNCIA-Junos memakai kode **JN0-106** sejak April 2026, menurut panduan belajar pihak ketiga. Ujian JNCIP-ENT memakai kode **JN0-650** sejak 10 November 2025. JNCIE-ENT belum dibahas. Cek halaman resmi HPE Juniper sebelum mendaftar ujian.",
+        en: "Chapters 1 to 3 follow the **JNCIA-Junos** topics, Chapters 4 to 8 follow **JNCIS-ENT**, and Chapters 9 to 13 follow **JNCIP-ENT**. The JNCIS-ENT exam has used code **JN0-352** since June 8, 2026. The JNCIA-Junos exam has used code **JN0-106** since April 2026, according to a third-party study guide. The JNCIP-ENT exam has used code **JN0-650** since November 10, 2025. JNCIE-ENT is not covered yet. Check the official HPE Juniper pages before you register.",
       },
       chapters: [
         {
@@ -25059,6 +25059,4805 @@ window.STUDY_DATA = {
             },
           ],
         },
+        {
+          id: "juniper-9",
+          title: { id: "IGP, BGP, dan routing policy lanjutan", en: "Advanced IGPs, BGP, and routing policy" },
+          summary: {
+            id: "Mengendalikan OSPF dan IS-IS dengan overload dan policy, resolusi next hop dan load balancing BGP, community, regex AS path, serta cara Junos mengevaluasi policy.",
+            en: "Controlling OSPF and IS-IS with overload and policies, BGP next-hop resolution and load balancing, communities, AS path regular expressions, and how Junos evaluates policies.",
+          },
+          sections: [
+            {
+              title: { id: "OSPF dan IS-IS lanjutan", en: "Advanced OSPF and IS-IS" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Chapter ini melanjutkan Chapter 5 dan 7. Fitur **overload** meminta router lain menghindari router ini untuk trafik transit, misalnya saat pemeliharaan atau saat BGP belum selesai konvergensi setelah reboot.",
+                    en: "This chapter continues Chapters 5 and 7. The **overload** feature asks other routers to avoid this one for transit traffic, for example during maintenance or while BGP is still converging after a reboot.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Overload di OSPF dan IS-IS", en: "Overload in OSPF and IS-IS" },
+                  head: [
+                    { id: "Aspek", en: "Aspect" },
+                    { id: "OSPF", en: "OSPF" },
+                    { id: "IS-IS", en: "IS-IS" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Cara kerja", en: "How it works" },
+                      { id: "Metric link transit menjadi 65535", en: "Transit link metrics become 65535" },
+                      { id: "LSP membawa overload bit", en: "The LSP carries the overload bit" },
+                    ],
+                    [
+                      { id: "Trafik transit", en: "Transit traffic" },
+                      { id: "Tetap lewat jika tidak ada jalur lain", en: "Still passes if no other path exists" },
+                      { id: "Tidak dilewatkan", en: "Not sent through" },
+                    ],
+                    [
+                      { id: "Prefix milik router itu", en: "The router's own prefixes" },
+                      { id: "Tetap terjangkau", en: "Still reachable" },
+                      { id: "Tetap terjangkau", en: "Still reachable" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Overload, batas rute, dan virtual link", en: "Overload, a route limit, and a virtual link" },
+                  code: [
+                    "admin@R1# set protocols ospf overload timeout 300",
+                    "admin@R1# set protocols ospf prefix-export-limit 500",
+                    "admin@R1# set protocols ospf area 0.0.0.0 virtual-link neighbor-id 10.255.9.2 transit-area 0.0.0.1",
+                    "admin@R3# set protocols isis overload timeout 300",
+                    "admin@R3# set protocols isis ignore-attached-bit",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "`timeout` membuat overload berakhir sendiri setelah protocol berjalan sekian detik. Tanpa `timeout`, overload menetap sampai dihapus. Nilainya 60 sampai 1800 detik.",
+                      en: "`timeout` ends the overload by itself after the protocol has run for that many seconds. Without `timeout`, it stays until you remove it. Values are 60 to 1800 seconds.",
+                    },
+                    {
+                      id: "`prefix-export-limit` membatasi jumlah rute external yang dimasukkan router ini ke OSPF. Jika terlampaui, router menarik rute external itu dan masuk ke status overload.",
+                      en: "`prefix-export-limit` caps how many external routes this router puts into OSPF. When it is exceeded, the router withdraws those external routes and goes into overload.",
+                    },
+                    {
+                      id: "**Virtual link** menyambung area yang tidak terhubung ke area 0 lewat area transit. Area transit tidak boleh stub atau NSSA.",
+                      en: "A **virtual link** connects an area to area 0 through a transit area. The transit area cannot be a stub or NSSA.",
+                    },
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Untuk IPv6, **OSPFv3** memakai link-local sebagai next hop dan router ID yang tetap 32 bit. IS-IS membawa IPv6 di sesi yang sama. Secara default, IPv4 dan IPv6 memakai satu topologi SPF. Aktifkan `topologies ipv6-unicast` jika tidak semua link mendukung keduanya.",
+                    en: "For IPv6, **OSPFv3** uses link-local next hops and still needs a 32-bit router ID. IS-IS carries IPv6 in the same adjacency. By default, IPv4 and IPv6 share one SPF topology. Turn on `topologies ipv6-unicast` when some links do not support both.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "OSPFv3 dan IS-IS multitopology", en: "OSPFv3 and multitopology IS-IS" },
+                  code: [
+                    "admin@R1# set routing-options router-id 10.255.9.1",
+                    "admin@R1# set interfaces ge-0/0/0 unit 0 family inet6",
+                    "admin@R1# set protocols ospf3 area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p",
+                    "admin@R1# set protocols ospf3 realm ipv4-unicast area 0.0.0.0 interface ge-0/0/0.0",
+                    "admin@R3# set protocols isis topologies ipv6-unicast",
+                  ].join('\n'),
+                },
+              ],
+            },
+            {
+              title: { id: "Next hop dan load balancing BGP", en: "BGP next hops and load balancing" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Rute BGP baru bisa dipakai jika **protocol next hop** bisa diselesaikan ke next hop fisik. Junos mencarinya di `inet.0` dan `inet.3`. Tabel `inet.3` berisi jalur MPLS. Jika pencarian gagal, rute menjadi **hidden**.",
+                    en: "A BGP route is usable only when its **protocol next hop** resolves to a physical next hop. Junos looks in `inet.0` and `inet.3`. The `inet.3` table holds MPLS paths. If the lookup fails, the route becomes **hidden**.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Pilihan load balancing BGP", en: "BGP load-balancing options" },
+                  head: [
+                    { id: "Fitur", en: "Feature" },
+                    { id: "Kegunaan", en: "Use" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`multipath`", en: "`multipath`" },
+                      {
+                        id: "Memakai beberapa jalur dari AS tetangga yang sama",
+                        en: "Uses several paths from the same neighboring AS",
+                      },
+                    ],
+                    [
+                      { id: "`multipath multiple-as`", en: "`multipath multiple-as`" },
+                      { id: "Menghapus syarat AS tetangga yang sama", en: "Drops the same neighboring AS requirement" },
+                    ],
+                    [
+                      { id: "`add-path`", en: "`add-path`" },
+                      {
+                        id: "Mengirim lebih dari satu jalur per prefix lewat IBGP",
+                        en: "Sends more than one path per prefix over IBGP",
+                      },
+                    ],
+                    [
+                      { id: "`multihop`", en: "`multihop`" },
+                      {
+                        id: "Sesi EBGP antar loopback, trafik dibagi oleh IGP atau static",
+                        en: "EBGP between loopbacks; the IGP or static routes share the load",
+                      },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Multipath, add-path, dan batas prefix", en: "Multipath, add-path, and prefix limits" },
+                  code: [
+                    "admin@R1# set protocols bgp group ISP multipath multiple-as",
+                    "admin@R1# set protocols bgp group INTERNAL family inet unicast add-path receive",
+                    "admin@R1# set protocols bgp group INTERNAL family inet unicast add-path send path-count 2",
+                    "admin@R1# set protocols bgp group ISP family inet unicast accepted-prefix-limit maximum 1000",
+                    "admin@R1# set protocols bgp group ISP family inet unicast accepted-prefix-limit teardown 80 idle-timeout 30",
+                    "admin@R1# set policy-options policy-statement LB then load-balance per-packet",
+                    "admin@R1# set routing-options forwarding-table export LB",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "`multipath` hanya mengisi tabel routing. Forwarding table tetap butuh policy `load-balance per-packet`. Meskipun namanya per-packet, pembagiannya per flow di platform modern.",
+                      en: "`multipath` only fills the routing table. The forwarding table still needs the `load-balance per-packet` policy. Despite the name, modern platforms balance per flow.",
+                    },
+                    {
+                      id: "`add-path send` hanya didukung untuk IBGP. Di EBGP, commit gagal.",
+                      en: "`add-path send` works only for IBGP. On EBGP, the commit fails.",
+                    },
+                    {
+                      id: "`accepted-prefix-limit` menghitung prefix yang lolos import policy, sedangkan `prefix-limit` menghitung semua yang diterima. Tanpa `teardown`, Junos hanya menulis log.",
+                      en: "`accepted-prefix-limit` counts prefixes that pass the import policy, while `prefix-limit` counts everything received. Without `teardown`, Junos only writes a log message.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "AS path dan community", en: "AS paths and communities" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Regex AS path** di Junos bekerja per nomor AS, bukan per karakter seperti di Cisco. Pola harus cocok dengan **seluruh** AS path, jadi tidak perlu `^` dan `$`.",
+                    en: "Junos **AS path regular expressions** work on whole AS numbers, not characters as on Cisco. A pattern must match the **entire** AS path, so `^` and `$` are not needed.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Contoh regex AS path", en: "AS path expression examples" },
+                  head: [
+                    { id: "Pola", en: "Pattern" },
+                    { id: "Artinya", en: "Meaning" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`\"()\"`", en: "`\"()\"`" },
+                      { id: "Rute dari AS sendiri", en: "Routes from your own AS" },
+                    ],
+                    [
+                      { id: "`\"64530 .*\"`", en: "`\"64530 .*\"`" },
+                      { id: "Diterima dari tetangga AS 64530", en: "Received from neighbor AS 64530" },
+                    ],
+                    [
+                      { id: "`\".* 64530\"`", en: "`\".* 64530\"`" },
+                      { id: "Berasal dari AS 64530", en: "Originated by AS 64530" },
+                    ],
+                    [
+                      { id: "`\".* 64530 .*\"`", en: "`\".* 64530 .*\"`" },
+                      { id: "Melewati AS 64530 di posisi mana pun", en: "Passing AS 64530 anywhere" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "AS path dan community", en: "AS paths and communities" },
+                  code: [
+                    "admin@R1# set policy-options as-path DARI-64530 \"64530 .*\"",
+                    "admin@R1# set policy-options community ISP-UTAMA members 65011:200",
+                    "admin@R1# set policy-options community JANGAN-SEBAR members no-export",
+                    "admin@R1# set policy-options community SEMUA-KITA members \"65011:*\"",
+                    "admin@R1# set policy-options policy-statement DARI-ISP term 1 from as-path DARI-64530",
+                    "admin@R1# set policy-options policy-statement DARI-ISP term 1 then community add ISP-UTAMA",
+                    "admin@R1# set policy-options policy-statement DARI-ISP term 1 then accept",
+                  ].join('\n'),
+                },
+                {
+                  type: "table",
+                  caption: { id: "Community standar yang dikenal", en: "Well-known communities" },
+                  head: [
+                    { id: "Community", en: "Community" },
+                    { id: "Batas penyebaran", en: "Scope" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`no-export`", en: "`no-export`" },
+                      { id: "Tidak keluar dari AS (atau confederation)", en: "Stays inside the AS (or confederation)" },
+                    ],
+                    [
+                      { id: "`no-advertise`", en: "`no-advertise`" },
+                      { id: "Tidak diiklankan ke peer mana pun", en: "Not advertised to any peer" },
+                    ],
+                    [
+                      { id: "`no-export-subconfed`", en: "`no-export-subconfed`" },
+                      { id: "Tidak keluar dari sub-AS", en: "Stays inside the sub-AS" },
+                    ],
+                  ],
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Aksi `community set` **mengganti** semua community, `add` menambah, dan `delete` menghapus yang cocok.",
+                      en: "The `community set` action **replaces** all communities, `add` appends, and `delete` removes the matching ones.",
+                    },
+                    {
+                      id: "`as-override` mengganti AS pelanggan dengan AS penyedia, sehingga dua site dengan AS yang sama bisa bertukar rute. `remove-private` menghapus AS privat saat mengiklankan.",
+                      en: "`as-override` replaces the customer's AS with the provider's, so two sites with the same AS can exchange routes. `remove-private` strips private AS numbers when advertising.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Cara Junos mengevaluasi policy", en: "How Junos evaluates policies" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Beberapa policy bisa dirangkai: `export [ A B C ]`. Junos memeriksa dari kiri ke kanan dan berhenti di `accept` atau `reject` pertama. Jika tidak ada yang memutuskan, policy default protocol berlaku.",
+                    en: "You can chain policies: `export [ A B C ]`. Junos checks them left to right and stops at the first `accept` or `reject`. If none decides, the protocol's default policy applies.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Jika satu term punya beberapa `route-filter`, Junos lebih dulu mencari **prefix yang paling panjang cocok**, baru memeriksa tipe pencocokannya. Jika tipe itu gagal, term dianggap tidak cocok, walau filter lain yang lebih pendek sebenarnya cocok.",
+                    en: "If a term has several `route-filter` lines, Junos first finds the **longest matching prefix** and only then checks its match type. If that type fails, the term does not match, even when a shorter filter would have.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Tipe pencocokan untuk 172.24.0.0/16", en: "Match types for 172.24.0.0/16" },
+                  head: [
+                    { id: "Tipe", en: "Type" },
+                    { id: "Prefix yang cocok", en: "Matching prefixes" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`exact`", en: "`exact`" },
+                      { id: "Hanya /16", en: "Only the /16" },
+                    ],
+                    [
+                      { id: "`orlonger`", en: "`orlonger`" },
+                      { id: "/16 sampai /32", en: "/16 through /32" },
+                    ],
+                    [
+                      { id: "`longer`", en: "`longer`" },
+                      { id: "/17 sampai /32", en: "/17 through /32" },
+                    ],
+                    [
+                      { id: "`upto /24`", en: "`upto /24`" },
+                      { id: "/16 sampai /24", en: "/16 through /24" },
+                    ],
+                    [
+                      { id: "`prefix-length-range /20-/24`", en: "`prefix-length-range /20-/24`" },
+                      { id: "/20 sampai /24", en: "/20 through /24" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Filter bertingkat dan uji policy", en: "Layered filters and a policy test" },
+                  code: [
+                    "admin@R1# set policy-options policy-statement UJI term 1 from route-filter 172.24.0.0/16 orlonger",
+                    "admin@R1# set policy-options policy-statement UJI term 1 from route-filter 172.24.8.0/21 exact",
+                    "admin@R1# set policy-options policy-statement UJI term 1 then accept",
+                    "admin@R1# set policy-options policy-statement UJI term 2 then reject",
+                    "admin@R1# run test policy UJI 172.24.8.0/24",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Di contoh ini, 172.24.8.0/24 **ditolak**. Filter terpanjang yang cocok adalah 172.24.8.0/21, dan tipenya `exact`, sehingga /24 gagal di sana.",
+                    en: "In this example, 172.24.8.0/24 is **rejected**. The longest matching filter is 172.24.8.0/21, and its type is `exact`, so the /24 fails there.",
+                  },
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show ospf overview",
+              note: {
+                id: "Status overload, router ID, dan jumlah area.",
+                en: "Overload state, router ID, and the number of areas.",
+              },
+            },
+            {
+              cmd: "show route 192.0.2.0/24 extensive",
+              note: {
+                id: "Semua jalur, protocol next hop, community, dan alasan jalur tidak dipilih.",
+                en: "All paths, protocol next hops, communities, and why a path was not chosen.",
+              },
+            },
+            {
+              cmd: "show route resolution unresolved",
+              note: { id: "Rute yang next hop-nya tidak bisa diselesaikan.", en: "Routes whose next hop cannot be resolved." },
+            },
+            {
+              cmd: "show route forwarding-table destination 192.0.2.0/24",
+              note: {
+                id: "Next hop yang benar-benar dipakai untuk meneruskan paket.",
+                en: "The next hops actually used to forward packets.",
+              },
+            },
+            {
+              cmd: "show route aspath-regex \"64530 .*\"",
+              note: { id: "Rute yang AS path-nya cocok dengan pola.", en: "Routes whose AS path matches the pattern." },
+            },
+            {
+              cmd: "test policy UJI 172.24.0.0/16",
+              note: { id: "Prefix yang diterima dan ditolak oleh policy.", en: "Prefixes the policy accepts and rejects." },
+            },
+          ],
+          takeaways: [
+            {
+              id: "Overload mengalihkan trafik transit tanpa mematikan router.",
+              en: "Overload moves transit traffic away without shutting the router down.",
+            },
+            {
+              id: "`multipath` butuh policy forwarding table agar beberapa next hop dipakai.",
+              en: "`multipath` needs a forwarding table policy before several next hops are used.",
+            },
+            {
+              id: "Regex AS path di Junos dibaca per nomor AS dan harus cocok seluruhnya.",
+              en: "Junos AS path expressions read whole AS numbers and must match entirely.",
+            },
+            {
+              id: "`route-filter` memilih prefix terpanjang dulu, baru memeriksa tipenya.",
+              en: "`route-filter` picks the longest prefix first and then checks its type.",
+            },
+            {
+              id: "Policy berhenti di `accept` atau `reject` pertama.",
+              en: "Policies stop at the first `accept` or `reject`.",
+            },
+          ],
+          lab: {
+            title: {
+              id: "Load balancing BGP, add-path, community, dan overload",
+              en: "BGP load balancing, add-path, communities, and overload",
+            },
+            goal: {
+              id: "R1 menerima 192.0.2.0/24 dari dua ISP dengan AS berbeda, memakai keduanya sekaligus, dan menandai asalnya dengan community. R1 mengirim kedua jalur ke R2 lewat add-path. Segitiga OSPF dipakai untuk melihat efek overload.",
+              en: "R1 receives 192.0.2.0/24 from two ISPs with different ASes, uses both at once, and tags the origin with communities. R1 sends both paths to R2 through add-path. The OSPF triangle shows the effect of overload.",
+            },
+            topology: {
+              height: 480,
+              nodes: [
+                {
+                  name: "ISP1",
+                  type: "router",
+                  x: 170,
+                  y: 65,
+                  notes: ["AS 64530"],
+                },
+                {
+                  name: "ISP2",
+                  type: "router",
+                  x: 630,
+                  y: 65,
+                  notes: ["AS 64540"],
+                },
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 400,
+                  y: 215,
+                  notes: ["Lo0: 10.255.9.1"],
+                },
+                {
+                  name: "R2",
+                  type: "router",
+                  x: 170,
+                  y: 395,
+                  notes: ["Lo0: 10.255.9.2"],
+                },
+                {
+                  name: "R3",
+                  type: "router",
+                  x: 630,
+                  y: 395,
+                  notes: ["Lo0: 10.255.9.3"],
+                },
+              ],
+              links: [
+                {
+                  a: "ISP1",
+                  b: "R1",
+                  aPort: "ge-0/0/0",
+                  bPort: "ge-0/0/0",
+                  net: "203.0.113.0/30",
+                },
+                {
+                  a: "ISP2",
+                  b: "R1",
+                  aPort: "ge-0/0/0",
+                  bPort: "ge-0/0/3",
+                  net: "203.0.113.4/30",
+                },
+                {
+                  a: "R1",
+                  b: "R2",
+                  aPort: "ge-0/0/1",
+                  bPort: "ge-0/0/1",
+                  net: "10.9.12.0/30",
+                },
+                {
+                  a: "R1",
+                  b: "R3",
+                  aPort: "ge-0/0/2",
+                  bPort: "ge-0/0/1",
+                  net: "10.9.13.0/30",
+                },
+                {
+                  a: "R2",
+                  b: "R3",
+                  aPort: "ge-0/0/2",
+                  bPort: "ge-0/0/2",
+                  net: "10.9.23.0/30",
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "R1",
+                code: [
+                  "set system host-name R1",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.9.1/32",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 203.0.113.2/30",
+                  "set interfaces ge-0/0/3 unit 0 family inet address 203.0.113.6/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.9.12.1/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 10.9.13.1/30",
+                  "#",
+                  "set routing-options router-id 10.255.9.1",
+                  "set routing-options autonomous-system 65011",
+                  "set protocols ospf reference-bandwidth 100g",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 interface-type p2p",
+                  "#",
+                  "set protocols bgp group INTERNAL type internal",
+                  "set protocols bgp group INTERNAL local-address 10.255.9.1",
+                  "set protocols bgp group INTERNAL family inet unicast add-path send path-count 2",
+                  "set protocols bgp group INTERNAL export NHS",
+                  "set protocols bgp group INTERNAL neighbor 10.255.9.2",
+                  "set protocols bgp group INTERNAL neighbor 10.255.9.3",
+                  "#",
+                  "set protocols bgp group ISP type external",
+                  "set protocols bgp group ISP multipath multiple-as",
+                  "set protocols bgp group ISP family inet unicast accepted-prefix-limit maximum 1000",
+                  "set protocols bgp group ISP family inet unicast accepted-prefix-limit teardown 80 idle-timeout 30",
+                  "set protocols bgp group ISP import TANDAI-ASAL",
+                  "set protocols bgp group ISP export JANGAN-TRANSIT",
+                  "set protocols bgp group ISP neighbor 203.0.113.1 peer-as 64530",
+                  "set protocols bgp group ISP neighbor 203.0.113.5 peer-as 64540",
+                  "#",
+                  "set policy-options as-path DARI-64530 \"64530 .*\"",
+                  "set policy-options as-path DARI-64540 \"64540 .*\"",
+                  "set policy-options community ISP-A members 65011:100",
+                  "set policy-options community ISP-B members 65011:200",
+                  "set policy-options policy-statement TANDAI-ASAL term a from as-path DARI-64530",
+                  "set policy-options policy-statement TANDAI-ASAL term a then community add ISP-A",
+                  "set policy-options policy-statement TANDAI-ASAL term a then accept",
+                  "set policy-options policy-statement TANDAI-ASAL term b from as-path DARI-64540",
+                  "set policy-options policy-statement TANDAI-ASAL term b then community add ISP-B",
+                  "set policy-options policy-statement TANDAI-ASAL term b then accept",
+                  "set policy-options policy-statement TANDAI-ASAL term lain then reject",
+                  "set policy-options policy-statement JANGAN-TRANSIT term semua then reject",
+                  "set policy-options policy-statement NHS term bgp from protocol bgp",
+                  "set policy-options policy-statement NHS term bgp from route-type external",
+                  "set policy-options policy-statement NHS term bgp then next-hop self",
+                  "set policy-options policy-statement LB then load-balance per-packet",
+                  "set routing-options forwarding-table export LB",
+                ].join('\n'),
+              },
+              {
+                device: "R2",
+                code: [
+                  "set system host-name R2",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.9.2/32",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.9.12.2/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 10.9.23.1/30",
+                  "#",
+                  "set routing-options router-id 10.255.9.2",
+                  "set routing-options autonomous-system 65011",
+                  "set protocols ospf reference-bandwidth 100g",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 interface-type p2p",
+                  "#",
+                  "set protocols bgp group INTERNAL type internal",
+                  "set protocols bgp group INTERNAL local-address 10.255.9.2",
+                  "set protocols bgp group INTERNAL family inet unicast add-path receive",
+                  "set protocols bgp group INTERNAL import PILIH-ISP-B",
+                  "set protocols bgp group INTERNAL neighbor 10.255.9.1",
+                  "#",
+                  "set policy-options community ISP-B members 65011:200",
+                  "set policy-options policy-statement PILIH-ISP-B term 1 from community ISP-B",
+                  "set policy-options policy-statement PILIH-ISP-B term 1 then local-preference 150",
+                  "set policy-options policy-statement PILIH-ISP-B term 1 then accept",
+                ].join('\n'),
+              },
+              {
+                device: "R3",
+                code: [
+                  "set system host-name R3",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.9.3/32",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.9.13.2/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 10.9.23.2/30",
+                  "#",
+                  "set routing-options router-id 10.255.9.3",
+                  "set routing-options autonomous-system 65011",
+                  "set protocols ospf reference-bandwidth 100g",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 interface-type p2p",
+                  "#",
+                  "set protocols bgp group INTERNAL type internal",
+                  "set protocols bgp group INTERNAL local-address 10.255.9.3",
+                  "set protocols bgp group INTERNAL family inet unicast add-path receive",
+                  "set protocols bgp group INTERNAL neighbor 10.255.9.1",
+                ].join('\n'),
+              },
+              {
+                device: "ISP1",
+                code: [
+                  "set system host-name ISP1",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 203.0.113.1/30",
+                  "set routing-options router-id 10.255.9.101",
+                  "set routing-options autonomous-system 64530",
+                  "set routing-options static route 192.0.2.0/24 discard",
+                  "set protocols bgp group PELANGGAN type external",
+                  "set protocols bgp group PELANGGAN peer-as 65011",
+                  "set protocols bgp group PELANGGAN neighbor 203.0.113.2",
+                  "set protocols bgp group PELANGGAN export UJI",
+                  "set policy-options policy-statement UJI term 1 from protocol static",
+                  "set policy-options policy-statement UJI term 1 from route-filter 192.0.2.0/24 exact",
+                  "set policy-options policy-statement UJI term 1 then accept",
+                ].join('\n'),
+              },
+              {
+                device: "ISP2",
+                code: [
+                  "set system host-name ISP2",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 203.0.113.5/30",
+                  "set routing-options router-id 10.255.9.102",
+                  "set routing-options autonomous-system 64540",
+                  "set routing-options static route 192.0.2.0/24 discard",
+                  "set protocols bgp group PELANGGAN type external",
+                  "set protocols bgp group PELANGGAN peer-as 65011",
+                  "set protocols bgp group PELANGGAN neighbor 203.0.113.6",
+                  "set protocols bgp group PELANGGAN export UJI",
+                  "set policy-options policy-statement UJI term 1 from protocol static",
+                  "set policy-options policy-statement UJI term 1 from route-filter 192.0.2.0/24 exact",
+                  "set policy-options policy-statement UJI term 1 then accept",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show route forwarding-table destination 192.0.2.0/24` di R1 menampilkan dua next hop. Hapus policy `LB`, dan hanya satu yang tersisa.",
+                en: "`show route forwarding-table destination 192.0.2.0/24` on R1 shows two next hops. Remove the `LB` policy and only one remains.",
+              },
+              {
+                id: "`show route 192.0.2.0/24 detail` di R2 menampilkan dua jalur dengan community berbeda. Jalur 65011:200 aktif dengan local preference 150.",
+                en: "`show route 192.0.2.0/24 detail` on R2 shows two paths with different communities. The 65011:200 path is active with local preference 150.",
+              },
+              {
+                id: "`show route advertising-protocol bgp 203.0.113.1` di R1 kosong, jadi R1 bukan jalur transit.",
+                en: "`show route advertising-protocol bgp 203.0.113.1` on R1 is empty, so R1 is not a transit path.",
+              },
+              {
+                id: "Di R3, jalankan `set protocols ospf overload` dan commit. `show ospf database router lsa-id 10.255.9.3 detail` menampilkan metric 65535 pada link transit.",
+                en: "On R3, run `set protocols ospf overload` and commit. `show ospf database router lsa-id 10.255.9.3 detail` shows metric 65535 on the transit links.",
+              },
+              {
+                id: "Matikan ge-0/0/1 di R2. R2 tetap mencapai R1 lewat R3 yang overload, karena tidak ada jalur lain.",
+                en: "Disable ge-0/0/1 on R2. R2 still reaches R1 through the overloaded R3, because no other path exists.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: {
+                id: "Apa yang dilakukan OSPF overload pada link transit router itu?",
+                en: "What does OSPF overload do to the router's transit links?",
+              },
+              options: [
+                { id: "Metric-nya menjadi 65535", en: "Sets their metric to 65535" },
+                { id: "Mematikan semua interface transit", en: "Shuts down every transit interface" },
+                { id: "Menghapus router dari area 0", en: "Removes the router from area 0" },
+                { id: "Mengubah semua link menjadi passive", en: "Makes all links passive" },
+              ],
+              answer: 0,
+              why: {
+                id: "Router lain memilih jalur lain, tetapi adjacency dan prefix milik router itu tetap ada.",
+                en: "Other routers choose another path, but the adjacencies and the router's own prefixes remain.",
+              },
+            },
+            {
+              q: {
+                id: "Apa perbedaan overload IS-IS dan OSPF jika router itu adalah satu-satunya jalur?",
+                en: "How does overload differ between IS-IS and OSPF when the router is the only path?",
+              },
+              options: [
+                { id: "Tidak ada perbedaan antara kedua protocol itu", en: "The two protocols behave the same" },
+                {
+                  id: "IS-IS tidak melewatkan trafik transit, OSPF tetap melewatkannya",
+                  en: "IS-IS sends no transit traffic through it, OSPF still does",
+                },
+                {
+                  id: "OSPF tidak melewatkan trafik transit, IS-IS tetap melewatkannya",
+                  en: "OSPF sends no transit traffic through it, IS-IS still does",
+                },
+                { id: "Keduanya memutus semua adjacency yang ada", en: "Both drop all existing adjacencies" },
+              ],
+              answer: 1,
+              why: {
+                id: "IS-IS memakai overload bit, sedangkan OSPF hanya menaikkan metric.",
+                en: "IS-IS uses the overload bit, while OSPF only raises the metric.",
+              },
+            },
+            {
+              q: {
+                id: "Jumlah rute external melampaui `prefix-export-limit`. Apa yang terjadi di Junos?",
+                en: "The external routes exceed `prefix-export-limit`. What happens on Junos?",
+              },
+              options: [
+                { id: "Rute terlama dihapus satu per satu", en: "The oldest routes are deleted one by one" },
+                { id: "Batas dinaikkan secara otomatis", en: "The limit is raised automatically" },
+                { id: "Router masuk status overload", en: "The router enters the overload state" },
+                { id: "Semua adjacency OSPF di-reset", en: "All OSPF adjacencies are reset" },
+              ],
+              answer: 2,
+              why: {
+                id: "Batas ini melindungi domain dari redistribusi yang keliru, misalnya tabel internet ke OSPF.",
+                en: "The limit protects the domain from bad redistribution, such as the internet table into OSPF.",
+              },
+            },
+            {
+              q: {
+                id: "Area mana yang tidak bisa menjadi transit area untuk virtual link?",
+                en: "Which area cannot be the transit area for a virtual link?",
+              },
+              options: [
+                { id: "Stub", en: "Stub" },
+                { id: "Area yang punya dua ABR", en: "An area with two ABRs" },
+                { id: "Area biasa dengan nomor di atas 100", en: "A normal area numbered above 100" },
+                { id: "Area dengan interface point-to-point", en: "An area with point-to-point interfaces" },
+              ],
+              answer: 0,
+              why: {
+                id: "Virtual link butuh informasi routing lengkap di area transit, sehingga stub dan NSSA tidak bisa dipakai.",
+                en: "A virtual link needs full routing information in the transit area, so stub and NSSA areas do not work.",
+              },
+            },
+            {
+              q: {
+                id: "Sebagian link IS-IS hanya mendukung IPv4, dan sebagian trafik IPv6 hilang. Apa solusinya?",
+                en: "Some IS-IS links support only IPv4, and some IPv6 traffic is lost. What fixes this?",
+              },
+              options: [
+                { id: "`wide-metrics-only`", en: "`wide-metrics-only`" },
+                { id: "`level 1 disable`", en: "`level 1 disable`" },
+                { id: "`topologies ipv6-unicast`", en: "`topologies ipv6-unicast`" },
+                { id: "`ignore-attached-bit`", en: "`ignore-attached-bit`" },
+              ],
+              answer: 2,
+              why: {
+                id: "Multitopology memberi IPv6 perhitungan SPF sendiri, sehingga link khusus IPv4 tidak dipakai.",
+                en: "Multitopology gives IPv6 its own SPF, so IPv4-only links are not used.",
+              },
+            },
+            {
+              q: {
+                id: "Di tabel mana Junos menyimpan jalur MPLS untuk menyelesaikan next hop BGP?",
+                en: "Which table holds MPLS paths for resolving BGP next hops on Junos?",
+              },
+              options: [
+                { id: "`mpls.0`", en: "`mpls.0`" },
+                { id: "`inet.3`", en: "`inet.3`" },
+                { id: "`inet6.0`", en: "`inet6.0`" },
+                { id: "`inet.2`", en: "`inet.2`" },
+              ],
+              answer: 1,
+              why: {
+                id: "`inet.2` untuk RPF multicast, dan `mpls.0` untuk operasi label.",
+                en: "`inet.2` is for multicast RPF, and `mpls.0` is for label operations.",
+              },
+            },
+            {
+              q: {
+                id: "Dua jalur EBGP datang dari AS tetangga yang berbeda. Apa yang dibutuhkan agar keduanya dipakai?",
+                en: "Two EBGP paths come from different neighboring ASes. What makes both usable?",
+              },
+              options: [
+                { id: "`multipath multiple-as`", en: "`multipath multiple-as`" },
+                { id: "`path-selection always-compare-med`", en: "`path-selection always-compare-med`" },
+                { id: "`add-path send path-count 2`", en: "`add-path send path-count 2`" },
+                { id: "`accept-remote-nexthop`", en: "`accept-remote-nexthop`" },
+              ],
+              answer: 0,
+              why: {
+                id: "Secara default `multipath` meminta AS tetangga yang sama.",
+                en: "By default `multipath` requires the same neighboring AS.",
+              },
+            },
+            {
+              q: {
+                id: "`show route` menampilkan dua next hop, tetapi forwarding table hanya satu. Apa yang kurang?",
+                en: "`show route` lists two next hops, but the forwarding table has one. What is missing?",
+              },
+              options: [
+                { id: "`protocols bgp damping`", en: "`protocols bgp damping`" },
+                { id: "`multihop ttl 2` di setiap neighbor", en: "`multihop ttl 2` on each neighbor" },
+                { id: "Policy `load-balance per-packet`", en: "A `load-balance per-packet` policy" },
+                { id: "Nilai MED yang sama di kedua ISP", en: "Equal MED values on both ISPs" },
+              ],
+              answer: 2,
+              why: {
+                id: "Policy itu dipasang di `routing-options forwarding-table export`.",
+                en: "The policy goes under `routing-options forwarding-table export`.",
+              },
+            },
+            {
+              q: {
+                id: "Commit gagal setelah `add-path send` dipasang di group EBGP. Mengapa?",
+                en: "A commit fails after adding `add-path send` to an EBGP group. Why?",
+              },
+              options: [
+                { id: "Group EBGP harus memakai loopback", en: "EBGP groups must use loopbacks" },
+                { id: "`path-count` harus lebih dari 10", en: "`path-count` must be above 10" },
+                { id: "`add-path` hanya berlaku di IPv6", en: "`add-path` works only with IPv6" },
+                { id: "Fitur itu hanya untuk IBGP", en: "The feature is for IBGP only" },
+              ],
+              answer: 3,
+              why: {
+                id: "`receive` didukung untuk IBGP dan EBGP, tetapi `send` hanya untuk IBGP.",
+                en: "`receive` works for IBGP and EBGP, but `send` works only for IBGP.",
+              },
+            },
+            {
+              q: {
+                id: "`accepted-prefix-limit maximum 1000` dipasang tanpa `teardown`. Peer mengirim 1500 prefix. Apa hasilnya?",
+                en: "`accepted-prefix-limit maximum 1000` is set without `teardown`. The peer sends 1500 prefixes. What happens?",
+              },
+              options: [
+                { id: "Sesi ditutup selama 30 menit", en: "The session closes for 30 minutes" },
+                { id: "500 prefix terakhir dibuang", en: "The last 500 prefixes are dropped" },
+                { id: "Semua prefix menjadi hidden", en: "All prefixes become hidden" },
+                { id: "Sesi tetap hidup dan log ditulis", en: "The session stays up and a log is written" },
+              ],
+              answer: 3,
+              why: {
+                id: "Tambahkan `teardown` jika sesi harus ditutup saat batas tercapai.",
+                en: "Add `teardown` if the session must close at the limit.",
+              },
+            },
+            {
+              q: {
+                id: "Regex mana yang cocok dengan rute yang **berasal** dari AS 64530?",
+                en: "Which expression matches routes **originated** by AS 64530?",
+              },
+              options: [
+                { id: "`\"64530 64530\"`", en: "`\"64530 64530\"`" },
+                { id: "`\"()\"`", en: "`\"()\"`" },
+                { id: "`\"64530 .*\"`", en: "`\"64530 .*\"`" },
+                { id: "`\".* 64530\"`", en: "`\".* 64530\"`" },
+              ],
+              answer: 3,
+              why: {
+                id: "AS asal ada di ujung kanan AS path. AS tetangga ada di ujung kiri.",
+                en: "The origin AS is at the right end of the AS path. The neighboring AS is at the left end.",
+              },
+            },
+            {
+              q: { id: "Apa yang cocok dengan pola AS path `\"()\"`?", en: "What does the AS path pattern `\"()\"` match?" },
+              options: [
+                { id: "Rute yang melewati confederation", en: "Routes that crossed a confederation" },
+                { id: "Semua rute dari peer EBGP", en: "All routes from EBGP peers" },
+                { id: "Rute dengan AS privat saja", en: "Routes with private ASes only" },
+                { id: "Rute dari AS sendiri", en: "Routes from your own AS" },
+              ],
+              answer: 3,
+              why: {
+                id: "Rute dari dalam AS sendiri punya AS path kosong.",
+                en: "Routes from inside your own AS have an empty AS path.",
+              },
+            },
+            {
+              q: {
+                id: "Rute masuk membawa community 64530:5. Policy menjalankan `community set ISP-UTAMA`. Apa yang tersisa?",
+                en: "An incoming route carries community 64530:5. A policy runs `community set ISP-UTAMA`. What remains?",
+              },
+              options: [
+                { id: "Keduanya, dengan 64530:5 di urutan pertama", en: "Both, with 64530:5 first" },
+                { id: "Hanya ISP-UTAMA", en: "Only ISP-UTAMA" },
+                { id: "Tidak ada community sama sekali", en: "No community at all" },
+                { id: "Hanya 64530:5", en: "Only 64530:5" },
+              ],
+              answer: 1,
+              why: {
+                id: "`set` mengganti semuanya. Pakai `add` untuk mempertahankan yang lama.",
+                en: "`set` replaces everything. Use `add` to keep the old ones.",
+              },
+            },
+            {
+              q: {
+                id: "Community mana yang menahan rute di dalam AS Anda?",
+                en: "Which community keeps a route inside your AS?",
+              },
+              options: [
+                { id: "`no-peer-as`", en: "`no-peer-as`" },
+                { id: "`no-export`", en: "`no-export`" },
+                { id: "`internet`", en: "`internet`" },
+                { id: "`no-advertise`", en: "`no-advertise`" },
+              ],
+              answer: 1,
+              why: {
+                id: "`no-advertise` lebih ketat, karena rute tidak dikirim ke peer mana pun, termasuk IBGP.",
+                en: "`no-advertise` is stricter: the route goes to no peer at all, IBGP included.",
+              },
+            },
+            {
+              q: {
+                id: "Dua site pelanggan memakai AS yang sama, dan rutenya saling ditolak. Apa yang bisa dipakai penyedia?",
+                en: "Two customer sites share one AS and reject each other's routes. What can the provider use?",
+              },
+              options: [
+                { id: "`always-compare-med`", en: "`always-compare-med`" },
+                { id: "`remove-private`", en: "`remove-private`" },
+                { id: "`as-override`", en: "`as-override`" },
+                { id: "`accept-remote-nexthop`", en: "`accept-remote-nexthop`" },
+              ],
+              answer: 2,
+              why: {
+                id: "Tanpa `as-override`, setiap site melihat AS-nya sendiri di AS path dan menganggapnya loop.",
+                en: "Without `as-override`, each site sees its own AS in the path and treats it as a loop.",
+              },
+            },
+            {
+              q: {
+                id: "Policy dirangkai `export [ A B ]`. Policy A menjalankan `reject` untuk sebuah rute. Apa yang terjadi?",
+                en: "Policies are chained as `export [ A B ]`. Policy A runs `reject` on a route. What happens?",
+              },
+              options: [
+                { id: "Rute ditolak dan B tidak diperiksa", en: "The route is rejected and B is not checked" },
+                { id: "Commit gagal karena A dan B bertentangan", en: "The commit fails because A and B conflict" },
+                { id: "Policy default protocol yang memutuskan", en: "The protocol's default policy decides" },
+                { id: "Policy B masih bisa menerima rute itu", en: "Policy B can still accept the route" },
+              ],
+              answer: 0,
+              why: {
+                id: "`accept` dan `reject` menghentikan seluruh rangkaian.",
+                en: "`accept` and `reject` end the whole chain.",
+              },
+            },
+            {
+              q: {
+                id: "Satu term berisi `172.24.0.0/16 orlonger` dan `172.24.8.0/21 exact`. Apakah 172.24.8.0/24 cocok?",
+                en: "One term has `172.24.0.0/16 orlonger` and `172.24.8.0/21 exact`. Does 172.24.8.0/24 match?",
+              },
+              options: [
+                {
+                  id: "Ya, karena 172.24.0.0/16 `orlonger` mencakup semua subnet di bawahnya",
+                  en: "Yes, because 172.24.0.0/16 `orlonger` covers every subnet below it",
+                },
+                {
+                  id: "Ya, karena filter pertama selalu diperiksa lebih dulu",
+                  en: "Yes, because the first filter is always checked first",
+                },
+                {
+                  id: "Tidak, karena satu term hanya boleh punya satu filter",
+                  en: "No, because a term may have only one filter",
+                },
+                {
+                  id: "Tidak, karena /21 dipilih dan tipenya `exact`",
+                  en: "No, because the /21 is chosen and its type is `exact`",
+                },
+              ],
+              answer: 3,
+              why: {
+                id: "Prefix terpanjang dipilih dulu. Setelah itu, hanya tipe filter itu yang diperiksa.",
+                en: "The longest prefix is chosen first. After that, only that filter's type is checked.",
+              },
+            },
+            {
+              q: {
+                id: "Prefix mana yang cocok dengan `172.24.0.0/16 longer`?",
+                en: "Which prefix matches `172.24.0.0/16 longer`?",
+              },
+              options: [
+                { id: "172.25.4.0/22", en: "172.25.4.0/22" },
+                { id: "172.24.4.0/22", en: "172.24.4.0/22" },
+                { id: "172.24.0.0/16", en: "172.24.0.0/16" },
+                { id: "172.0.0.0/8", en: "172.0.0.0/8" },
+              ],
+              answer: 1,
+              why: {
+                id: "`longer` tidak menyertakan prefix itu sendiri. Pakai `orlonger` untuk menyertakannya.",
+                en: "`longer` leaves out the prefix itself. Use `orlonger` to include it.",
+              },
+            },
+            {
+              q: {
+                id: "Rute BGP berstatus hidden, dan protocol next hop-nya tidak ada di `inet.0` maupun `inet.3`. Apa penyebabnya?",
+                en: "A BGP route is hidden, and its protocol next hop is in neither `inet.0` nor `inet.3`. What is the cause?",
+              },
+              options: [
+                { id: "Next hop tidak bisa diselesaikan", en: "The next hop cannot be resolved" },
+                { id: "Hold time kedua sisi berbeda", en: "The hold times on both sides differ" },
+                { id: "AS path-nya mengandung AS sendiri", en: "Its AS path contains your own AS" },
+                { id: "Local preference lebih kecil dari 100", en: "The local preference is below 100" },
+              ],
+              answer: 0,
+              why: {
+                id: "Perbaiki dengan `next-hop self` di router tepi atau iklankan subnet link lewat IGP.",
+                en: "Fix it with `next-hop self` on the edge router, or advertise the link subnet in the IGP.",
+              },
+            },
+            {
+              q: {
+                id: "Bagaimana cara menguji policy terhadap rute yang ada tanpa memasangnya di protocol?",
+                en: "How do you test a policy against existing routes without applying it to a protocol?",
+              },
+              options: [
+                { id: "`commit check policy UJI`", en: "`commit check policy UJI`" },
+                { id: "`show policy UJI statistics`", en: "`show policy UJI statistics`" },
+                { id: "`test policy UJI 172.24.0.0/16`", en: "`test policy UJI 172.24.0.0/16`" },
+                { id: "`request policy UJI simulate`", en: "`request policy UJI simulate`" },
+              ],
+              answer: 2,
+              why: {
+                id: "Policy harus sudah di-commit, tetapi belum perlu dipakai di protocol mana pun.",
+                en: "The policy must be committed, but it does not need to be used by any protocol.",
+              },
+            },
+          ],
+        },
+        {
+          id: "juniper-10",
+          title: { id: "Multicast di Junos: IGMP, PIM, dan MSDP", en: "Multicast on Junos: IGMP, PIM, and MSDP" },
+          summary: {
+            id: "ASM dan SSM, pemeriksaan RPF, IGMP dan snooping, PIM sparse mode, penentuan RP, anycast RP, MSDP, dan policy multicast.",
+            en: "ASM and SSM, the RPF check, IGMP and snooping, PIM sparse mode, RP selection, anycast RP, MSDP, and multicast policies.",
+          },
+          sections: [
+            {
+              title: { id: "Dasar dan RPF", en: "Basics and RPF" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Teori multicast ada di CCNP Chapter 4. **ASM (Any-Source Multicast)** memakai pohon bersama `(*,G)` lewat **RP**. **SSM (Source-Specific Multicast)** langsung membangun `(S,G)` ke sumber yang diminta penerima, sehingga tidak butuh RP.",
+                    en: "Multicast theory is in CCNP Chapter 4. **ASM (Any-Source Multicast)** uses a shared `(*,G)` tree through an **RP**. **SSM (Source-Specific Multicast)** builds `(S,G)` straight to the source the receiver asks for, so it needs no RP.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "ASM dan SSM", en: "ASM and SSM" },
+                  head: [
+                    { id: "Aspek", en: "Aspect" },
+                    { id: "ASM", en: "ASM" },
+                    { id: "SSM", en: "SSM" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Penerima meminta", en: "Receiver asks for" },
+                      { id: "Grup", en: "A group" },
+                      { id: "Sumber dan grup", en: "A source and a group" },
+                    ],
+                    [
+                      { id: "RP", en: "RP" },
+                      { id: "Dibutuhkan", en: "Needed" },
+                      { id: "Tidak", en: "Not needed" },
+                    ],
+                    [
+                      { id: "IGMP", en: "IGMP" },
+                      { id: "v2 atau v3", en: "v2 or v3" },
+                      { id: "v3, atau v2 dengan SSM map", en: "v3, or v2 with an SSM map" },
+                    ],
+                    [
+                      { id: "Range default", en: "Default range" },
+                      { id: "224.0.0.0/4, selain SSM", en: "224.0.0.0/4 except SSM" },
+                      { id: "232.0.0.0/8", en: "232.0.0.0/8" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**RPF** memastikan paket multicast datang dari interface menuju sumbernya. Jika tidak, paket dibuang. Junos memakai `inet.0` secara default. Tabel `inet.2` dipakai jika trafik multicast harus lewat jalur yang berbeda dari unicast.",
+                    en: "**RPF** makes sure a multicast packet arrives on the interface that leads to its source. If not, the packet is dropped. Junos uses `inet.0` by default. The `inet.2` table is for multicast that must take a different path from unicast.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Tabel inet.2 untuk RPF", en: "Using inet.2 for RPF" },
+                  code: [
+                    "admin@R1# set routing-options rib-groups RPF-MC import-rib inet.2",
+                    "admin@R1# set routing-options rib inet.2 static route 172.27.10.0/24 next-hop 10.10.12.2",
+                    "admin@R1# set protocols pim rib-group inet RPF-MC",
+                  ].join('\n'),
+                },
+              ],
+            },
+            {
+              title: { id: "IGMP dan IGMP snooping", en: "IGMP and IGMP snooping" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**IGMP** aktif otomatis di setiap interface IPv4 yang menjalankan PIM. Junos memakai IGMPv2 secara default.",
+                    en: "**IGMP** turns on automatically on every IPv4 interface that runs PIM. Junos uses IGMPv2 by default.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Timer default IGMP di Junos", en: "Default IGMP timers on Junos" },
+                  head: [
+                    { id: "Pengaturan", en: "Setting" },
+                    { id: "Nilai", en: "Value" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Versi", en: "Version" },
+                      { id: "2", en: "2" },
+                    ],
+                    [
+                      { id: "Query interval", en: "Query interval" },
+                      { id: "125 detik", en: "125 seconds" },
+                    ],
+                    [
+                      { id: "Query response interval", en: "Query response interval" },
+                      { id: "10 detik", en: "10 seconds" },
+                    ],
+                    [
+                      { id: "Last-member query interval", en: "Last-member query interval" },
+                      { id: "1 detik", en: "1 second" },
+                    ],
+                    [
+                      { id: "Robustness", en: "Robustness" },
+                      { id: "2", en: "2" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "IGMPv3, grup statis, dan snooping", en: "IGMPv3, a static group, and snooping" },
+                  code: [
+                    "admin@R4# set protocols igmp interface ge-0/0/2.0 version 3",
+                    "admin@R4# set protocols igmp interface ge-0/0/2.0 immediate-leave",
+                    "admin@R4# set protocols igmp interface ge-0/0/3.0 static group 239.10.10.10",
+                    "admin@SW1# set protocols igmp-snooping vlan VIDEO",
+                    "admin@SW1# set protocols igmp-snooping vlan VIDEO interface ge-0/0/0.0 multicast-router-interface",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "**IGMP snooping** membuat switch hanya mengirim grup ke port yang memintanya. Tanpa snooping, multicast disebar ke seluruh VLAN.",
+                      en: "**IGMP snooping** makes a switch send a group only to ports that asked for it. Without it, multicast floods the whole VLAN.",
+                    },
+                    {
+                      id: "Snooping butuh **querier**. Jika tidak ada router multicast di VLAN, switch bisa menjadi querier dengan `l2-querier source-address`.",
+                      en: "Snooping needs a **querier**. If the VLAN has no multicast router, the switch can act as one with `l2-querier source-address`.",
+                    },
+                    {
+                      id: "`immediate-leave` langsung menghentikan grup saat ada pesan leave. Di IGMPv2, pakai hanya jika satu port berisi satu penerima.",
+                      en: "`immediate-leave` stops a group as soon as a leave arrives. With IGMPv2, use it only when a port has a single receiver.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "PIM sparse mode dan RP", en: "PIM sparse mode and the RP" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "PIM memakai tabel routing unicast yang sudah ada. Pada sparse mode, router terakhir mengirim **join** menuju RP, dan router pertama mengirim **register** dari sumber ke RP. Setelah paket pertama tiba, router terakhir pindah ke jalur terpendek (**SPT**) secara default.",
+                    en: "PIM relies on the existing unicast routing table. In sparse mode, the last-hop router sends a **join** toward the RP, and the first-hop router sends **register** messages from the source to the RP. Once the first packet arrives, the last-hop router moves to the shortest path (**SPT**) by default.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Cara router mengetahui RP", en: "How routers learn the RP" },
+                  head: [
+                    { id: "Cara", en: "Method" },
+                    { id: "Sifat", en: "Notes" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Static", en: "Static" },
+                      { id: "Sederhana, ditulis di setiap router", en: "Simple, written on every router" },
+                    ],
+                    [
+                      { id: "BSR (bootstrap)", en: "BSR (bootstrap)" },
+                      { id: "Standar terbuka, dibawa pesan PIMv2", en: "Open standard, carried in PIMv2 messages" },
+                    ],
+                    [
+                      { id: "Auto-RP", en: "Auto-RP" },
+                      {
+                        id: "Buatan Cisco, butuh grup dense 224.0.1.39 dan .40",
+                        en: "From Cisco, needs dense groups 224.0.1.39 and .40",
+                      },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "RP lokal, RP statis, dan DR", en: "A local RP, a static RP, and the DR" },
+                  code: [
+                    "admin@RP1# set protocols pim rp local address 10.255.10.100",
+                    "admin@R1# set protocols pim rp static address 10.255.10.100",
+                    "admin@R1# set protocols pim interface all mode sparse",
+                    "admin@R1# set protocols pim interface fxp0.0 disable",
+                    "admin@R1# set protocols pim interface ge-0/0/2.0 priority 200",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "**DR** adalah router yang mengirim join atau register untuk satu LAN. Prioritas default 1, dan yang terbesar menang. Jika sama, alamat IP terbesar menang.",
+                      en: "The **DR** sends joins or registers for a LAN. The default priority is 1, and the highest wins. On a tie, the highest IP address wins.",
+                    },
+                    {
+                      id: "Pesan hello dikirim setiap 30 detik, dengan hold time 105 detik.",
+                      en: "Hellos go out every 30 seconds, with a 105-second hold time.",
+                    },
+                    {
+                      id: "Di router MX, DR pertama dan RP butuh **tunnel services** untuk membungkus dan membuka pesan register: `set chassis fpc 0 pic 0 tunnel-services bandwidth 1g`.",
+                      en: "On MX routers, the first-hop DR and the RP need **tunnel services** to wrap and unwrap register messages: `set chassis fpc 0 pic 0 tunnel-services bandwidth 1g`.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Anycast RP, MSDP, dan policy", en: "Anycast RP, MSDP, and policies" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Anycast RP** memakai satu alamat RP di dua router atau lebih. Setiap router memakai RP terdekat menurut IGP. Para RP harus saling memberi tahu sumber yang aktif, dengan **MSDP** atau dengan fitur `anycast-pim`.",
+                    en: "**Anycast RP** uses one RP address on two or more routers. Each router uses the nearest RP by IGP metric. The RPs must tell each other about active sources, with **MSDP** or with the `anycast-pim` feature.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Pilihan 1: MSDP", en: "Option 1: MSDP" },
+                  code: [
+                    "admin@RP1# set interfaces lo0 unit 0 family inet address 10.255.10.2/32 primary",
+                    "admin@RP1# set interfaces lo0 unit 0 family inet address 10.255.10.100/32",
+                    "admin@RP1# set protocols pim rp local address 10.255.10.100",
+                    "admin@RP1# set protocols msdp local-address 10.255.10.2",
+                    "admin@RP1# set protocols msdp peer 10.255.10.3",
+                  ].join('\n'),
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Pilihan 2: anycast PIM tanpa MSDP", en: "Option 2: anycast PIM without MSDP" },
+                  code: [
+                    "admin@RP1# set protocols pim rp local family inet address 10.255.10.100",
+                    "admin@RP1# set protocols pim rp local family inet anycast-pim local-address 10.255.10.2",
+                    "admin@RP1# set protocols pim rp local family inet anycast-pim rp-set address 10.255.10.3",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Tandai alamat unik di `lo0` dengan `primary`, agar router ID dan sesi BGP tidak memakai alamat anycast.",
+                      en: "Mark the unique `lo0` address as `primary`, so the router ID and BGP sessions do not use the anycast address.",
+                    },
+                    {
+                      id: "MSDP berjalan di TCP 639. Pesan **Source-Active (SA)** harus lolos pemeriksaan peer-RPF. Anggota **mesh group** tidak meneruskan SA ke sesama anggota.",
+                      en: "MSDP runs over TCP 639. **Source-Active (SA)** messages must pass a peer-RPF check. **Mesh group** members do not forward SAs to each other.",
+                    },
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Menyaring join dan register", en: "Filtering joins and registers" },
+                  code: [
+                    "admin@RP1# set policy-options policy-statement SUMBER-SAH term 1 from route-filter 239.10.0.0/16 orlonger",
+                    "admin@RP1# set policy-options policy-statement SUMBER-SAH term 1 from source-address-filter 172.27.10.0/24 orlonger",
+                    "admin@RP1# set policy-options policy-statement SUMBER-SAH term 1 then accept",
+                    "admin@RP1# set policy-options policy-statement SUMBER-SAH term 2 then reject",
+                    "admin@RP1# set protocols pim rp rp-register-policy SUMBER-SAH",
+                    "admin@R4# set routing-options multicast scope LOKAL prefix 239.255.0.0/16",
+                    "admin@R4# set routing-options multicast scope LOKAL interface ge-0/0/1.0",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Di policy multicast, `route-filter` berarti alamat **grup** dan `source-address-filter` berarti alamat **sumber**. **Scope** menahan grup tertentu agar tidak melewati sebuah interface.",
+                    en: "In multicast policies, `route-filter` means the **group** address and `source-address-filter` means the **source** address. A **scope** stops certain groups from crossing an interface.",
+                  },
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show pim neighbors",
+              note: { id: "Tetangga PIM, versi, dan umur hubungannya.", en: "PIM neighbors, their version, and uptime." },
+            },
+            {
+              cmd: "show pim join extensive",
+              note: {
+                id: "Status `(*,G)` dan `(S,G)` beserta interface hulu dan hilir.",
+                en: "`(*,G)` and `(S,G)` state with upstream and downstream interfaces.",
+              },
+            },
+            {
+              cmd: "show pim rps extensive",
+              note: {
+                id: "RP yang dikenal, asalnya, dan grup yang aktif.",
+                en: "Known RPs, how they were learned, and active groups.",
+              },
+            },
+            {
+              cmd: "show multicast rpf 172.27.10.10",
+              note: { id: "Interface dan tetangga RPF menuju sumber.", en: "The RPF interface and neighbor toward the source." },
+            },
+            {
+              cmd: "show multicast route extensive",
+              note: { id: "Grup yang diteruskan dan laju trafiknya.", en: "Forwarded groups and their traffic rate." },
+            },
+            {
+              cmd: "show igmp group",
+              note: { id: "Grup yang diminta penerima per interface.", en: "Groups requested by receivers, per interface." },
+            },
+            {
+              cmd: "show msdp source-active",
+              note: { id: "Sumber yang dipelajari dari RP lain.", en: "Sources learned from other RPs." },
+            },
+          ],
+          takeaways: [
+            {
+              id: "SSM tidak butuh RP, tetapi penerima harus menyebut sumbernya.",
+              en: "SSM needs no RP, but the receiver must name the source.",
+            },
+            {
+              id: "RPF gagal berarti paket multicast dibuang.",
+              en: "A failed RPF check means the multicast packet is dropped.",
+            },
+            {
+              id: "PIM di interface otomatis mengaktifkan IGMPv2.",
+              en: "PIM on an interface turns on IGMPv2 automatically.",
+            },
+            {
+              id: "Anycast RP butuh MSDP atau `anycast-pim` agar sumber dikenal semua RP.",
+              en: "Anycast RP needs MSDP or `anycast-pim` so every RP knows the sources.",
+            },
+            {
+              id: "Snooping tanpa querier membuat penerima kehilangan trafik.",
+              en: "Snooping without a querier makes receivers lose traffic.",
+            },
+          ],
+          lab: {
+            title: { id: "PIM sparse mode dengan anycast RP dan MSDP", en: "PIM sparse mode with anycast RP and MSDP" },
+            goal: {
+              id: "SRC mengirim multicast ke 239.10.10.10. RP1 dan RP2 memakai alamat RP yang sama, 10.255.10.100, dan bertukar informasi sumber lewat MSDP. RCV bergabung lewat R4. Di router MX, tambahkan tunnel services di R1, RP1, dan RP2.",
+              en: "SRC sends multicast to 239.10.10.10. RP1 and RP2 share the RP address 10.255.10.100 and exchange source information over MSDP. RCV joins through R4. On MX routers, add tunnel services on R1, RP1, and RP2.",
+            },
+            topology: {
+              height: 480,
+              nodes: [
+                {
+                  name: "SRC",
+                  type: "server",
+                  x: 90,
+                  y: 85,
+                  notes: ["172.27.10.10/24"],
+                },
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 90,
+                  y: 300,
+                  notes: ["Lo0: 10.255.10.1"],
+                },
+                {
+                  name: "RP1",
+                  type: "router",
+                  x: 400,
+                  y: 85,
+                  notes: ["Lo0: 10.255.10.2", "RP: 10.255.10.100"],
+                },
+                {
+                  name: "RP2",
+                  type: "router",
+                  x: 400,
+                  y: 390,
+                  notes: ["Lo0: 10.255.10.3", "RP: 10.255.10.100"],
+                },
+                {
+                  name: "R4",
+                  type: "router",
+                  x: 710,
+                  y: 300,
+                  notes: ["Lo0: 10.255.10.4"],
+                },
+                {
+                  name: "RCV",
+                  type: "pc",
+                  x: 710,
+                  y: 85,
+                  notes: ["172.27.40.10/24"],
+                },
+              ],
+              links: [
+                {
+                  a: "SRC",
+                  b: "R1",
+                  bPort: "ge-0/0/2",
+                  net: "172.27.10.0/24",
+                },
+                {
+                  a: "R1",
+                  b: "RP1",
+                  aPort: "ge-0/0/0",
+                  bPort: "ge-0/0/0",
+                  net: "10.10.12.0/30",
+                },
+                {
+                  a: "R1",
+                  b: "RP2",
+                  aPort: "ge-0/0/1",
+                  bPort: "ge-0/0/0",
+                  net: "10.10.13.0/30",
+                },
+                {
+                  a: "RP1",
+                  b: "RP2",
+                  aPort: "ge-0/0/2",
+                  bPort: "ge-0/0/2",
+                  net: "10.10.23.0/30",
+                },
+                {
+                  a: "RP1",
+                  b: "R4",
+                  aPort: "ge-0/0/1",
+                  bPort: "ge-0/0/0",
+                  net: "10.10.24.0/30",
+                },
+                {
+                  a: "RP2",
+                  b: "R4",
+                  aPort: "ge-0/0/1",
+                  bPort: "ge-0/0/1",
+                  net: "10.10.34.0/30",
+                },
+                {
+                  a: "R4",
+                  b: "RCV",
+                  aPort: "ge-0/0/2",
+                  net: "172.27.40.0/24",
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "RP1",
+                code: [
+                  "set system host-name RP1",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.10.2/32 primary",
+                  "set interfaces lo0 unit 0 family inet address 10.255.10.100/32",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.10.12.2/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.10.24.1/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 10.10.23.1/30",
+                  "#",
+                  "set routing-options router-id 10.255.10.2",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 interface-type p2p",
+                  "#",
+                  "set protocols pim interface lo0.0 mode sparse",
+                  "set protocols pim interface ge-0/0/0.0 mode sparse",
+                  "set protocols pim interface ge-0/0/1.0 mode sparse",
+                  "set protocols pim interface ge-0/0/2.0 mode sparse",
+                  "set protocols pim rp local address 10.255.10.100",
+                  "#",
+                  "set protocols msdp local-address 10.255.10.2",
+                  "set protocols msdp peer 10.255.10.3",
+                ].join('\n'),
+              },
+              {
+                device: "RP2",
+                code: [
+                  "set system host-name RP2",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.10.3/32 primary",
+                  "set interfaces lo0 unit 0 family inet address 10.255.10.100/32",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.10.13.2/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.10.34.1/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 10.10.23.2/30",
+                  "#",
+                  "set routing-options router-id 10.255.10.3",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 interface-type p2p",
+                  "#",
+                  "set protocols pim interface lo0.0 mode sparse",
+                  "set protocols pim interface ge-0/0/0.0 mode sparse",
+                  "set protocols pim interface ge-0/0/1.0 mode sparse",
+                  "set protocols pim interface ge-0/0/2.0 mode sparse",
+                  "set protocols pim rp local address 10.255.10.100",
+                  "#",
+                  "set protocols msdp local-address 10.255.10.3",
+                  "set protocols msdp peer 10.255.10.2",
+                ].join('\n'),
+              },
+              {
+                device: "R1",
+                code: [
+                  "set system host-name R1",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.10.1/32",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.10.12.1/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.10.13.1/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 172.27.10.1/24",
+                  "#",
+                  "set routing-options router-id 10.255.10.1",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 passive",
+                  "#",
+                  "set protocols pim interface lo0.0 mode sparse",
+                  "set protocols pim interface ge-0/0/0.0 mode sparse",
+                  "set protocols pim interface ge-0/0/1.0 mode sparse",
+                  "set protocols pim interface ge-0/0/2.0 mode sparse",
+                  "set protocols pim rp static address 10.255.10.100",
+                ].join('\n'),
+              },
+              {
+                device: "R4",
+                code: [
+                  "set system host-name R4",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.10.4/32",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.10.24.2/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 10.10.34.2/30",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 172.27.40.1/24",
+                  "#",
+                  "set routing-options router-id 10.255.10.4",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 passive",
+                  "#",
+                  "set protocols pim interface lo0.0 mode sparse",
+                  "set protocols pim interface ge-0/0/0.0 mode sparse",
+                  "set protocols pim interface ge-0/0/1.0 mode sparse",
+                  "set protocols pim interface ge-0/0/2.0 mode sparse",
+                  "set protocols pim rp static address 10.255.10.100",
+                  "#",
+                  "set protocols igmp interface ge-0/0/2.0 static group 239.10.10.10",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show pim neighbors` di R1 menampilkan RP1 dan RP2.",
+                en: "`show pim neighbors` on R1 shows RP1 and RP2.",
+              },
+              {
+                id: "`show pim rps` di R1 dan R4 menampilkan 10.255.10.100 sebagai RP statis.",
+                en: "`show pim rps` on R1 and R4 shows 10.255.10.100 as a static RP.",
+              },
+              {
+                id: "Kirim trafik dari SRC. `show msdp source-active` di RP yang tidak menerima register menampilkan sumber 172.27.10.10.",
+                en: "Send traffic from SRC. `show msdp source-active` on the RP that did not get the register shows source 172.27.10.10.",
+              },
+              {
+                id: "`show pim join extensive` di R4 menampilkan `(*,G)` ke RP dan `(S,G)` ke R1 setelah perpindahan ke SPT.",
+                en: "`show pim join extensive` on R4 shows `(*,G)` toward the RP and `(S,G)` toward R1 after the SPT switchover.",
+              },
+              {
+                id: "Matikan `lo0` address 10.255.10.100 di RP1 dengan `deactivate`. R1 dan R4 pindah ke RP2, dan trafik pulih.",
+                en: "Turn off the `lo0` address 10.255.10.100 on RP1 with `deactivate`. R1 and R4 move to RP2 and traffic recovers.",
+              },
+              {
+                id: "Hapus grup statis di R4 dan pakai penerima IGMP sungguhan, lalu cek `show igmp group`.",
+                en: "Remove the static group on R4, use a real IGMP receiver, and check `show igmp group`.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: { id: "Model multicast mana yang tidak membutuhkan RP?", en: "Which multicast model needs no RP?" },
+              options: [
+                { id: "SSM", en: "SSM" },
+                { id: "ASM dengan Auto-RP", en: "ASM with Auto-RP" },
+                { id: "ASM dengan anycast RP", en: "ASM with anycast RP" },
+                { id: "ASM dengan BSR", en: "ASM with BSR" },
+              ],
+              answer: 0,
+              why: {
+                id: "Penerima SSM menyebut sumbernya, sehingga router langsung membangun `(S,G)`.",
+                en: "SSM receivers name the source, so routers build `(S,G)` directly.",
+              },
+            },
+            {
+              q: { id: "Range default SSM untuk IPv4 adalah?", en: "What is the default IPv4 SSM range?" },
+              options: [
+                { id: "233.0.0.0/8", en: "233.0.0.0/8" },
+                { id: "239.0.0.0/8", en: "239.0.0.0/8" },
+                { id: "224.0.0.0/24", en: "224.0.0.0/24" },
+                { id: "232.0.0.0/8", en: "232.0.0.0/8" },
+              ],
+              answer: 3,
+              why: {
+                id: "239.0.0.0/8 dipakai untuk alamat privat (administratively scoped), dan 224.0.0.0/24 untuk link lokal.",
+                en: "239.0.0.0/8 is for private (administratively scoped) use, and 224.0.0.0/24 is link-local.",
+              },
+            },
+            {
+              q: {
+                id: "Paket multicast tiba di interface yang bukan arah menuju sumbernya. Apa yang dilakukan router?",
+                en: "A multicast packet arrives on an interface that does not lead to its source. What does the router do?",
+              },
+              options: [
+                { id: "Meneruskannya ke RP untuk diperiksa", en: "Forwards it to the RP for checking" },
+                { id: "Membuangnya karena RPF gagal", en: "Drops it because RPF fails" },
+                { id: "Mengirim pesan prune ke sumbernya", en: "Sends a prune message to the source" },
+                { id: "Menyebarkannya ke semua interface PIM", en: "Floods it on all PIM interfaces" },
+              ],
+              answer: 1,
+              why: { id: "RPF mencegah loop dan duplikasi.", en: "RPF prevents loops and duplicates." },
+            },
+            {
+              q: {
+                id: "Tabel mana yang biasa dipakai jika RPF harus berbeda dari jalur unicast?",
+                en: "Which table is usually used when RPF must differ from the unicast path?",
+              },
+              options: [
+                { id: "`inet.3`", en: "`inet.3`" },
+                { id: "`inet.1`", en: "`inet.1`" },
+                { id: "`inet.2`", en: "`inet.2`" },
+                { id: "`inet6.1`", en: "`inet6.1`" },
+              ],
+              answer: 2,
+              why: {
+                id: "`inet.1` adalah cache multicast, dan `inet.3` untuk jalur MPLS.",
+                en: "`inet.1` is the multicast cache, and `inet.3` holds MPLS paths.",
+              },
+            },
+            {
+              q: {
+                id: "Versi IGMP apa yang dipakai Junos secara default?",
+                en: "Which IGMP version does Junos use by default?",
+              },
+              options: [
+                { id: "Mengikuti versi penerima pertama", en: "It follows the first receiver's version" },
+                { id: "3", en: "3" },
+                { id: "1", en: "1" },
+                { id: "2", en: "2" },
+              ],
+              answer: 3,
+              why: { id: "Ubah ke versi 3 untuk SSM tanpa SSM map.", en: "Change it to version 3 for SSM without an SSM map." },
+            },
+            {
+              q: {
+                id: "IGMP belum dikonfigurasi, tetapi sudah aktif di sebuah interface. Mengapa?",
+                en: "IGMP is not configured but is active on an interface. Why?",
+              },
+              options: [
+                { id: "Switch di seberangnya menjalankan snooping", en: "The switch on the far side runs snooping" },
+                { id: "OSPF memakai grup multicast 224.0.0.5", en: "OSPF uses multicast group 224.0.0.5" },
+                { id: "PIM berjalan di interface itu", en: "PIM runs on that interface" },
+                { id: "Interface itu adalah interface loopback", en: "That interface is the loopback" },
+              ],
+              answer: 2,
+              why: {
+                id: "Junos menyalakan IGMP di semua interface IPv4 yang menjalankan PIM.",
+                en: "Junos turns on IGMP on every IPv4 interface that runs PIM.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa IGMP query interval default di Junos?",
+                en: "What is the default IGMP query interval on Junos?",
+              },
+              options: [
+                { id: "125 detik", en: "125 seconds" },
+                { id: "10 detik", en: "10 seconds" },
+                { id: "30 detik", en: "30 seconds" },
+                { id: "260 detik", en: "260 seconds" },
+              ],
+              answer: 0,
+              why: {
+                id: "Angka 10 detik adalah query response interval, dan 30 detik adalah hello PIM.",
+                en: "Ten seconds is the query response interval, and 30 seconds is the PIM hello.",
+              },
+            },
+            {
+              q: {
+                id: "VLAN dengan snooping tidak punya router multicast. Penerima kehilangan trafik setelah beberapa menit. Apa solusinya?",
+                en: "A snooping VLAN has no multicast router, and receivers lose traffic after a few minutes. What fixes this?",
+              },
+              options: [
+                { id: "Aktifkan MSDP di switch tersebut", en: "Turn on MSDP on that switch" },
+                { id: "Ganti semua grup ke range 232.0.0.0/8", en: "Move all groups to the 232.0.0.0/8 range" },
+                { id: "Konfigurasikan `l2-querier` di switch", en: "Configure `l2-querier` on the switch" },
+                { id: "Naikkan DR priority semua switch menjadi 255", en: "Raise the DR priority of all switches to 255" },
+              ],
+              answer: 2,
+              why: {
+                id: "Tanpa query, host tidak memperbarui laporannya dan keanggotaan habis masa berlakunya.",
+                en: "Without queries, hosts do not refresh their reports and memberships expire.",
+              },
+            },
+            {
+              q: {
+                id: "Apa risiko `immediate-leave` pada IGMPv2 di port dengan dua penerima?",
+                en: "What is the risk of `immediate-leave` with IGMPv2 on a port with two receivers?",
+              },
+              options: [
+                { id: "Port masuk status err-disabled", en: "The port goes into an error state" },
+                { id: "Kedua penerima menerima paket ganda", en: "Both receivers get duplicate packets" },
+                { id: "Querier berpindah ke switch lain", en: "The querier moves to another switch" },
+                { id: "Penerima lain ikut kehilangan grup", en: "The other receiver loses the group too" },
+              ],
+              answer: 3,
+              why: {
+                id: "Router tidak bertanya dulu apakah masih ada penerima lain.",
+                en: "The router does not first ask whether other receivers remain.",
+              },
+            },
+            {
+              q: {
+                id: "Pesan apa yang dikirim router pertama ke RP saat sumber mulai mengirim?",
+                en: "What does the first-hop router send to the RP when a source starts?",
+              },
+              options: [
+                { id: "IGMP report", en: "IGMP report" },
+                { id: "MSDP keepalive", en: "MSDP keepalive" },
+                { id: "PIM register", en: "PIM register" },
+                { id: "PIM prune", en: "PIM prune" },
+              ],
+              answer: 2,
+              why: {
+                id: "Paket dibungkus unicast ke RP sampai RP mengirim register-stop.",
+                en: "Packets are wrapped in unicast to the RP until it sends a register-stop.",
+              },
+            },
+            {
+              q: {
+                id: "Kapan router terakhir di Junos pindah dari pohon bersama ke SPT secara default?",
+                en: "When does the Junos last-hop router move from the shared tree to the SPT by default?",
+              },
+              options: [
+                { id: "Tidak pernah, kecuali dikonfigurasi", en: "Never, unless configured" },
+                { id: "Setelah paket pertama tiba", en: "After the first packet arrives" },
+                { id: "Setelah trafik melewati 1 Mbps", en: "Once traffic exceeds 1 Mbps" },
+                { id: "Setelah 125 detik tanpa query", en: "After 125 seconds without a query" },
+              ],
+              answer: 1,
+              why: {
+                id: "Pakai `spt-threshold infinity` dengan policy untuk tetap di pohon bersama.",
+                en: "Use `spt-threshold infinity` with a policy to stay on the shared tree.",
+              },
+            },
+            {
+              q: {
+                id: "Siapa yang menjadi PIM DR jika semua prioritas masih default?",
+                en: "Who becomes the PIM DR when all priorities are still the default?",
+              },
+              options: [
+                { id: "Router yang paling lama menyala", en: "The router with the longest uptime" },
+                { id: "Router dengan alamat IP terbesar", en: "The router with the highest IP address" },
+                { id: "Router dengan alamat IP terkecil", en: "The router with the lowest IP address" },
+                { id: "Router yang paling dekat dengan RP", en: "The router nearest the RP" },
+              ],
+              answer: 1,
+              why: {
+                id: "Semua prioritas bernilai 1, jadi alamat IP menjadi penentu.",
+                en: "All priorities are 1, so the IP address decides.",
+              },
+            },
+            {
+              q: {
+                id: "DR di router MX tidak bisa mengirim register, padahal PIM sudah benar. Apa yang mungkin kurang?",
+                en: "The DR on an MX router cannot send registers, although PIM is correct. What may be missing?",
+              },
+              options: [
+                { id: "`accept-data`", en: "`accept-data`" },
+                { id: "`family iso`", en: "`family iso`" },
+                { id: "`tunnel-services`", en: "`tunnel-services`" },
+                { id: "`per-unit-scheduler`", en: "`per-unit-scheduler`" },
+              ],
+              answer: 2,
+              why: {
+                id: "Pembungkusan register memakai interface tunnel (`pe`), dan RP membukanya lewat `pd`.",
+                en: "Register encapsulation uses a tunnel interface (`pe`), and the RP unwraps it through `pd`.",
+              },
+            },
+            {
+              q: {
+                id: "Cara penentuan RP mana yang merupakan standar terbuka dan otomatis?",
+                en: "Which RP discovery method is both automatic and an open standard?",
+              },
+              options: [
+                { id: "BSR", en: "BSR" },
+                { id: "SSM map", en: "SSM map" },
+                { id: "Auto-RP", en: "Auto-RP" },
+                { id: "Static RP", en: "Static RP" },
+              ],
+              answer: 0,
+              why: {
+                id: "Auto-RP dibuat oleh Cisco, dan static RP ditulis manual.",
+                en: "Auto-RP comes from Cisco, and static RPs are written by hand.",
+              },
+            },
+            {
+              q: {
+                id: "Dua RP memakai alamat anycast tanpa MSDP dan tanpa `anycast-pim`. Apa gejalanya?",
+                en: "Two RPs share an anycast address without MSDP or `anycast-pim`. What is the symptom?",
+              },
+              options: [
+                { id: "Semua adjacency PIM di jaringan putus", en: "All PIM adjacencies in the network drop" },
+                { id: "Sebagian penerima tidak menerima trafik", en: "Some receivers get no traffic" },
+                { id: "Semua grup berubah menjadi SSM", en: "All groups turn into SSM" },
+                { id: "Kedua RP menolak commit konfigurasinya", en: "Both RPs refuse to commit" },
+              ],
+              answer: 1,
+              why: {
+                id: "Sumber yang terdaftar di satu RP tidak dikenal oleh RP lain.",
+                en: "A source registered at one RP is unknown to the other.",
+              },
+            },
+            {
+              q: {
+                id: "Mengapa alamat unik di `lo0` ditandai `primary` pada anycast RP?",
+                en: "Why is the unique `lo0` address marked `primary` with anycast RP?",
+              },
+              options: [
+                {
+                  id: "Agar router itu selalu menjadi RP utama untuk semua grup",
+                  en: "So that router is always the main RP for all groups",
+                },
+                { id: "Agar MSDP memakai enkripsi pada setiap sesi", en: "So MSDP encrypts every session" },
+                {
+                  id: "Agar alamat anycast tidak diiklankan di IGP",
+                  en: "So the anycast address is not advertised in the IGP",
+                },
+                {
+                  id: "Agar router ID tidak memakai alamat anycast",
+                  en: "So the router ID does not use the anycast address",
+                },
+              ],
+              answer: 3,
+              why: { id: "Router ID ganda merusak OSPF dan BGP.", en: "Duplicate router IDs break OSPF and BGP." },
+            },
+            {
+              q: { id: "Alamat apa yang dipakai sebagai peer MSDP?", en: "Which address do you use as the MSDP peer?" },
+              options: [
+                { id: "Alamat unik RP lain", en: "The other RP's unique address" },
+                { id: "Alamat grup 224.0.1.39", en: "The group address 224.0.1.39" },
+                { id: "Alamat anycast yang dipakai bersama", en: "The shared anycast address" },
+                { id: "Alamat sumber multicast", en: "The multicast source address" },
+              ],
+              answer: 0,
+              why: {
+                id: "Alamat anycast ada di kedua router, sehingga sesi tidak akan terbentuk ke sana.",
+                en: "The anycast address exists on both routers, so a session to it would never form.",
+              },
+            },
+            {
+              q: {
+                id: "Apa yang dilakukan anggota MSDP mesh group saat menerima SA dari sesama anggota?",
+                en: "What does an MSDP mesh group member do with an SA from another member?",
+              },
+              options: [
+                { id: "Mengubahnya menjadi pesan IGMP", en: "Turns it into an IGMP message" },
+                { id: "Mengirimnya kembali ke pengirimnya", en: "Sends it back to the sender" },
+                { id: "Menolaknya karena peer-RPF gagal", en: "Rejects it because peer-RPF fails" },
+                { id: "Tidak meneruskannya ke anggota lain", en: "Does not forward it to other members" },
+              ],
+              answer: 3,
+              why: {
+                id: "Semua anggota terhubung full mesh, jadi setiap anggota sudah menerimanya langsung.",
+                en: "Members form a full mesh, so each one already received it directly.",
+              },
+            },
+            {
+              q: {
+                id: "Di policy register RP, apa arti `route-filter 239.10.0.0/16 orlonger`?",
+                en: "In an RP register policy, what does `route-filter 239.10.0.0/16 orlonger` match?",
+              },
+              options: [
+                { id: "Alamat unicast RP", en: "The RP's unicast address" },
+                { id: "Alamat grup", en: "The group address" },
+                { id: "Alamat IP penerima", en: "The receiver's IP address" },
+                { id: "Alamat sumber multicast", en: "The multicast source address" },
+              ],
+              answer: 1,
+              why: {
+                id: "Alamat sumber dicocokkan dengan `source-address-filter`.",
+                en: "Source addresses are matched with `source-address-filter`.",
+              },
+            },
+            {
+              q: {
+                id: "Perintah mana yang menampilkan interface hulu dan hilir untuk `(S,G)`?",
+                en: "Which command shows the upstream and downstream interfaces for `(S,G)`?",
+              },
+              options: [
+                { id: "`show pim join extensive`", en: "`show pim join extensive`" },
+                { id: "`show igmp statistics`", en: "`show igmp statistics`" },
+                { id: "`show pim neighbors detail`", en: "`show pim neighbors detail`" },
+                { id: "`show msdp brief`", en: "`show msdp brief`" },
+              ],
+              answer: 0,
+              why: {
+                id: "Bandingkan interface hulunya dengan `show multicast rpf`.",
+                en: "Compare its upstream interface with `show multicast rpf`.",
+              },
+            },
+          ],
+        },
+        {
+          id: "juniper-11",
+          title: { id: "Switching lanjutan, 802.1X, dan IP telephony", en: "Advanced switching, 802.1X, and IP telephony" },
+          summary: {
+            id: "VLAN berbasis filter, private VLAN, Q-in-Q, MVRP, MSTP dan VSTP, kontrol akses dengan 802.1X, MAC RADIUS, dan captive portal, serta PoE, LLDP-MED, dan voice VLAN.",
+            en: "Filter-based VLANs, private VLANs, Q-in-Q, MVRP, MSTP and VSTP, access control with 802.1X, MAC RADIUS, and captive portals, plus PoE, LLDP-MED, and voice VLANs.",
+          },
+          sections: [
+            {
+              title: { id: "VLAN lanjutan", en: "Advanced VLANs" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Chapter ini melanjutkan Chapter 4 dan memakai sintaks **ELS**. **Private VLAN (PVLAN)** memisahkan port di dalam satu subnet. **Q-in-Q** membungkus VLAN pelanggan di dalam satu VLAN penyedia.",
+                    en: "This chapter continues Chapter 4 and uses **ELS** syntax. A **private VLAN (PVLAN)** separates ports inside one subnet. **Q-in-Q** wraps customer VLANs inside one provider VLAN.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Port di private VLAN", en: "Ports in a private VLAN" },
+                  head: [
+                    { id: "Port", en: "Port" },
+                    { id: "Bisa berkomunikasi dengan", en: "Can talk to" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Promiscuous", en: "Promiscuous" },
+                      { id: "Semua port di PVLAN", en: "All ports in the PVLAN" },
+                    ],
+                    [
+                      { id: "Community", en: "Community" },
+                      { id: "Community yang sama dan promiscuous", en: "The same community and promiscuous ports" },
+                    ],
+                    [
+                      { id: "Isolated", en: "Isolated" },
+                      { id: "Promiscuous saja", en: "Promiscuous ports only" },
+                    ],
+                    [
+                      { id: "Inter-switch link", en: "Inter-switch link" },
+                      { id: "Membawa semua VLAN PVLAN antar switch", en: "Carries every PVLAN VLAN between switches" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Private VLAN", en: "A private VLAN" },
+                  code: [
+                    "admin@SW1# set vlans UTAMA vlan-id 100",
+                    "admin@SW1# set vlans UTAMA isolated-vlan ISO",
+                    "admin@SW1# set vlans UTAMA community-vlans KOM-A",
+                    "admin@SW1# set vlans ISO vlan-id 101",
+                    "admin@SW1# set vlans ISO private-vlan isolated",
+                    "admin@SW1# set vlans KOM-A vlan-id 102",
+                    "admin@SW1# set vlans KOM-A private-vlan community",
+                    "admin@SW1# set interfaces ge-0/0/5 unit 0 family ethernet-switching interface-mode access",
+                    "admin@SW1# set interfaces ge-0/0/5 unit 0 family ethernet-switching vlan members ISO",
+                  ].join('\n'),
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Q-in-Q dan L2PT di port pelanggan", en: "Q-in-Q and L2PT on a customer port" },
+                  code: [
+                    "admin@SW1# set interfaces ge-0/0/6 flexible-vlan-tagging",
+                    "admin@SW1# set interfaces ge-0/0/6 encapsulation extended-vlan-bridge",
+                    "admin@SW1# set interfaces ge-0/0/6 unit 10 vlan-id-list 100-200",
+                    "admin@SW1# set interfaces ge-0/0/6 unit 10 input-vlan-map push",
+                    "admin@SW1# set interfaces ge-0/0/6 unit 10 input-vlan-map vlan-id 1000",
+                    "admin@SW1# set interfaces ge-0/0/6 unit 10 output-vlan-map pop",
+                    "admin@SW1# set vlans SP-1000 interface ge-0/0/6.10",
+                    "admin@SW1# set protocols layer2-control mac-rewrite interface ge-0/0/6 protocol stp",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Tag dalam milik pelanggan disebut **C-VLAN**, dan tag luar milik penyedia disebut **S-VLAN**.",
+                      en: "The customer's inner tag is the **C-VLAN**, and the provider's outer tag is the **S-VLAN**.",
+                    },
+                    {
+                      id: "**L2PT** membawa BPDU, LLDP, atau LACP pelanggan melewati jaringan penyedia. Tanpa L2PT, switch penyedia memproses atau membuang frame itu.",
+                      en: "**L2PT** carries the customer's BPDUs, LLDP, or LACP across the provider network. Without it, the provider's switch processes or drops those frames.",
+                    },
+                    {
+                      id: "**VLAN berbasis filter** memilih VLAN dari isi paket, bukan dari port. Filter `ethernet-switching` memakai aksi `then vlan`.",
+                      en: "**Filter-based VLANs** choose the VLAN from the packet, not the port. An `ethernet-switching` filter uses the `then vlan` action.",
+                    },
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "VLAN berbasis filter dan MVRP", en: "Filter-based VLANs and MVRP" },
+                  code: [
+                    "admin@SW1# set firewall family ethernet-switching filter PILIH-VLAN term 1 from source-mac-address 00:00:5e:00:53:00/40",
+                    "admin@SW1# set firewall family ethernet-switching filter PILIH-VLAN term 1 then vlan TAMU",
+                    "admin@SW1# set firewall family ethernet-switching filter PILIH-VLAN term 2 then accept",
+                    "admin@SW1# set interfaces ge-0/0/7 unit 0 family ethernet-switching filter input PILIH-VLAN",
+                    "admin@SW1# set protocols mvrp interface ge-0/0/0",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**MVRP** menyebarkan VLAN antar switch lewat trunk. Fitur ini nonaktif secara default, hanya berjalan di trunk, dan tidak bisa dipakai bersama VSTP.",
+                    en: "**MVRP** spreads VLANs between switches over trunks. It is off by default, runs only on trunks, and does not work with VSTP.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "MSTP dan VSTP", en: "MSTP and VSTP" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "RSTP memakai satu pohon untuk semua VLAN, sehingga satu uplink menganggur. **MSTP** mengelompokkan VLAN ke beberapa instance (MSTI). **VSTP** menjalankan satu pohon per VLAN.",
+                    en: "RSTP uses one tree for all VLANs, so one uplink sits idle. **MSTP** groups VLANs into several instances (MSTIs). **VSTP** runs one tree per VLAN.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Memilih protocol spanning tree", en: "Choosing a spanning tree protocol" },
+                  head: [
+                    { id: "Protocol", en: "Protocol" },
+                    { id: "Jumlah pohon", en: "Trees" },
+                    { id: "Cocok untuk", en: "Good for" },
+                  ],
+                  rows: [
+                    [
+                      { id: "RSTP", en: "RSTP" },
+                      { id: "1", en: "1" },
+                      { id: "Jaringan kecil", en: "Small networks" },
+                    ],
+                    [
+                      { id: "MSTP", en: "MSTP" },
+                      { id: "Per grup VLAN", en: "Per VLAN group" },
+                      { id: "Banyak VLAN dengan pembagian beban", en: "Many VLANs with load sharing" },
+                    ],
+                    [
+                      { id: "VSTP", en: "VSTP" },
+                      { id: "Per VLAN", en: "Per VLAN" },
+                      { id: "Terhubung ke Cisco PVST+", en: "Connecting to Cisco PVST+" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Region MSTP dengan dua instance", en: "An MSTP region with two instances" },
+                  code: [
+                    "admin@SW1# delete protocols rstp",
+                    "admin@SW1# set protocols mstp configuration-name KAMPUS",
+                    "admin@SW1# set protocols mstp revision-level 1",
+                    "admin@SW1# set protocols mstp msti 1 vlan 10",
+                    "admin@SW1# set protocols mstp msti 1 bridge-priority 4k",
+                    "admin@SW1# set protocols mstp msti 2 vlan 20",
+                    "admin@SW1# set protocols mstp msti 2 bridge-priority 8k",
+                    "admin@SW1# set protocols mstp interface ge-0/0/0",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Switch berada di **region** yang sama hanya jika nama, revision, dan pemetaan VLAN ke MSTI identik.",
+                      en: "Switches share a **region** only when the name, the revision, and the VLAN-to-MSTI mapping are identical.",
+                    },
+                    {
+                      id: "VLAN yang tidak dipetakan masuk ke instance 0 (**CIST**). Region yang berbeda saling melihat sebagai satu switch.",
+                      en: "Unmapped VLANs belong to instance 0 (**CIST**). Different regions see each other as a single switch.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Kontrol akses port", en: "Port access control" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**802.1X** melibatkan tiga peran: **supplicant** (perangkat pengguna), **authenticator** (switch), dan **server RADIUS**. Sebelum lolos, port hanya melewatkan EAPOL.",
+                    en: "**802.1X** has three roles: the **supplicant** (the user's device), the **authenticator** (the switch), and the **RADIUS server**. Until authentication succeeds, the port passes only EAPOL.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Mode supplicant", en: "Supplicant modes" },
+                  head: [
+                    { id: "Mode", en: "Mode" },
+                    { id: "Perilaku", en: "Behavior" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`single` (default)", en: "`single` (default)" },
+                      {
+                        id: "Klien pertama diperiksa, sisanya ikut masuk",
+                        en: "The first client is checked; the rest get in with it",
+                      },
+                    ],
+                    [
+                      { id: "`single-secure`", en: "`single-secure`" },
+                      { id: "Hanya satu klien yang boleh", en: "Only one client is allowed" },
+                    ],
+                    [
+                      { id: "`multiple`", en: "`multiple`" },
+                      { id: "Setiap klien diperiksa sendiri", en: "Every client is checked on its own" },
+                    ],
+                  ],
+                },
+                {
+                  type: "table",
+                  caption: { id: "VLAN cadangan pada 802.1X", en: "Fallback VLANs with 802.1X" },
+                  head: [
+                    { id: "Pengaturan", en: "Setting" },
+                    { id: "Dipakai saat", en: "Used when" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`guest-vlan`", en: "`guest-vlan`" },
+                      {
+                        id: "Tidak ada jawaban 802.1X, dan MAC RADIUS serta captive portal tidak dipakai",
+                        en: "No 802.1X answer, and MAC RADIUS and captive portal are not in use",
+                      },
+                    ],
+                    [
+                      { id: "`server-reject-vlan`", en: "`server-reject-vlan`" },
+                      { id: "RADIUS menolak kredensial", en: "RADIUS rejects the credentials" },
+                    ],
+                    [
+                      { id: "`server-fail`", en: "`server-fail`" },
+                      { id: "Server RADIUS tidak terjangkau", en: "The RADIUS server is unreachable" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "802.1X, MAC RADIUS, dan VLAN cadangan", en: "802.1X, MAC RADIUS, and fallback VLANs" },
+                  code: [
+                    "admin@SW1# set access radius-server 10.0.99.10 secret KunciLab",
+                    "admin@SW1# set access profile NAC authentication-order radius",
+                    "admin@SW1# set access profile NAC radius authentication-server 10.0.99.10",
+                    "admin@SW1# set protocols dot1x authenticator authentication-profile-name NAC",
+                    "admin@SW1# set protocols dot1x authenticator interface ge-0/0/10.0 supplicant multiple",
+                    "admin@SW1# set protocols dot1x authenticator interface ge-0/0/10.0 mac-radius",
+                    "admin@SW1# set protocols dot1x authenticator interface ge-0/0/13.0 guest-vlan TAMU",
+                    "admin@SW1# set protocols dot1x authenticator interface ge-0/0/10.0 server-reject-vlan TERBATAS",
+                    "admin@SW1# set protocols dot1x authenticator interface ge-0/0/10.0 server-fail use-cache",
+                    "admin@SW1# set protocols dot1x authenticator interface ge-0/0/11.0 mac-radius restrict",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "**MAC RADIUS** mengirim alamat MAC sebagai username dan password, untuk printer atau kamera. Opsi `restrict` melewati 802.1X sama sekali. MAC mudah dipalsukan, jadi beri akses terbatas.",
+                      en: "**MAC RADIUS** sends the MAC address as the username and password, for printers or cameras. The `restrict` option skips 802.1X entirely. MAC addresses are easy to fake, so give them limited access.",
+                    },
+                    {
+                      id: "Urutan default: 802.1X, lalu MAC RADIUS jika klien tidak menjawab EAP, lalu captive portal. Ubah dengan `authentication-order`.",
+                      en: "The default order is 802.1X, then MAC RADIUS if the client does not answer EAP, then the captive portal. Change it with `authentication-order`.",
+                    },
+                    {
+                      id: "`server-fail` secara default **menolak** klien. Pilihan lain: `permit`, `use-cache` (hanya klien yang sudah pernah lolos), dan `vlan-name`.",
+                      en: "`server-fail` **denies** clients by default. Other choices are `permit`, `use-cache` (only clients that already passed), and `vlan-name`.",
+                    },
+                    {
+                      id: "Reauthentication aktif setiap 3600 detik. Nilai dari RADIUS mengalahkan nilai lokal.",
+                      en: "Reauthentication runs every 3600 seconds. A value from RADIUS overrides the local one.",
+                    },
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Captive portal** menampilkan halaman login web untuk tamu. Pakai HTTPS dengan sertifikat di switch.",
+                    en: "A **captive portal** shows guests a web login page. Use HTTPS with a certificate on the switch.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Captive portal", en: "A captive portal" },
+                  code: [
+                    "admin@SW1# set services captive-portal authentication-profile-name NAC",
+                    "admin@SW1# set services captive-portal secure-authentication https",
+                    "admin@SW1# set services captive-portal interface ge-0/0/12.0",
+                  ].join('\n'),
+                },
+              ],
+            },
+            {
+              title: { id: "IP telephony", en: "IP telephony" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Port untuk telepon IP biasanya membawa dua VLAN: suara dengan tag dan data dari PC tanpa tag. Telepon mengetahui VLAN suara dari **LLDP-MED**, dan dayanya dari **PoE**.",
+                    en: "A port for an IP phone usually carries two VLANs: tagged voice and untagged data from the PC. The phone learns the voice VLAN through **LLDP-MED** and gets power over **PoE**.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Kelas PoE IEEE 802.3af/at", en: "IEEE 802.3af/at PoE classes" },
+                  head: [
+                    { id: "Kelas", en: "Class" },
+                    { id: "Daya dari switch", en: "Power from the switch" },
+                  ],
+                  rows: [
+                    [
+                      { id: "0", en: "0" },
+                      { id: "15.4 W", en: "15.4 W" },
+                    ],
+                    [
+                      { id: "1", en: "1" },
+                      { id: "4.0 W", en: "4.0 W" },
+                    ],
+                    [
+                      { id: "2", en: "2" },
+                      { id: "7.0 W", en: "7.0 W" },
+                    ],
+                    [
+                      { id: "3", en: "3" },
+                      { id: "15.4 W", en: "15.4 W" },
+                    ],
+                    [
+                      { id: "4 (802.3at)", en: "4 (802.3at)" },
+                      { id: "30.0 W", en: "30.0 W" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "PoE, LLDP-MED, dan voice VLAN", en: "PoE, LLDP-MED, and the voice VLAN" },
+                  code: [
+                    "admin@SW1# set poe interface ge-0/0/10 priority high",
+                    "admin@SW1# set protocols lldp interface all",
+                    "admin@SW1# set protocols lldp-med interface all",
+                    "admin@SW1# set vlans SUARA vlan-id 30",
+                    "admin@SW1# set switch-options voip interface ge-0/0/10.0 vlan SUARA",
+                    "admin@SW1# set switch-options voip interface ge-0/0/10.0 forwarding-class expedited-forwarding",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Mode PoE default adalah **class**: daya dialokasikan menurut kelas perangkat. Mode **static** mencadangkan `maximum-power` walau tidak terpakai.",
+                      en: "The default PoE mode is **class**: power follows the device class. **Static** mode reserves `maximum-power` even when it is unused.",
+                    },
+                    {
+                      id: "LLDP mengirim iklan setiap 30 detik dengan hold multiplier 4, jadi informasi tetangga berlaku 120 detik.",
+                      en: "LLDP advertises every 30 seconds with a hold multiplier of 4, so neighbor information lasts 120 seconds.",
+                    },
+                    { id: "VLAN data dan suara harus berbeda.", en: "The data and voice VLANs must differ." },
+                  ],
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show dot1x interface ge-0/0/10.0 detail",
+              note: {
+                id: "Mode supplicant, status setiap klien, metode, dan VLAN-nya.",
+                en: "Supplicant mode, each client's state, method, and VLAN.",
+              },
+            },
+            {
+              cmd: "show dot1x authentication-failed-users",
+              note: { id: "MAC yang gagal autentikasi.", en: "MAC addresses that failed authentication." },
+            },
+            {
+              cmd: "show spanning-tree mstp configuration",
+              note: {
+                id: "Nama region, revision, digest, dan pemetaan VLAN.",
+                en: "Region name, revision, digest, and VLAN mapping.",
+              },
+            },
+            {
+              cmd: "show vlans UTAMA extensive",
+              note: {
+                id: "Hubungan VLAN utama, isolated, dan community.",
+                en: "How the primary, isolated, and community VLANs relate.",
+              },
+            },
+            {
+              cmd: "show poe interface",
+              note: { id: "Kelas, daya terpakai, dan prioritas setiap port.", en: "Class, power used, and priority per port." },
+            },
+            {
+              cmd: "show lldp neighbors",
+              note: { id: "Telepon, AP, dan switch yang terhubung.", en: "Connected phones, APs, and switches." },
+            },
+          ],
+          takeaways: [
+            {
+              id: "Isolated port hanya bisa bicara ke promiscuous port.",
+              en: "Isolated ports can talk only to promiscuous ports.",
+            },
+            {
+              id: "Nama, revision, dan pemetaan MSTP harus sama di satu region.",
+              en: "The MSTP name, revision, and mapping must match in a region.",
+            },
+            {
+              id: "Mode `single` membiarkan klien kedua masuk tanpa diperiksa.",
+              en: "`single` mode lets a second client in unchecked.",
+            },
+            {
+              id: "`server-fail` untuk server mati, `server-reject-vlan` untuk kredensial yang ditolak.",
+              en: "`server-fail` is for a dead server, `server-reject-vlan` for rejected credentials.",
+            },
+            { id: "LLDP-MED memberi tahu telepon VLAN suaranya.", en: "LLDP-MED tells the phone its voice VLAN." },
+          ],
+          lab: {
+            title: {
+              id: "802.1X, voice VLAN, dan MSTP di jaringan kampus",
+              en: "802.1X, a voice VLAN, and MSTP on a campus network",
+            },
+            goal: {
+              id: "ACC1 memeriksa PC dan telepon dengan 802.1X, dan printer dengan MAC RADIUS. SW1 menjadi root untuk VLAN 10, dan SW2 untuk VLAN 20 dan 30, sehingga kedua uplink ACC1 terpakai. Hapus dulu RSTP bawaan dengan `delete protocols rstp`.",
+              en: "ACC1 checks the PC and phone with 802.1X and the printer with MAC RADIUS. SW1 is the root for VLAN 10 and SW2 for VLANs 20 and 30, so both ACC1 uplinks carry traffic. First remove the default RSTP with `delete protocols rstp`.",
+            },
+            topology: {
+              height: 480,
+              nodes: [
+                {
+                  name: "RADIUS",
+                  type: "server",
+                  x: 90,
+                  y: 75,
+                  notes: ["10.0.99.10/24"],
+                },
+                {
+                  name: "SW1",
+                  type: "switch",
+                  x: 290,
+                  y: 75,
+                  notes: ["Root MSTI 1"],
+                },
+                {
+                  name: "SW2",
+                  type: "switch",
+                  x: 690,
+                  y: 75,
+                  notes: ["Root MSTI 2"],
+                },
+                {
+                  name: "ACC1",
+                  type: "switch",
+                  x: 490,
+                  y: 270,
+                  notes: ["Authenticator"],
+                },
+                {
+                  name: "PC1",
+                  type: "pc",
+                  x: 250,
+                  y: 425,
+                  notes: ["VLAN 10"],
+                },
+                {
+                  name: "PHONE1",
+                  type: "pc",
+                  x: 490,
+                  y: 425,
+                  notes: ["VLAN 30"],
+                },
+                {
+                  name: "PRN1",
+                  type: "server",
+                  x: 730,
+                  y: 425,
+                  notes: ["MAC RADIUS"],
+                },
+              ],
+              links: [
+                {
+                  a: "RADIUS",
+                  b: "SW1",
+                  bPort: "ge-0/0/20",
+                  net: "VLAN 99",
+                },
+                {
+                  a: "SW1",
+                  b: "SW2",
+                  aPort: "ge-0/0/0",
+                  bPort: "ge-0/0/0",
+                  net: "Trunk",
+                },
+                {
+                  a: "SW1",
+                  b: "ACC1",
+                  aPort: "ge-0/0/1",
+                  bPort: "ge-0/0/0",
+                  net: "Trunk",
+                },
+                {
+                  a: "SW2",
+                  b: "ACC1",
+                  aPort: "ge-0/0/1",
+                  bPort: "ge-0/0/1",
+                  net: "Trunk",
+                },
+                {
+                  a: "ACC1",
+                  b: "PHONE1",
+                  aPort: "ge-0/0/10",
+                },
+                {
+                  a: "PC1",
+                  b: "PHONE1",
+                  net: "VLAN 10",
+                },
+                {
+                  a: "ACC1",
+                  b: "PRN1",
+                  aPort: "ge-0/0/11",
+                  net: "VLAN 10",
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "ACC1",
+                code: [
+                  "set system host-name ACC1",
+                  "set system services ssh root-login deny",
+                  "set vlans STAF vlan-id 10",
+                  "set vlans TAMU vlan-id 20",
+                  "set vlans SUARA vlan-id 30",
+                  "set vlans SERVER vlan-id 99",
+                  "set vlans SERVER l3-interface irb.99",
+                  "set interfaces irb unit 99 family inet address 10.0.99.11/24",
+                  "#",
+                  "set interfaces ge-0/0/0 description \"To SW1\"",
+                  "set interfaces ge-0/0/0 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ge-0/0/0 unit 0 family ethernet-switching vlan members [ STAF TAMU SUARA SERVER ]",
+                  "set interfaces ge-0/0/1 description \"To SW2\"",
+                  "set interfaces ge-0/0/1 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ge-0/0/1 unit 0 family ethernet-switching vlan members [ STAF TAMU SUARA SERVER ]",
+                  "set interfaces ge-0/0/10 unit 0 family ethernet-switching interface-mode access",
+                  "set interfaces ge-0/0/10 unit 0 family ethernet-switching vlan members STAF",
+                  "set interfaces ge-0/0/11 unit 0 family ethernet-switching interface-mode access",
+                  "set interfaces ge-0/0/11 unit 0 family ethernet-switching vlan members STAF",
+                  "#",
+                  "set poe interface ge-0/0/10 priority high",
+                  "set protocols lldp interface all",
+                  "set protocols lldp-med interface all",
+                  "set switch-options voip interface ge-0/0/10.0 vlan SUARA",
+                  "set switch-options voip interface ge-0/0/10.0 forwarding-class expedited-forwarding",
+                  "#",
+                  "set access radius-server 10.0.99.10 secret KunciLab",
+                  "set access radius-server 10.0.99.10 source-address 10.0.99.11",
+                  "set access profile NAC authentication-order radius",
+                  "set access profile NAC radius authentication-server 10.0.99.10",
+                  "set protocols dot1x authenticator authentication-profile-name NAC",
+                  "set protocols dot1x authenticator interface ge-0/0/10.0 supplicant multiple",
+                  "set protocols dot1x authenticator interface ge-0/0/10.0 mac-radius",
+                  "set protocols dot1x authenticator interface ge-0/0/10.0 server-fail use-cache",
+                  "set protocols dot1x authenticator interface ge-0/0/10.0 server-reject-vlan TAMU",
+                  "set protocols dot1x authenticator interface ge-0/0/11.0 mac-radius restrict",
+                  "#",
+                  "set protocols mstp configuration-name KAMPUS",
+                  "set protocols mstp revision-level 1",
+                  "set protocols mstp msti 1 vlan 10",
+                  "set protocols mstp msti 1 bridge-priority 32k",
+                  "set protocols mstp msti 2 vlan 20",
+                  "set protocols mstp msti 2 vlan 30",
+                  "set protocols mstp msti 2 bridge-priority 32k",
+                  "set protocols mstp interface ge-0/0/0",
+                  "set protocols mstp interface ge-0/0/1",
+                  "set protocols mstp interface ge-0/0/10 edge",
+                  "set protocols mstp interface ge-0/0/11 edge",
+                  "set protocols mstp bpdu-block-on-edge",
+                ].join('\n'),
+              },
+              {
+                device: "SW1",
+                code: [
+                  "set system host-name SW1",
+                  "set system services ssh root-login deny",
+                  "set vlans STAF vlan-id 10",
+                  "set vlans TAMU vlan-id 20",
+                  "set vlans SUARA vlan-id 30",
+                  "set vlans SERVER vlan-id 99",
+                  "set vlans STAF l3-interface irb.10",
+                  "set vlans SUARA l3-interface irb.30",
+                  "set vlans SERVER l3-interface irb.99",
+                  "#",
+                  "set interfaces ge-0/0/0 description \"To SW2\"",
+                  "set interfaces ge-0/0/0 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ge-0/0/0 unit 0 family ethernet-switching vlan members [ STAF TAMU SUARA SERVER ]",
+                  "set interfaces ge-0/0/1 description \"To ACC1\"",
+                  "set interfaces ge-0/0/1 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ge-0/0/1 unit 0 family ethernet-switching vlan members [ STAF TAMU SUARA SERVER ]",
+                  "set interfaces ge-0/0/20 description \"To RADIUS\"",
+                  "set interfaces ge-0/0/20 unit 0 family ethernet-switching interface-mode access",
+                  "set interfaces ge-0/0/20 unit 0 family ethernet-switching vlan members SERVER",
+                  "set interfaces irb unit 10 family inet address 172.29.10.1/24",
+                  "set interfaces irb unit 30 family inet address 172.29.30.1/24",
+                  "set interfaces irb unit 99 family inet address 10.0.99.1/24",
+                  "#",
+                  "set protocols mstp configuration-name KAMPUS",
+                  "set protocols mstp revision-level 1",
+                  "set protocols mstp msti 1 vlan 10",
+                  "set protocols mstp msti 1 bridge-priority 4k",
+                  "set protocols mstp msti 2 vlan 20",
+                  "set protocols mstp msti 2 vlan 30",
+                  "set protocols mstp msti 2 bridge-priority 8k",
+                  "set protocols mstp interface ge-0/0/0",
+                  "set protocols mstp interface ge-0/0/1",
+                ].join('\n'),
+              },
+              {
+                device: "SW2",
+                code: [
+                  "set system host-name SW2",
+                  "set system services ssh root-login deny",
+                  "set vlans STAF vlan-id 10",
+                  "set vlans TAMU vlan-id 20",
+                  "set vlans SUARA vlan-id 30",
+                  "set vlans SERVER vlan-id 99",
+                  "set vlans STAF l3-interface irb.10",
+                  "set vlans SUARA l3-interface irb.30",
+                  "set vlans SERVER l3-interface irb.99",
+                  "#",
+                  "set interfaces ge-0/0/0 description \"To SW1\"",
+                  "set interfaces ge-0/0/0 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ge-0/0/0 unit 0 family ethernet-switching vlan members [ STAF TAMU SUARA SERVER ]",
+                  "set interfaces ge-0/0/1 description \"To ACC1\"",
+                  "set interfaces ge-0/0/1 unit 0 family ethernet-switching interface-mode trunk",
+                  "set interfaces ge-0/0/1 unit 0 family ethernet-switching vlan members [ STAF TAMU SUARA SERVER ]",
+                  "set interfaces irb unit 99 family inet address 10.0.99.2/24",
+                  "#",
+                  "set protocols mstp configuration-name KAMPUS",
+                  "set protocols mstp revision-level 1",
+                  "set protocols mstp msti 1 vlan 10",
+                  "set protocols mstp msti 1 bridge-priority 8k",
+                  "set protocols mstp msti 2 vlan 20",
+                  "set protocols mstp msti 2 vlan 30",
+                  "set protocols mstp msti 2 bridge-priority 4k",
+                  "set protocols mstp interface ge-0/0/0",
+                  "set protocols mstp interface ge-0/0/1",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show dot1x interface ge-0/0/10.0 detail` di ACC1 menampilkan PC1 dan PHONE1 sebagai dua klien terpisah.",
+                en: "`show dot1x interface ge-0/0/10.0 detail` on ACC1 shows PC1 and PHONE1 as two separate clients.",
+              },
+              {
+                id: "`show spanning-tree interface` di ACC1 menampilkan ge-0/0/0 sebagai root port di MSTI 1, dan ge-0/0/1 di MSTI 2.",
+                en: "`show spanning-tree interface` on ACC1 shows ge-0/0/0 as the root port in MSTI 1 and ge-0/0/1 in MSTI 2.",
+              },
+              {
+                id: "`show spanning-tree mstp configuration` menampilkan digest yang sama di ketiga switch.",
+                en: "`show spanning-tree mstp configuration` shows the same digest on all three switches.",
+              },
+              {
+                id: "`show lldp neighbors` menampilkan PHONE1, dan telepon memakai VLAN 30.",
+                en: "`show lldp neighbors` lists PHONE1, and the phone uses VLAN 30.",
+              },
+              {
+                id: "Matikan layanan RADIUS. PC1 tetap terhubung saat reauthentication, tetapi klien baru ditolak.",
+                en: "Stop the RADIUS service. PC1 stays connected at reauthentication, but new clients are denied.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: {
+                id: "Dua server di isolated VLAN yang sama saling ping. Apa hasilnya?",
+                en: "Two servers in the same isolated VLAN ping each other. What happens?",
+              },
+              options: [
+                { id: "Gagal", en: "It fails" },
+                { id: "Berhasil jika VLAN utamanya di-tag", en: "It works if the primary VLAN is tagged" },
+                { id: "Berhasil, tetapi hanya lewat trunk", en: "It works, but only over a trunk" },
+                { id: "Berhasil, karena subnet-nya sama", en: "It works, because they share a subnet" },
+              ],
+              answer: 0,
+              why: {
+                id: "Port isolated hanya bisa berkomunikasi dengan promiscuous port, seperti gateway.",
+                en: "Isolated ports can only reach promiscuous ports, such as the gateway.",
+              },
+            },
+            {
+              q: {
+                id: "Port PVLAN mana yang cocok untuk router gateway?",
+                en: "Which PVLAN port type suits the gateway router?",
+              },
+              options: [
+                { id: "Secondary VLAN trunk", en: "Secondary VLAN trunk" },
+                { id: "Isolated", en: "Isolated" },
+                { id: "Promiscuous", en: "Promiscuous" },
+                { id: "Community", en: "Community" },
+              ],
+              answer: 2,
+              why: {
+                id: "Gateway harus bisa berbicara dengan semua port di PVLAN.",
+                en: "The gateway must talk to every port in the PVLAN.",
+              },
+            },
+            {
+              q: {
+                id: "Di Q-in-Q, tag mana yang ditambahkan switch penyedia?",
+                en: "In Q-in-Q, which tag does the provider switch add?",
+              },
+              options: [
+                { id: "S-VLAN sebagai tag luar", en: "The S-VLAN, as the outer tag" },
+                { id: "Voice VLAN dari LLDP-MED", en: "The voice VLAN from LLDP-MED" },
+                { id: "C-VLAN sebagai tag dalam", en: "The C-VLAN, as the inner tag" },
+                { id: "Native VLAN tanpa tag", en: "The native VLAN, untagged" },
+              ],
+              answer: 0,
+              why: {
+                id: "Aksi `push` menambah tag di luar tag pelanggan, dan `pop` membuangnya di sisi keluar.",
+                en: "The `push` action adds a tag outside the customer's, and `pop` removes it on the way out.",
+              },
+            },
+            {
+              q: {
+                id: "BPDU pelanggan harus melewati jaringan Q-in-Q penyedia. Fitur mana yang dipakai?",
+                en: "Customer BPDUs must cross the provider's Q-in-Q network. Which feature do you use?",
+              },
+              options: [
+                { id: "LLDP-MED", en: "LLDP-MED" },
+                { id: "L2PT", en: "L2PT" },
+                { id: "MVRP", en: "MVRP" },
+                { id: "PVLAN", en: "PVLAN" },
+              ],
+              answer: 1,
+              why: {
+                id: "Di ELS, L2PT dikonfigurasi di `protocols layer2-control mac-rewrite`.",
+                en: "On ELS, L2PT is configured under `protocols layer2-control mac-rewrite`.",
+              },
+            },
+            {
+              q: {
+                id: "MVRP tidak menyebarkan VLAN lewat ge-0/0/8 yang berstatus access port. Mengapa?",
+                en: "MVRP does not spread VLANs through ge-0/0/8, an access port. Why?",
+              },
+              options: [
+                { id: "MVRP hanya mendukung VLAN 1 sampai 100", en: "MVRP supports only VLANs 1 to 100" },
+                { id: "MVRP membutuhkan OSPF di semua switch", en: "MVRP needs OSPF on all switches" },
+                { id: "MVRP hanya berjalan di trunk", en: "MVRP runs only on trunks" },
+                { id: "MVRP menunggu autentikasi 802.1X", en: "MVRP waits for 802.1X authentication" },
+              ],
+              answer: 2,
+              why: {
+                id: "MVRP juga nonaktif secara default, jadi aktifkan di setiap trunk.",
+                en: "MVRP is also off by default, so enable it on each trunk.",
+              },
+            },
+            {
+              q: {
+                id: "Protocol spanning tree mana yang **tidak** bisa berjalan bersama MVRP?",
+                en: "Which spanning tree protocol does **not** work with MVRP?",
+              },
+              options: [
+                { id: "RSTP", en: "RSTP" },
+                { id: "MSTP", en: "MSTP" },
+                { id: "VSTP", en: "VSTP" },
+                { id: "Semuanya bisa", en: "All of them work" },
+              ],
+              answer: 2,
+              why: { id: "Pakai RSTP atau MSTP jika Anda butuh MVRP.", en: "Use RSTP or MSTP if you need MVRP." },
+            },
+            {
+              q: {
+                id: "Dua switch MSTP punya nama dan revision sama, tetapi pemetaan VLAN berbeda. Apa akibatnya?",
+                en: "Two MSTP switches share a name and revision, but their VLAN mappings differ. What results?",
+              },
+              options: [
+                { id: "Pemetaan milik root bridge yang dipakai", en: "The root bridge's mapping is used" },
+                { id: "Trunk di antara keduanya mati", en: "The trunk between them goes down" },
+                { id: "Keduanya berada di region yang berbeda", en: "They are in different regions" },
+                { id: "Keduanya kembali ke RSTP tanpa region", en: "Both fall back to RSTP with no region" },
+              ],
+              answer: 2,
+              why: {
+                id: "Digest pemetaan ikut dibandingkan. Cek dengan `show spanning-tree mstp configuration`.",
+                en: "The mapping digest is compared too. Check it with `show spanning-tree mstp configuration`.",
+              },
+            },
+            {
+              q: { id: "Kapan Anda memilih VSTP daripada MSTP?", en: "When would you choose VSTP over MSTP?" },
+              options: [
+                { id: "Saat memakai MVRP di semua trunk", en: "When MVRP runs on every trunk" },
+                { id: "Saat jumlah VLAN mencapai ribuan", en: "When there are thousands of VLANs" },
+                { id: "Saat jaringan hanya punya satu switch", en: "When the network has a single switch" },
+                { id: "Saat terhubung ke switch Cisco PVST+", en: "When connecting to Cisco PVST+ switches" },
+              ],
+              answer: 3,
+              why: {
+                id: "VSTP memakai satu pohon per VLAN seperti PVST+, sehingga berat jika VLAN sangat banyak.",
+                en: "VSTP uses one tree per VLAN like PVST+, which gets heavy with very many VLANs.",
+              },
+            },
+            {
+              q: {
+                id: "VLAN 40 tidak dipetakan ke MSTI mana pun. Pohon mana yang dipakai?",
+                en: "VLAN 40 is not mapped to any MSTI. Which tree does it use?",
+              },
+              options: [
+                { id: "Tidak ada, dan VLAN diblokir", en: "None, and the VLAN is blocked" },
+                { id: "MSTI dengan nomor terbesar", en: "The highest-numbered MSTI" },
+                { id: "Pohon RSTP terpisah", en: "A separate RSTP tree" },
+                { id: "Instance 0 (CIST)", en: "Instance 0 (the CIST)" },
+              ],
+              answer: 3,
+              why: {
+                id: "Semua VLAN dimulai di instance 0 sampai dipindahkan.",
+                en: "Every VLAN starts in instance 0 until you move it.",
+              },
+            },
+            {
+              q: {
+                id: "Port 802.1X memakai mode default. Hub kecil dipasang dengan dua PC, dan PC pertama lolos. Apa nasib PC kedua?",
+                en: "An 802.1X port uses the default mode. A small hub connects two PCs, and the first passes. What about the second?",
+              },
+              options: [
+                { id: "Diblokir sampai PC pertama logout", en: "It is blocked until the first PC logs out" },
+                { id: "Ikut mendapat akses tanpa diperiksa", en: "It gets access without a check" },
+                { id: "Dipindahkan ke guest VLAN", en: "It moves to the guest VLAN" },
+                { id: "Diperiksa sendiri oleh RADIUS", en: "RADIUS checks it separately" },
+              ],
+              answer: 1,
+              why: {
+                id: "Mode default adalah `single`. Pakai `multiple` agar setiap klien diperiksa.",
+                en: "The default mode is `single`. Use `multiple` to check every client.",
+              },
+            },
+            {
+              q: {
+                id: "Mode supplicant mana yang memeriksa telepon dan PC di satu port secara terpisah?",
+                en: "Which supplicant mode checks a phone and a PC on one port separately?",
+              },
+              options: [
+                { id: "`single`", en: "`single`" },
+                { id: "`multiple`", en: "`multiple`" },
+                { id: "`single-secure`", en: "`single-secure`" },
+                { id: "`mac-radius restrict`", en: "`mac-radius restrict`" },
+              ],
+              answer: 1,
+              why: {
+                id: "`single-secure` hanya mengizinkan satu perangkat, sehingga salah satunya ditolak.",
+                en: "`single-secure` allows only one device, so one of them would be refused.",
+              },
+            },
+            {
+              q: {
+                id: "Printer tidak mendukung 802.1X. Metode mana yang mengenalinya lewat RADIUS?",
+                en: "A printer does not support 802.1X. Which method identifies it through RADIUS?",
+              },
+              options: [
+                { id: "MAC RADIUS", en: "MAC RADIUS" },
+                { id: "Captive portal", en: "Captive portal" },
+                { id: "`server-fail permit`", en: "`server-fail permit`" },
+                { id: "LLDP-MED", en: "LLDP-MED" },
+              ],
+              answer: 0,
+              why: {
+                id: "Tambahkan `restrict` agar switch tidak menunggu EAP yang tidak pernah datang.",
+                en: "Add `restrict` so the switch does not wait for EAP that never comes.",
+              },
+            },
+            {
+              q: {
+                id: "Pengguna salah mengetik password 802.1X dan harus tetap mendapat akses terbatas. Pengaturan mana yang dipakai?",
+                en: "A user mistypes the 802.1X password but should still get limited access. Which setting applies?",
+              },
+              options: [
+                { id: "`server-fail vlan-name`", en: "`server-fail vlan-name`" },
+                { id: "`server-reject-vlan`", en: "`server-reject-vlan`" },
+                { id: "`supplicant single`", en: "`supplicant single`" },
+                { id: "`guest-vlan`", en: "`guest-vlan`" },
+              ],
+              answer: 1,
+              why: {
+                id: "Guest VLAN untuk perangkat tanpa 802.1X, dan `server-fail` untuk server yang tidak menjawab.",
+                en: "The guest VLAN is for devices without 802.1X, and `server-fail` is for a server that does not answer.",
+              },
+            },
+            {
+              q: {
+                id: "Apa perilaku default saat semua server RADIUS mati dan klien baru tersambung?",
+                en: "What is the default behavior when all RADIUS servers are down and a new client connects?",
+              },
+              options: [
+                { id: "Klien memakai cache klien lain", en: "The client uses another client's cache" },
+                { id: "Klien masuk ke guest VLAN", en: "The client joins the guest VLAN" },
+                { id: "Klien mendapat akses penuh", en: "The client gets full access" },
+                { id: "Klien ditolak", en: "The client is denied" },
+              ],
+              answer: 3,
+              why: {
+                id: "Ubah dengan `server-fail permit`, `use-cache`, atau `vlan-name`.",
+                en: "Change this with `server-fail permit`, `use-cache`, or `vlan-name`.",
+              },
+            },
+            {
+              q: {
+                id: "Server RADIUS mati saat reauthentication, dan `server-fail use-cache` aktif. Siapa yang tetap terhubung?",
+                en: "RADIUS fails during reauthentication with `server-fail use-cache` set. Who stays connected?",
+              },
+              options: [
+                { id: "Hanya telepon di voice VLAN", en: "Only phones in the voice VLAN" },
+                { id: "Tidak ada klien yang tersisa", en: "No clients at all" },
+                { id: "Semua klien, termasuk yang baru", en: "All clients, new ones included" },
+                { id: "Klien yang sebelumnya sudah lolos", en: "Clients that passed before" },
+              ],
+              answer: 3,
+              why: {
+                id: "Klien baru tetap ditolak sampai server kembali.",
+                en: "New clients are still denied until the server returns.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa interval reauthentication default di EX?",
+                en: "What is the default reauthentication interval on EX?",
+              },
+              options: [
+                { id: "120 detik", en: "120 seconds" },
+                { id: "86400 detik", en: "86400 seconds" },
+                { id: "3600 detik", en: "3600 seconds" },
+                { id: "60 detik", en: "60 seconds" },
+              ],
+              answer: 2,
+              why: {
+                id: "Session timeout dari server RADIUS mengalahkan nilai ini.",
+                en: "A session timeout from the RADIUS server overrides this value.",
+              },
+            },
+            {
+              q: {
+                id: "Tamu tanpa akun membuka browser dan harus melihat halaman login. Fitur mana yang dipakai?",
+                en: "Guests open a browser and must see a login page. Which feature do you use?",
+              },
+              options: [
+                { id: "Captive portal", en: "Captive portal" },
+                { id: "MAC RADIUS", en: "MAC RADIUS" },
+                { id: "Filter-based VLAN", en: "Filter-based VLAN" },
+                { id: "Storm control", en: "Storm control" },
+              ],
+              answer: 0,
+              why: {
+                id: "Captive portal memeriksa kredensial dari halaman web ke server RADIUS.",
+                en: "A captive portal checks credentials from the web page against RADIUS.",
+              },
+            },
+            {
+              q: {
+                id: "Bagaimana telepon IP mengetahui voice VLAN secara otomatis?",
+                en: "How does an IP phone learn the voice VLAN automatically?",
+              },
+              options: [
+                { id: "IGMP", en: "IGMP" },
+                { id: "LLDP-MED", en: "LLDP-MED" },
+                { id: "MVRP", en: "MVRP" },
+                { id: "DHCP snooping", en: "DHCP snooping" },
+              ],
+              answer: 1,
+              why: {
+                id: "Telepon tanpa LLDP-MED harus diberi nomor voice VLAN secara manual.",
+                en: "Phones without LLDP-MED need the voice VLAN ID set by hand.",
+              },
+            },
+            {
+              q: {
+                id: "Mode PoE default di EX mengalokasikan daya berdasarkan apa?",
+                en: "What does the default PoE mode on EX base power allocation on?",
+              },
+              options: [
+                { id: "`maximum-power` setiap port", en: "Each port's `maximum-power`" },
+                { id: "Nomor urut port", en: "The port number" },
+                { id: "Kecepatan link", en: "The link speed" },
+                { id: "Kelas perangkat", en: "The device class" },
+              ],
+              answer: 3,
+              why: {
+                id: "Itu mode class. Mode static mencadangkan `maximum-power` walau tidak terpakai.",
+                en: "That is class mode. Static mode reserves `maximum-power` even when unused.",
+              },
+            },
+            {
+              q: {
+                id: "Access point membutuhkan 25 W. Kelas PoE apa yang dibutuhkan?",
+                en: "An access point needs 25 W. Which PoE class does it require?",
+              },
+              options: [
+                { id: "4", en: "4" },
+                { id: "1", en: "1" },
+                { id: "3", en: "3" },
+                { id: "2", en: "2" },
+              ],
+              answer: 0,
+              why: {
+                id: "Kelas 3 hanya sampai 15.4 W. Kelas 4 (802.3at) sampai 30 W.",
+                en: "Class 3 stops at 15.4 W. Class 4 (802.3at) goes up to 30 W.",
+              },
+            },
+          ],
+        },
+        {
+          id: "juniper-12",
+          title: { id: "Class of Service di Junos", en: "Class of Service on Junos" },
+          summary: {
+            id: "Jalur paket CoS, klasifikasi, forwarding class dan loss priority, policer, scheduler, drop profile, shaping, dan rewrite rule.",
+            en: "The CoS packet path, classification, forwarding classes and loss priority, policers, schedulers, drop profiles, shaping, and rewrite rules.",
+          },
+          sections: [
+            {
+              title: { id: "Alur CoS", en: "The CoS path" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Teori QoS ada di CCNP Chapter 5. Junos menyebutnya **CoS (Class of Service)**. Setiap paket mendapat dua label internal: **forwarding class** menentukan queue, dan **packet loss priority (PLP)** menentukan siapa yang dibuang lebih dulu.",
+                    en: "QoS theory is in CCNP Chapter 5. Junos calls it **CoS (Class of Service)**. Each packet gets two internal labels: the **forwarding class** picks the queue, and the **packet loss priority (PLP)** decides what is dropped first.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Urutan komponen CoS", en: "Order of CoS components" },
+                  head: [
+                    { id: "Urutan", en: "Step" },
+                    { id: "Komponen", en: "Component" },
+                    { id: "Tugas", en: "Purpose" },
+                  ],
+                  rows: [
+                    [
+                      { id: "1", en: "1" },
+                      { id: "BA classifier", en: "BA classifier" },
+                      { id: "Membaca DSCP atau 802.1p yang sudah ada", en: "Reads the existing DSCP or 802.1p" },
+                    ],
+                    [
+                      { id: "2", en: "2" },
+                      { id: "Filter (multifield) dan policer", en: "Filter (multifield) and policer" },
+                      {
+                        id: "Memilih kelas dari alamat atau port, membatasi laju",
+                        en: "Picks the class by address or port, limits the rate",
+                      },
+                    ],
+                    [
+                      { id: "3", en: "3" },
+                      { id: "Scheduler dan drop profile", en: "Scheduler and drop profile" },
+                      { id: "Mengatur queue saat keluar", en: "Handles the queue on the way out" },
+                    ],
+                    [
+                      { id: "4", en: "4" },
+                      { id: "Rewrite rule", en: "Rewrite rule" },
+                      { id: "Menulis tanda baru untuk router berikutnya", en: "Writes new markings for the next router" },
+                    ],
+                  ],
+                },
+                {
+                  type: "table",
+                  caption: { id: "Forwarding class default", en: "Default forwarding classes" },
+                  head: [
+                    { id: "Forwarding class", en: "Forwarding class" },
+                    { id: "Queue di router", en: "Queue on routers" },
+                    { id: "Queue di banyak switch EX", en: "Queue on many EX switches" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`best-effort`", en: "`best-effort`" },
+                      { id: "0", en: "0" },
+                      { id: "0", en: "0" },
+                    ],
+                    [
+                      { id: "`expedited-forwarding`", en: "`expedited-forwarding`" },
+                      { id: "1", en: "1" },
+                      { id: "5", en: "5" },
+                    ],
+                    [
+                      { id: "`assured-forwarding`", en: "`assured-forwarding`" },
+                      { id: "2", en: "2" },
+                      { id: "1", en: "1" },
+                    ],
+                    [
+                      { id: "`network-control`", en: "`network-control`" },
+                      { id: "3", en: "3" },
+                      { id: "7", en: "7" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Scheduler default hanya memberi jatah ke `best-effort` (95%) dan `network-control` (5%). Dua kelas lain **tidak punya jatah** sampai Anda mengatur scheduler-nya. Nomor queue berbeda antar model, jadi cek dengan `show class-of-service forwarding-class`.",
+                    en: "The default scheduler serves only `best-effort` (95%) and `network-control` (5%). The other two classes have **no reserved share** until you configure schedulers. Queue numbers vary by model, so check them with `show class-of-service forwarding-class`.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Klasifikasi", en: "Classification" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**BA (behavior aggregate) classifier** percaya pada tanda yang dibawa paket, jadi cocok di dalam jaringan. **Multifield (MF) classifier** adalah firewall filter yang memeriksa alamat dan port, jadi cocok di tepi jaringan.",
+                    en: "A **BA (behavior aggregate) classifier** trusts the marking a packet carries, so it fits inside the network. A **multifield (MF) classifier** is a firewall filter that checks addresses and ports, so it fits at the edge.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "BA classifier untuk DSCP", en: "A BA classifier for DSCP" },
+                  code: [
+                    "admin@R2# set class-of-service classifiers dscp KELAS import default",
+                    "admin@R2# set class-of-service classifiers dscp KELAS forwarding-class expedited-forwarding loss-priority low code-points ef",
+                    "admin@R2# set class-of-service classifiers dscp KELAS forwarding-class assured-forwarding loss-priority low code-points af31",
+                    "admin@R2# set class-of-service classifiers dscp KELAS forwarding-class assured-forwarding loss-priority high code-points [ af32 af33 ]",
+                    "admin@R2# set class-of-service interfaces ge-0/0/0 unit 0 classifiers dscp KELAS",
+                  ].join('\n'),
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "MF classifier di tepi", en: "An MF classifier at the edge" },
+                  code: [
+                    "admin@R1# set firewall family inet filter PILAH term SUARA from source-address 172.27.30.0/24",
+                    "admin@R1# set firewall family inet filter PILAH term SUARA from dscp ef",
+                    "admin@R1# set firewall family inet filter PILAH term SUARA then forwarding-class expedited-forwarding",
+                    "admin@R1# set firewall family inet filter PILAH term SUARA then loss-priority low",
+                    "admin@R1# set firewall family inet filter PILAH term SUARA then accept",
+                    "admin@R1# set firewall family inet filter PILAH term LAIN then forwarding-class best-effort",
+                    "admin@R1# set firewall family inet filter PILAH term LAIN then accept",
+                    "admin@R1# set interfaces ge-0/0/1 unit 0 family inet filter input PILAH",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Jika keduanya dipasang, hasil MF classifier mengalahkan BA classifier, karena filter diproses setelahnya.",
+                      en: "If both are applied, the MF classifier wins over the BA classifier, because the filter runs after it.",
+                    },
+                    {
+                      id: "Tanpa konfigurasi, router Junos memakai classifier **IP precedence** bawaan yang hanya mengenal `best-effort` dan `network-control`.",
+                      en: "With no configuration, Junos routers use a built-in **IP precedence** classifier that knows only `best-effort` and `network-control`.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Policer", en: "Policers" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Policer** membatasi laju trafik. Paket yang melebihi batas bisa dibuang atau diberi PLP `high`, sehingga dibuang lebih dulu saat queue penuh.",
+                    en: "A **policer** limits the traffic rate. Packets over the limit can be dropped or marked with PLP `high`, so they go first when the queue fills.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Jenis policer", en: "Policer types" },
+                  head: [
+                    { id: "Jenis", en: "Type" },
+                    { id: "Batas", en: "Limits" },
+                    { id: "Warna", en: "Colors" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Two-color", en: "Two-color" },
+                      { id: "Satu laju dan burst", en: "One rate and a burst" },
+                      { id: "Sesuai, melebihi", en: "In, out" },
+                    ],
+                    [
+                      { id: "Single-rate three-color", en: "Single-rate three-color" },
+                      { id: "CIR, CBS, EBS", en: "CIR, CBS, EBS" },
+                      { id: "Hijau, kuning, merah", en: "Green, yellow, red" },
+                    ],
+                    [
+                      { id: "Two-rate three-color", en: "Two-rate three-color" },
+                      { id: "CIR, CBS, PIR, PBS", en: "CIR, CBS, PIR, PBS" },
+                      { id: "Hijau, kuning, merah", en: "Green, yellow, red" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Policer dua warna dan tiga warna", en: "Two-color and three-color policers" },
+                  code: [
+                    "admin@R1# set firewall policer BATAS-10M if-exceeding bandwidth-limit 10m",
+                    "admin@R1# set firewall policer BATAS-10M if-exceeding burst-size-limit 625k",
+                    "admin@R1# set firewall policer BATAS-10M then loss-priority high",
+                    "admin@R1# set firewall three-color-policer TIGA two-rate color-blind",
+                    "admin@R1# set firewall three-color-policer TIGA two-rate committed-information-rate 10m",
+                    "admin@R1# set firewall three-color-policer TIGA two-rate committed-burst-size 625k",
+                    "admin@R1# set firewall three-color-policer TIGA two-rate peak-information-rate 20m",
+                    "admin@R1# set firewall three-color-policer TIGA two-rate peak-burst-size 1250k",
+                    "admin@R1# set firewall family inet filter PILAH term LAIN then policer BATAS-10M",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "`bandwidth-limit` memakai **bit** per detik, sedangkan `burst-size-limit` memakai **byte**.",
+                      en: "`bandwidth-limit` is in **bits** per second, while `burst-size-limit` is in **bytes**.",
+                    },
+                    {
+                      id: "Burst yang terlalu kecil membuat TCP lambat, jauh di bawah batas laju.",
+                      en: "A burst that is too small slows TCP far below the rate limit.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Scheduler, drop profile, dan rewrite", en: "Schedulers, drop profiles, and rewrites" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Susunannya berlapis: **scheduler** mengatur satu queue, **scheduler map** menghubungkan forwarding class ke scheduler, dan scheduler map dipasang di interface **keluar**.",
+                    en: "The pieces stack up: a **scheduler** controls one queue, a **scheduler map** ties forwarding classes to schedulers, and the map goes on the **outgoing** interface.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Isi scheduler", en: "Scheduler settings" },
+                  head: [
+                    { id: "Pengaturan", en: "Setting" },
+                    { id: "Fungsi", en: "Purpose" },
+                  ],
+                  rows: [
+                    [
+                      { id: "`transmit-rate`", en: "`transmit-rate`" },
+                      { id: "Jatah minimum saat link penuh", en: "Minimum share when the link is full" },
+                    ],
+                    [
+                      { id: "`shaping-rate`", en: "`shaping-rate`" },
+                      { id: "Batas maksimum untuk queue", en: "Upper limit for the queue" },
+                    ],
+                    [
+                      { id: "`buffer-size`", en: "`buffer-size`" },
+                      { id: "Panjang antrean", en: "Queue depth" },
+                    ],
+                    [
+                      { id: "`priority`", en: "`priority`" },
+                      { id: "Urutan pelayanan, misalnya `strict-high`", en: "Service order, such as `strict-high`" },
+                    ],
+                    [
+                      { id: "`drop-profile-map`", en: "`drop-profile-map`" },
+                      { id: "Drop profile per PLP", en: "The drop profile per PLP" },
+                    ],
+                  ],
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Scheduler untuk link WAN 50 Mbps", en: "Schedulers for a 50 Mbps WAN link" },
+                  code: [
+                    "admin@R1# set class-of-service schedulers SUARA priority strict-high",
+                    "admin@R1# set class-of-service schedulers SUARA shaping-rate percent 20",
+                    "admin@R1# set class-of-service schedulers BISNIS transmit-rate percent 40",
+                    "admin@R1# set class-of-service schedulers BISNIS buffer-size percent 40",
+                    "admin@R1# set class-of-service schedulers BISNIS drop-profile-map loss-priority high protocol any drop-profile CEPAT",
+                    "admin@R1# set class-of-service schedulers KONTROL transmit-rate percent 5",
+                    "admin@R1# set class-of-service schedulers SISA transmit-rate remainder",
+                    "admin@R1# set class-of-service drop-profiles CEPAT interpolate fill-level [ 40 80 ]",
+                    "admin@R1# set class-of-service drop-profiles CEPAT interpolate drop-probability [ 0 100 ]",
+                    "admin@R1# set class-of-service scheduler-maps WAN forwarding-class expedited-forwarding scheduler SUARA",
+                    "admin@R1# set class-of-service scheduler-maps WAN forwarding-class assured-forwarding scheduler BISNIS",
+                    "admin@R1# set class-of-service scheduler-maps WAN forwarding-class network-control scheduler KONTROL",
+                    "admin@R1# set class-of-service scheduler-maps WAN forwarding-class best-effort scheduler SISA",
+                    "admin@R1# set class-of-service interfaces ge-0/0/0 scheduler-map WAN",
+                    "admin@R1# set class-of-service interfaces ge-0/0/0 shaping-rate 50m",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Queue `strict-high` dilayani lebih dulu dan bisa membuat queue lain kelaparan. Batasi dengan `shaping-rate` atau policer.",
+                      en: "A `strict-high` queue is served first and can starve the others. Limit it with `shaping-rate` or a policer.",
+                    },
+                    {
+                      id: "`transmit-rate` bukan batas atas. Queue boleh memakai sisa bandwidth yang tidak dipakai.",
+                      en: "`transmit-rate` is not a ceiling. A queue may use bandwidth others leave idle.",
+                    },
+                    {
+                      id: "**Drop profile** membuang sebagian paket lebih awal (RED). Tanpa itu, paket dibuang hanya saat queue penuh (**tail drop**).",
+                      en: "A **drop profile** drops some packets early (RED). Without one, packets are dropped only when the queue is full (**tail drop**).",
+                    },
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Rewrite rule** menulis DSCP atau 802.1p saat paket keluar, menurut forwarding class dan PLP-nya. Tanpa rewrite, tanda asli paket tidak berubah, dan router berikutnya bisa salah mengelompokkannya.",
+                    en: "A **rewrite rule** writes the DSCP or 802.1p on the way out, based on the forwarding class and PLP. Without it, the original marking stays, and the next router may classify the packet wrongly.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Rewrite DSCP", en: "Rewriting DSCP" },
+                  code: [
+                    "admin@R1# set class-of-service rewrite-rules dscp TANDAI forwarding-class expedited-forwarding loss-priority low code-point ef",
+                    "admin@R1# set class-of-service rewrite-rules dscp TANDAI forwarding-class assured-forwarding loss-priority low code-point af31",
+                    "admin@R1# set class-of-service rewrite-rules dscp TANDAI forwarding-class assured-forwarding loss-priority high code-point af32",
+                    "admin@R1# set class-of-service interfaces ge-0/0/0 unit 0 rewrite-rules dscp TANDAI",
+                  ].join('\n'),
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show class-of-service interface ge-0/0/0",
+              note: {
+                id: "Scheduler map, classifier, dan rewrite rule yang aktif.",
+                en: "The active scheduler map, classifier, and rewrite rule.",
+              },
+            },
+            {
+              cmd: "show interfaces queue ge-0/0/0",
+              note: {
+                id: "Paket yang antre, dikirim, dan dibuang per queue.",
+                en: "Queued, sent, and dropped packets per queue.",
+              },
+            },
+            {
+              cmd: "show class-of-service forwarding-class",
+              note: { id: "Forwarding class dan nomor queue-nya.", en: "Forwarding classes and their queue numbers." },
+            },
+            {
+              cmd: "show class-of-service classifier name KELAS",
+              note: { id: "Pemetaan DSCP ke kelas dan PLP.", en: "The DSCP mapping to class and PLP." },
+            },
+            {
+              cmd: "show firewall filter PILAH",
+              note: { id: "Counter dan paket yang terkena policer.", en: "Counters and packets hit by the policer." },
+            },
+          ],
+          takeaways: [
+            {
+              id: "Forwarding class menentukan queue, PLP menentukan urutan pembuangan.",
+              en: "The forwarding class picks the queue; PLP sets the drop order.",
+            },
+            {
+              id: "BA classifier untuk bagian dalam, MF classifier untuk tepi.",
+              en: "BA classifiers for the inside, MF classifiers for the edge.",
+            },
+            {
+              id: "Buat scheduler untuk setiap kelas yang Anda pakai.",
+              en: "Create a scheduler for every class you use.",
+            },
+            { id: "Batasi queue `strict-high`.", en: "Limit the `strict-high` queue." },
+            {
+              id: "Scheduler map dan rewrite rule bekerja di interface keluar.",
+              en: "Scheduler maps and rewrite rules work on the outgoing interface.",
+            },
+          ],
+          lab: {
+            title: { id: "CoS di link WAN 50 Mbps", en: "CoS on a 50 Mbps WAN link" },
+            goal: {
+              id: "R1 mengelompokkan trafik di tepi dengan firewall filter, lalu menandainya dengan DSCP. R2 membaca DSCP itu dengan BA classifier. Suara dilayani lebih dulu tetapi dibatasi 20%, dan aplikasi bisnis mendapat jatah 40%.",
+              en: "R1 classifies traffic at the edge with a firewall filter, then marks it with DSCP. R2 reads that DSCP with a BA classifier. Voice is served first but capped at 20%, and business applications get a 40% share.",
+            },
+            topology: {
+              height: 360,
+              nodes: [
+                {
+                  name: "PHONE1",
+                  type: "pc",
+                  x: 90,
+                  y: 85,
+                  notes: ["172.27.30.10/24"],
+                },
+                {
+                  name: "PC1",
+                  type: "pc",
+                  x: 90,
+                  y: 285,
+                  notes: ["172.27.31.10/24"],
+                },
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 290,
+                  y: 185,
+                  notes: ["Lo0: 10.255.12.1"],
+                },
+                {
+                  name: "R2",
+                  type: "router",
+                  x: 620,
+                  y: 285,
+                  notes: ["Lo0: 10.255.12.2"],
+                },
+                {
+                  name: "SRV1",
+                  type: "server",
+                  x: 620,
+                  y: 75,
+                  notes: ["172.27.50.10/24"],
+                },
+              ],
+              links: [
+                {
+                  a: "PHONE1",
+                  b: "R1",
+                  bPort: "ge-0/0/1",
+                  net: "172.27.30.0/24",
+                },
+                {
+                  a: "PC1",
+                  b: "R1",
+                  bPort: "ge-0/0/2",
+                  net: "172.27.31.0/24",
+                },
+                {
+                  a: "R1",
+                  b: "R2",
+                  aPort: "ge-0/0/0",
+                  bPort: "ge-0/0/0",
+                  net: "10.12.0.0/30",
+                },
+                {
+                  a: "R2",
+                  b: "SRV1",
+                  aPort: "ge-0/0/1",
+                  net: "172.27.50.0/24",
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "R1",
+                code: [
+                  "set system host-name R1",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.12.1/32",
+                  "set interfaces ge-0/0/0 description \"WAN 50 Mbps\"",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.12.0.1/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 172.27.30.1/24",
+                  "set interfaces ge-0/0/1 unit 0 family inet filter input DARI-SUARA",
+                  "set interfaces ge-0/0/2 unit 0 family inet address 172.27.31.1/24",
+                  "set interfaces ge-0/0/2 unit 0 family inet filter input DARI-DATA",
+                  "#",
+                  "set firewall policer BATAS-SUARA if-exceeding bandwidth-limit 10m",
+                  "set firewall policer BATAS-SUARA if-exceeding burst-size-limit 100k",
+                  "set firewall policer BATAS-SUARA then discard",
+                  "set firewall family inet filter DARI-SUARA term rtp from protocol udp",
+                  "set firewall family inet filter DARI-SUARA term rtp from dscp ef",
+                  "set firewall family inet filter DARI-SUARA term rtp then policer BATAS-SUARA",
+                  "set firewall family inet filter DARI-SUARA term rtp then forwarding-class expedited-forwarding",
+                  "set firewall family inet filter DARI-SUARA term rtp then loss-priority low",
+                  "set firewall family inet filter DARI-SUARA term rtp then accept",
+                  "set firewall family inet filter DARI-SUARA term lain then forwarding-class best-effort",
+                  "set firewall family inet filter DARI-SUARA term lain then accept",
+                  "set firewall family inet filter DARI-DATA term bisnis from protocol tcp",
+                  "set firewall family inet filter DARI-DATA term bisnis from destination-port 443",
+                  "set firewall family inet filter DARI-DATA term bisnis then forwarding-class assured-forwarding",
+                  "set firewall family inet filter DARI-DATA term bisnis then loss-priority low",
+                  "set firewall family inet filter DARI-DATA term bisnis then accept",
+                  "set firewall family inet filter DARI-DATA term lain then forwarding-class best-effort",
+                  "set firewall family inet filter DARI-DATA term lain then accept",
+                  "#",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/2.0 passive",
+                  "#",
+                  "set class-of-service schedulers SUARA priority strict-high",
+                  "set class-of-service schedulers SUARA shaping-rate percent 20",
+                  "set class-of-service schedulers BISNIS transmit-rate percent 40",
+                  "set class-of-service schedulers BISNIS buffer-size percent 40",
+                  "set class-of-service schedulers KONTROL transmit-rate percent 5",
+                  "set class-of-service schedulers KONTROL buffer-size percent 5",
+                  "set class-of-service schedulers SISA transmit-rate remainder",
+                  "set class-of-service schedulers SISA buffer-size remainder",
+                  "set class-of-service scheduler-maps WAN forwarding-class expedited-forwarding scheduler SUARA",
+                  "set class-of-service scheduler-maps WAN forwarding-class assured-forwarding scheduler BISNIS",
+                  "set class-of-service scheduler-maps WAN forwarding-class network-control scheduler KONTROL",
+                  "set class-of-service scheduler-maps WAN forwarding-class best-effort scheduler SISA",
+                  "set class-of-service interfaces ge-0/0/0 scheduler-map WAN",
+                  "set class-of-service interfaces ge-0/0/0 shaping-rate 50m",
+                  "set class-of-service interfaces ge-0/0/0 unit 0 rewrite-rules dscp TANDAI",
+                  "set class-of-service interfaces ge-0/0/0 unit 0 classifiers dscp KELAS",
+                  "#",
+                  "set class-of-service classifiers dscp KELAS import default",
+                  "set class-of-service classifiers dscp KELAS forwarding-class expedited-forwarding loss-priority low code-points ef",
+                  "set class-of-service classifiers dscp KELAS forwarding-class assured-forwarding loss-priority low code-points af31",
+                  "set class-of-service classifiers dscp KELAS forwarding-class assured-forwarding loss-priority high code-points [ af32 af33 ]",
+                  "set class-of-service rewrite-rules dscp TANDAI import default",
+                  "set class-of-service rewrite-rules dscp TANDAI forwarding-class expedited-forwarding loss-priority low code-point ef",
+                  "set class-of-service rewrite-rules dscp TANDAI forwarding-class assured-forwarding loss-priority low code-point af31",
+                  "set class-of-service rewrite-rules dscp TANDAI forwarding-class assured-forwarding loss-priority high code-point af32",
+                ].join('\n'),
+              },
+              {
+                device: "R2",
+                code: [
+                  "set system host-name R2",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.12.2/32",
+                  "set interfaces ge-0/0/0 description \"WAN 50 Mbps\"",
+                  "set interfaces ge-0/0/0 unit 0 family inet address 10.12.0.2/30",
+                  "set interfaces ge-0/0/1 unit 0 family inet address 172.27.50.1/24",
+                  "#",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/0.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface ge-0/0/1.0 passive",
+                  "#",
+                  "set class-of-service schedulers SUARA priority strict-high",
+                  "set class-of-service schedulers SUARA shaping-rate percent 20",
+                  "set class-of-service schedulers BISNIS transmit-rate percent 40",
+                  "set class-of-service schedulers BISNIS buffer-size percent 40",
+                  "set class-of-service schedulers KONTROL transmit-rate percent 5",
+                  "set class-of-service schedulers KONTROL buffer-size percent 5",
+                  "set class-of-service schedulers SISA transmit-rate remainder",
+                  "set class-of-service schedulers SISA buffer-size remainder",
+                  "set class-of-service scheduler-maps WAN forwarding-class expedited-forwarding scheduler SUARA",
+                  "set class-of-service scheduler-maps WAN forwarding-class assured-forwarding scheduler BISNIS",
+                  "set class-of-service scheduler-maps WAN forwarding-class network-control scheduler KONTROL",
+                  "set class-of-service scheduler-maps WAN forwarding-class best-effort scheduler SISA",
+                  "set class-of-service interfaces ge-0/0/0 scheduler-map WAN",
+                  "set class-of-service interfaces ge-0/0/0 shaping-rate 50m",
+                  "set class-of-service interfaces ge-0/0/0 unit 0 rewrite-rules dscp TANDAI",
+                  "set class-of-service interfaces ge-0/0/0 unit 0 classifiers dscp KELAS",
+                  "#",
+                  "set class-of-service classifiers dscp KELAS import default",
+                  "set class-of-service classifiers dscp KELAS forwarding-class expedited-forwarding loss-priority low code-points ef",
+                  "set class-of-service classifiers dscp KELAS forwarding-class assured-forwarding loss-priority low code-points af31",
+                  "set class-of-service classifiers dscp KELAS forwarding-class assured-forwarding loss-priority high code-points [ af32 af33 ]",
+                  "set class-of-service rewrite-rules dscp TANDAI import default",
+                  "set class-of-service rewrite-rules dscp TANDAI forwarding-class expedited-forwarding loss-priority low code-point ef",
+                  "set class-of-service rewrite-rules dscp TANDAI forwarding-class assured-forwarding loss-priority low code-point af31",
+                  "set class-of-service rewrite-rules dscp TANDAI forwarding-class assured-forwarding loss-priority high code-point af32",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show class-of-service interface ge-0/0/0` di R1 menampilkan scheduler map WAN, classifier KELAS, dan rewrite rule TANDAI.",
+                en: "`show class-of-service interface ge-0/0/0` on R1 shows scheduler map WAN, classifier KELAS, and rewrite rule TANDAI.",
+              },
+              {
+                id: "Buka HTTPS dari PC1 ke SRV1. Counter queue `assured-forwarding` naik di `show interfaces queue ge-0/0/0`.",
+                en: "Open HTTPS from PC1 to SRV1. The `assured-forwarding` queue counters rise in `show interfaces queue ge-0/0/0`.",
+              },
+              {
+                id: "Penuhi link dengan iperf dari PC1. Paket yang dibuang muncul di queue `best-effort`, bukan di `expedited-forwarding`.",
+                en: "Fill the link with iperf from PC1. Drops appear in the `best-effort` queue, not in `expedited-forwarding`.",
+              },
+              {
+                id: "Tangkap paket di SRV1. HTTPS dari PC1 tiba dengan DSCP af31, walau PC1 mengirimnya tanpa tanda.",
+                en: "Capture packets on SRV1. HTTPS from PC1 arrives with DSCP af31, although PC1 sent it unmarked.",
+              },
+              {
+                id: "Hapus rewrite rule di R1 dan ulangi. HTTPS tiba dengan DSCP 0.",
+                en: "Remove the rewrite rule on R1 and repeat. HTTPS arrives with DSCP 0.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: { id: "Apa yang ditentukan oleh forwarding class?", en: "What does the forwarding class determine?" },
+              options: [
+                { id: "Alamat next hop paket", en: "The packet's next-hop address" },
+                { id: "Queue saat keluar", en: "The outgoing queue" },
+                { id: "Jalur routing yang dipilih", en: "The chosen routing path" },
+                { id: "Panjang maksimum paket", en: "The maximum packet size" },
+              ],
+              answer: 1,
+              why: { id: "Peluang dibuangnya ditentukan oleh PLP.", en: "The drop likelihood depends on PLP." },
+            },
+            {
+              q: { id: "Apa fungsi packet loss priority?", en: "What does the packet loss priority do?" },
+              options: [
+                { id: "Menentukan urutan pelayanan antar queue", en: "Decides the service order between queues" },
+                { id: "Menentukan paket yang dibuang lebih dulu", en: "Decides which packets are dropped first" },
+                { id: "Menghitung paket hilang di jalur WAN", en: "Counts packets lost on the WAN path" },
+                { id: "Mengirim ulang paket TCP yang hilang", en: "Resends lost TCP packets" },
+              ],
+              answer: 1,
+              why: {
+                id: "PLP `high` bisa memakai drop profile yang lebih agresif.",
+                en: "PLP `high` can use a more aggressive drop profile.",
+              },
+            },
+            {
+              q: {
+                id: "Jenis classifier mana yang membaca DSCP yang sudah ada di paket?",
+                en: "Which classifier reads the DSCP already in the packet?",
+              },
+              options: [
+                { id: "Behavior aggregate", en: "Behavior aggregate" },
+                { id: "Drop profile", en: "Drop profile" },
+                { id: "Multifield", en: "Multifield" },
+                { id: "Rewrite rule", en: "Rewrite rule" },
+              ],
+              answer: 0,
+              why: {
+                id: "Multifield classifier memeriksa alamat, port, dan field lain lewat firewall filter.",
+                en: "A multifield classifier checks addresses, ports, and other fields through a firewall filter.",
+              },
+            },
+            {
+              q: {
+                id: "BA dan MF classifier memberi kelas berbeda untuk paket yang sama. Mana yang dipakai?",
+                en: "The BA and MF classifiers give one packet different classes. Which is used?",
+              },
+              options: [
+                { id: "Hasil BA classifier", en: "The BA classifier's result" },
+                { id: "Kelas dengan nomor queue terkecil", en: "The class with the lowest queue number" },
+                { id: "`best-effort`, karena keduanya bertentangan", en: "`best-effort`, because they conflict" },
+                { id: "Hasil MF classifier", en: "The MF classifier's result" },
+              ],
+              answer: 3,
+              why: {
+                id: "Filter diproses setelah BA classifier, sehingga hasilnya menimpa.",
+                en: "The filter runs after the BA classifier, so its result overrides it.",
+              },
+            },
+            {
+              q: {
+                id: "Tempat terbaik untuk multifield classifier adalah?",
+                en: "Where does a multifield classifier fit best?",
+              },
+              options: [
+                { id: "Interface loopback semua router", en: "The loopback of every router" },
+                { id: "Interface keluar di setiap router inti", en: "Egress on every core router" },
+                { id: "Hanya di link antar data center", en: "Only on data center interconnects" },
+                { id: "Interface masuk di tepi jaringan", en: "Ingress at the network edge" },
+              ],
+              answer: 3,
+              why: {
+                id: "Tepi jaringan belum bisa mempercayai tanda dari host. Bagian dalam cukup memakai BA.",
+                en: "The edge cannot trust host markings yet. Inside, BA is enough.",
+              },
+            },
+            {
+              q: {
+                id: "Anda memindahkan trafik ke `assured-forwarding` tanpa membuat scheduler. Apa risikonya?",
+                en: "You move traffic to `assured-forwarding` without a scheduler. What is the risk?",
+              },
+              options: [
+                { id: "Commit gagal karena map tidak lengkap", en: "The commit fails because the map is incomplete" },
+                { id: "Paketnya ditandai ulang menjadi EF", en: "Its packets are re-marked as EF" },
+                { id: "Trafik itu selalu dilayani paling dulu", en: "The traffic is always served first" },
+                { id: "Kelas itu tidak punya jatah bandwidth", en: "The class has no reserved bandwidth" },
+              ],
+              answer: 3,
+              why: {
+                id: "Scheduler default hanya memberi 95% ke `best-effort` dan 5% ke `network-control`.",
+                en: "The default scheduler gives 95% to `best-effort` and 5% to `network-control`.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa jatah default untuk `network-control`?",
+                en: "What is the default share for `network-control`?",
+              },
+              options: [
+                { id: "5%", en: "5%" },
+                { id: "50%", en: "50%" },
+                { id: "95%", en: "95%" },
+                { id: "25%", en: "25%" },
+              ],
+              answer: 0,
+              why: { id: "Sisanya, 95%, untuk `best-effort`.", en: "The remaining 95% goes to `best-effort`." },
+            },
+            {
+              q: { id: "`burst-size-limit` ditulis dalam satuan apa?", en: "What unit does `burst-size-limit` use?" },
+              options: [
+                { id: "Milidetik", en: "Milliseconds" },
+                { id: "Paket", en: "Packets" },
+                { id: "Bit per detik", en: "Bits per second" },
+                { id: "Byte", en: "Bytes" },
+              ],
+              answer: 3,
+              why: {
+                id: "`bandwidth-limit` memakai bit per detik, jadi hati-hati saat menghitung.",
+                en: "`bandwidth-limit` uses bits per second, so take care when calculating.",
+              },
+            },
+            {
+              q: {
+                id: "Policer berisi `then loss-priority high`. Apa yang terjadi pada paket yang melebihi batas saat link kosong?",
+                en: "A policer has `then loss-priority high`. What happens to excess packets when the link is idle?",
+              },
+              options: [
+                { id: "Ditahan sampai laju turun", en: "They wait until the rate falls" },
+                { id: "Dikembalikan ke pengirim", en: "They return to the sender" },
+                { id: "Langsung dibuang", en: "They are dropped at once" },
+                { id: "Tetap dikirim", en: "They are still sent" },
+              ],
+              answer: 3,
+              why: {
+                id: "Paket itu hanya lebih mudah dibuang saat queue mulai penuh.",
+                en: "They are only more likely to be dropped when the queue fills.",
+              },
+            },
+            {
+              q: { id: "Policer mana yang memakai CIR dan PIR?", en: "Which policer uses both a CIR and a PIR?" },
+              options: [
+                { id: "Two-rate three-color", en: "Two-rate three-color" },
+                { id: "Storm control", en: "Storm control" },
+                { id: "Two-color", en: "Two-color" },
+                { id: "Single-rate three-color", en: "Single-rate three-color" },
+              ],
+              answer: 0,
+              why: {
+                id: "Single-rate memakai satu laju dengan dua ukuran burst (CBS dan EBS).",
+                en: "Single-rate uses one rate with two burst sizes (CBS and EBS).",
+              },
+            },
+            {
+              q: {
+                id: "Download TCP jauh lebih lambat dari `bandwidth-limit` policer. Apa yang perlu dicek dulu?",
+                en: "TCP downloads run far below a policer's `bandwidth-limit`. What do you check first?",
+              },
+              options: [
+                { id: "`host-outbound-traffic` di router", en: "`host-outbound-traffic` on the router" },
+                { id: "Rewrite rule yang belum dipasang", en: "A missing rewrite rule" },
+                { id: "`burst-size-limit` terlalu kecil", en: "A `burst-size-limit` that is too small" },
+                { id: "Nomor queue `best-effort`", en: "The queue number of `best-effort`" },
+              ],
+              answer: 2,
+              why: {
+                id: "TCP mengirim dalam ledakan. Burst kecil membuang paket dan window mengecil terus.",
+                en: "TCP sends in bursts. A small burst size drops packets and keeps shrinking the window.",
+              },
+            },
+            {
+              q: {
+                id: "Objek mana yang menghubungkan forwarding class dengan scheduler?",
+                en: "Which object ties a forwarding class to a scheduler?",
+              },
+              options: [
+                { id: "Drop profile", en: "Drop profile" },
+                { id: "Classifier", en: "Classifier" },
+                { id: "Scheduler map", en: "Scheduler map" },
+                { id: "Code-point alias", en: "Code-point alias" },
+              ],
+              answer: 2,
+              why: {
+                id: "Scheduler map lalu dipasang di interface keluar.",
+                en: "The scheduler map is then applied to the outgoing interface.",
+              },
+            },
+            {
+              q: {
+                id: "Queue punya `transmit-rate percent 40`, dan queue lain kosong. Berapa yang bisa dipakainya?",
+                en: "A queue has `transmit-rate percent 40`, and the others are empty. How much can it use?",
+              },
+              options: [
+                { id: "Lebih dari 40%", en: "More than 40%" },
+                { id: "Kurang dari 40%, karena ada cadangan", en: "Less than 40%, because of a reserve" },
+                { id: "Tepat 40%, walau link kosong", en: "Exactly 40%, even on an idle link" },
+                { id: "Nol, sampai queue lain terisi", en: "Nothing, until other queues fill" },
+              ],
+              answer: 0,
+              why: {
+                id: "`transmit-rate` adalah jaminan minimum. Pakai `shaping-rate` atau `exact` untuk membatasinya.",
+                en: "`transmit-rate` is a guaranteed minimum. Use `shaping-rate` or `exact` to cap it.",
+              },
+            },
+            {
+              q: {
+                id: "Apa bahaya queue `strict-high` tanpa batas?",
+                en: "What is the danger of an unlimited `strict-high` queue?",
+              },
+              options: [
+                { id: "Paket suara tiba berurutan terbalik", en: "Voice packets arrive in reverse order" },
+                { id: "DSCP paket dihapus saat keluar", en: "The DSCP is erased on the way out" },
+                { id: "Queue lain bisa kelaparan", en: "Other queues can starve" },
+                { id: "Semua paket mendapat PLP `high`", en: "All packets get PLP `high`" },
+              ],
+              answer: 2,
+              why: {
+                id: "Batasi laju suara agar kelas lain tetap mendapat giliran.",
+                en: "Limit the voice rate so other classes still get a turn.",
+              },
+            },
+            {
+              q: {
+                id: "Apa yang terjadi pada queue tanpa drop profile khusus saat penuh?",
+                en: "What happens to a full queue without a custom drop profile?",
+              },
+              options: [
+                { id: "Paket dipindahkan ke queue 0", en: "Packets move to queue 0" },
+                { id: "RED dengan peluang 50%", en: "RED at 50% probability" },
+                { id: "Tail drop", en: "Tail drop" },
+                { id: "Interface mengirim pause ke semua host", en: "The interface sends pause frames to all hosts" },
+              ],
+              answer: 2,
+              why: {
+                id: "Semua paket baru dibuang sampai ada tempat. Drop profile membuang lebih awal dan bertahap.",
+                en: "All new packets are dropped until space frees up. Drop profiles drop earlier and gradually.",
+              },
+            },
+            {
+              q: {
+                id: "Drop profile `fill-level [ 40 80 ]` dan `drop-probability [ 0 100 ]` memakai `interpolate`. Berapa peluang buang saat queue terisi 60%?",
+                en: "A drop profile interpolates `fill-level [ 40 80 ]` with `drop-probability [ 0 100 ]`. What is the drop probability at 60% full?",
+              },
+              options: [
+                { id: "60%", en: "60%" },
+                { id: "50%", en: "50%" },
+                { id: "0%", en: "0%" },
+                { id: "100%", en: "100%" },
+              ],
+              answer: 1,
+              why: {
+                id: "60 tepat di tengah antara 40 dan 80, sehingga peluangnya di tengah antara 0 dan 100.",
+                en: "60 is halfway between 40 and 80, so the probability is halfway between 0 and 100.",
+              },
+            },
+            {
+              q: {
+                id: "R1 mengelompokkan suara dengan benar, tetapi R2 memasukkannya ke `best-effort`. DSCP paket dari host bernilai 0. Apa yang kurang di R1?",
+                en: "R1 classifies voice correctly, but R2 puts it in `best-effort`. The host sends DSCP 0. What is missing on R1?",
+              },
+              options: [
+                { id: "BA classifier di interface keluar", en: "A BA classifier on the outgoing interface" },
+                { id: "Rewrite rule di interface keluar", en: "A rewrite rule on the outgoing interface" },
+                { id: "Policer di interface masuk", en: "A policer on the incoming interface" },
+                { id: "`strict-high` di scheduler R1", en: "`strict-high` in R1's scheduler" },
+              ],
+              answer: 1,
+              why: {
+                id: "Forwarding class hanya berlaku di dalam satu router. Router berikutnya membaca DSCP.",
+                en: "A forwarding class exists only inside one router. The next router reads the DSCP.",
+              },
+            },
+            {
+              q: {
+                id: "Link fisik 1 Gbps, tetapi langganan WAN hanya 50 Mbps. Apa yang membuat scheduler bekerja benar?",
+                en: "The port runs at 1 Gbps, but the WAN service is 50 Mbps. What makes the schedulers work properly?",
+              },
+              options: [
+                { id: "`speed 10m` di port fisik", en: "`speed 10m` on the physical port" },
+                { id: "Policer 50 Mbps di interface masuk", en: "A 50 Mbps policer on the incoming interface" },
+                { id: "`shaping-rate 50m` di interface", en: "`shaping-rate 50m` on the interface" },
+                { id: "`transmit-rate percent 5` di semua queue", en: "`transmit-rate percent 5` on all queues" },
+              ],
+              answer: 2,
+              why: {
+                id: "Tanpa shaping, antrean terjadi di jaringan ISP, yang tidak mengenal kelas Anda.",
+                en: "Without shaping, queuing happens in the ISP network, which does not know your classes.",
+              },
+            },
+            {
+              q: {
+                id: "Perintah mana yang menampilkan paket yang dibuang per queue?",
+                en: "Which command shows drops per queue?",
+              },
+              options: [
+                { id: "`show route forwarding-table`", en: "`show route forwarding-table`" },
+                { id: "`show interfaces queue ge-0/0/0`", en: "`show interfaces queue ge-0/0/0`" },
+                { id: "`show firewall log`", en: "`show firewall log`" },
+                { id: "`show class-of-service rewrite-rule`", en: "`show class-of-service rewrite-rule`" },
+              ],
+              answer: 1,
+              why: {
+                id: "Bandingkan kolom `Tail-dropped packets` dan `RED-dropped packets`.",
+                en: "Compare the `Tail-dropped packets` and `RED-dropped packets` counters.",
+              },
+            },
+            {
+              q: { id: "Di arah mana scheduler map bekerja?", en: "In which direction does a scheduler map work?" },
+              options: [
+                { id: "Trafik keluar dari interface", en: "Traffic leaving the interface" },
+                { id: "Kedua arah dengan jatah yang sama", en: "Both directions with equal shares" },
+                { id: "Trafik menuju Routing Engine", en: "Traffic toward the Routing Engine" },
+                { id: "Trafik masuk ke interface", en: "Traffic entering the interface" },
+              ],
+              answer: 0,
+              why: {
+                id: "Antrean terbentuk saat trafik yang akan keluar melebihi kecepatan link.",
+                en: "Queues form when outgoing traffic exceeds the link speed.",
+              },
+            },
+          ],
+        },
+        {
+          id: "juniper-13",
+          title: { id: "EVPN-VXLAN di Junos", en: "EVPN-VXLAN on Junos" },
+          summary: {
+            id: "Underlay dan overlay, VNI dan VTEP, tipe rute EVPN, gateway di IRB, multihoming dengan ESI, serta cara memeriksa fabric.",
+            en: "Underlay and overlay, VNIs and VTEPs, EVPN route types, gateways on IRB, multihoming with an ESI, and how to check the fabric.",
+          },
+          sections: [
+            {
+              title: { id: "Underlay dan overlay", en: "Underlay and overlay" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**VXLAN** membungkus frame Layer 2 di dalam paket UDP port 4789, sehingga satu VLAN bisa ada di switch yang dipisahkan jaringan Layer 3. **EVPN** adalah control plane-nya: BGP membagikan alamat MAC dan IP, sehingga switch tidak perlu belajar dengan flooding.",
+                    en: "**VXLAN** wraps Layer 2 frames in UDP port 4789 packets, so one VLAN can live on switches separated by a Layer 3 network. **EVPN** is the control plane: BGP shares MAC and IP addresses, so switches do not have to learn by flooding.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Bagian fabric EVPN-VXLAN", en: "Parts of an EVPN-VXLAN fabric" },
+                  head: [
+                    { id: "Bagian", en: "Part" },
+                    { id: "Tugas", en: "Purpose" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Underlay", en: "Underlay" },
+                      { id: "Menghubungkan loopback semua switch", en: "Connects the loopbacks of all switches" },
+                    ],
+                    [
+                      { id: "Overlay", en: "Overlay" },
+                      { id: "Sesi BGP dengan `family evpn signaling`", en: "BGP sessions with `family evpn signaling`" },
+                    ],
+                    [
+                      { id: "VTEP", en: "VTEP" },
+                      {
+                        id: "Membungkus dan membuka VXLAN, biasanya di `lo0.0`",
+                        en: "Wraps and unwraps VXLAN, usually on `lo0.0`",
+                      },
+                    ],
+                    [
+                      { id: "VNI", en: "VNI" },
+                      {
+                        id: "Nomor segmen 24 bit, pengganti VLAN di fabric",
+                        en: "The 24-bit segment number that replaces the VLAN in the fabric",
+                      },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Underlay boleh memakai OSPF, IS-IS, atau EBGP. Contoh di sini memakai OSPF dan IBGP dengan spine sebagai **route reflector**, karena lebih mudah dibaca. Fabric besar sering memakai EBGP.",
+                    en: "The underlay can be OSPF, IS-IS, or EBGP. The examples here use OSPF and IBGP with the spines as **route reflectors**, because that is easier to read. Large fabrics often use EBGP.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Underlay dan overlay di leaf", en: "Underlay and overlay on a leaf" },
+                  code: [
+                    "admin@LEAF1# set interfaces et-0/0/48 mtu 9192",
+                    "admin@LEAF1# set interfaces et-0/0/48 unit 0 family inet address 10.13.11.2/30",
+                    "admin@LEAF1# set interfaces lo0 unit 0 family inet address 10.255.13.11/32",
+                    "admin@LEAF1# set protocols ospf area 0.0.0.0 interface et-0/0/48.0 interface-type p2p",
+                    "admin@LEAF1# set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                    "admin@LEAF1# set routing-options autonomous-system 65013",
+                    "admin@LEAF1# set protocols bgp group OVERLAY type internal",
+                    "admin@LEAF1# set protocols bgp group OVERLAY local-address 10.255.13.11",
+                    "admin@LEAF1# set protocols bgp group OVERLAY family evpn signaling",
+                    "admin@LEAF1# set protocols bgp group OVERLAY neighbor 10.255.13.1",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "VXLAN menambah sekitar **50 byte**. Naikkan MTU di semua link underlay, karena paket VXLAN tidak difragmentasi oleh switch.",
+                      en: "VXLAN adds about **50 bytes**. Raise the MTU on every underlay link, because switches do not fragment VXLAN packets.",
+                    },
+                    {
+                      id: "Pasang policy `load-balance per-packet` di forwarding table agar trafik memakai semua spine.",
+                      en: "Apply a `load-balance per-packet` policy to the forwarding table so traffic uses every spine.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "VLAN, VNI, dan tipe rute EVPN", en: "VLANs, VNIs, and EVPN route types" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Setiap VLAN dipetakan ke satu **VNI**. **Route distinguisher (RD)** membuat rute setiap leaf unik, dan **route target (RT)** menentukan leaf mana yang mengimpornya.",
+                    en: "Each VLAN maps to one **VNI**. The **route distinguisher (RD)** makes each leaf's routes unique, and the **route target (RT)** decides which leaves import them.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "EVPN dan pemetaan VNI", en: "EVPN and the VNI mapping" },
+                  code: [
+                    "admin@LEAF1# set switch-options vtep-source-interface lo0.0",
+                    "admin@LEAF1# set switch-options route-distinguisher 10.255.13.11:1",
+                    "admin@LEAF1# set switch-options vrf-target target:65013:1",
+                    "admin@LEAF1# set protocols evpn encapsulation vxlan",
+                    "admin@LEAF1# set protocols evpn extended-vni-list all",
+                    "admin@LEAF1# set vlans STAF vlan-id 10",
+                    "admin@LEAF1# set vlans STAF vxlan vni 10010",
+                  ].join('\n'),
+                },
+                {
+                  type: "table",
+                  caption: { id: "Tipe rute EVPN", en: "EVPN route types" },
+                  head: [
+                    { id: "Tipe", en: "Type" },
+                    { id: "Isi", en: "Contents" },
+                    { id: "Kegunaan", en: "Use" },
+                  ],
+                  rows: [
+                    [
+                      { id: "1", en: "1" },
+                      { id: "Ethernet auto-discovery", en: "Ethernet auto-discovery" },
+                      {
+                        id: "Load balancing dan konvergensi cepat untuk ESI",
+                        en: "Load balancing and fast convergence for an ESI",
+                      },
+                    ],
+                    [
+                      { id: "2", en: "2" },
+                      { id: "MAC dan IP host", en: "Host MAC and IP" },
+                      { id: "Lokasi host dan ARP suppression", en: "Host location and ARP suppression" },
+                    ],
+                    [
+                      { id: "3", en: "3" },
+                      { id: "Inclusive multicast", en: "Inclusive multicast" },
+                      { id: "Daftar VTEP untuk trafik BUM", en: "The VTEP list for BUM traffic" },
+                    ],
+                    [
+                      { id: "4", en: "4" },
+                      { id: "Ethernet segment", en: "Ethernet segment" },
+                      { id: "Menemukan leaf di ESI yang sama, memilih DF", en: "Finds leaves on the same ESI and elects the DF" },
+                    ],
+                    [
+                      { id: "5", en: "5" },
+                      { id: "IP prefix", en: "IP prefix" },
+                      { id: "Routing antar subnet atau ke luar fabric", en: "Routing between subnets or out of the fabric" },
+                    ],
+                  ],
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "**BUM** adalah broadcast, unknown unicast, dan multicast. Junos mengirimnya ke semua VTEP yang diketahui dari rute Type 3 (**ingress replication**).",
+                      en: "**BUM** is broadcast, unknown unicast, and multicast. Junos sends it to every VTEP learned from Type 3 routes (**ingress replication**).",
+                    },
+                    {
+                      id: "RD harus berbeda di setiap leaf, sedangkan RT harus sama.",
+                      en: "The RD must differ per leaf, while the RT must match.",
+                    },
+                    {
+                      id: "Contoh ini memakai instance bawaan (`default-switch`). Banyak desain yang lebih baru memakai instance **MAC-VRF**.",
+                      en: "These examples use the built-in instance (`default-switch`). Many newer designs use **MAC-VRF** instances.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Gateway dan Type 5", en: "Gateways and Type 5" },
+              blocks: [
+                {
+                  type: "table",
+                  caption: { id: "Letak gateway", en: "Where the gateway lives" },
+                  head: [
+                    { id: "Desain", en: "Design" },
+                    { id: "Gateway", en: "Gateway" },
+                    { id: "Sifat", en: "Notes" },
+                  ],
+                  rows: [
+                    [
+                      { id: "CRB (centrally routed)", en: "CRB (centrally routed)" },
+                      { id: "Di spine", en: "On the spines" },
+                      { id: "Leaf hanya Layer 2", en: "Leaves do Layer 2 only" },
+                    ],
+                    [
+                      { id: "ERB (edge routed)", en: "ERB (edge routed)" },
+                      { id: "Di setiap leaf", en: "On every leaf" },
+                      { id: "Routing terjadi di dekat host", en: "Routing happens close to the host" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Semua leaf memakai **gateway yang sama**, sehingga host bisa pindah leaf tanpa mengubah konfigurasi. Dengan `virtual-gateway-address`, setiap leaf punya IP unik dan satu IP gateway bersama.",
+                    en: "All leaves share **the same gateway**, so a host can move between leaves without changes. With `virtual-gateway-address`, each leaf has a unique IP plus one shared gateway IP.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "IRB, VRF, dan rute Type 5", en: "IRB, a VRF, and Type 5 routes" },
+                  code: [
+                    "admin@LEAF1# set interfaces irb unit 10 family inet address 172.28.10.2/24 virtual-gateway-address 172.28.10.1",
+                    "admin@LEAF1# set vlans STAF l3-interface irb.10",
+                    "admin@LEAF1# set routing-instances KANTOR instance-type vrf",
+                    "admin@LEAF1# set routing-instances KANTOR interface irb.10",
+                    "admin@LEAF1# set routing-instances KANTOR route-distinguisher 10.255.13.11:100",
+                    "admin@LEAF1# set routing-instances KANTOR vrf-target target:65013:100",
+                    "admin@LEAF1# set routing-instances KANTOR protocols evpn ip-prefix-routes advertise direct-nexthop",
+                    "admin@LEAF1# set routing-instances KANTOR protocols evpn ip-prefix-routes encapsulation vxlan",
+                    "admin@LEAF1# set routing-instances KANTOR protocols evpn ip-prefix-routes vni 9001",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Type 5 memakai **VNI Layer 3** yang sama di semua leaf untuk satu VRF, di sini 9001.",
+                      en: "Type 5 uses one **Layer 3 VNI** per VRF, the same on every leaf. Here it is 9001.",
+                    },
+                    {
+                      id: "Dengan Type 5, leaf tidak perlu punya semua VLAN untuk mencapai subnet lain di VRF itu.",
+                      en: "With Type 5, a leaf does not need every VLAN to reach the other subnets in the VRF.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Multihoming dengan ESI", en: "Multihoming with an ESI" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Server bisa memakai LAG ke dua leaf tanpa Virtual Chassis atau MC-LAG. Kedua leaf memakai **ESI (Ethernet segment identifier)** dan **LACP system ID** yang sama, sehingga server melihatnya sebagai satu switch.",
+                    en: "A server can run a LAG to two leaves without a Virtual Chassis or MC-LAG. Both leaves use the same **ESI (Ethernet segment identifier)** and the same **LACP system ID**, so the server sees one switch.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "ESI-LAG, sama di kedua leaf", en: "An ESI-LAG, identical on both leaves" },
+                  code: [
+                    "admin@LEAF1# set chassis aggregated-devices ethernet device-count 1",
+                    "admin@LEAF1# set interfaces ge-0/0/1 ether-options 802.3ad ae0",
+                    "admin@LEAF1# set interfaces ae0 esi 00:13:00:00:00:00:00:00:00:01",
+                    "admin@LEAF1# set interfaces ae0 esi all-active",
+                    "admin@LEAF1# set interfaces ae0 aggregated-ether-options lacp active",
+                    "admin@LEAF1# set interfaces ae0 aggregated-ether-options lacp system-id 00:00:5e:00:53:01",
+                    "admin@LEAF1# set interfaces ae0 unit 0 family ethernet-switching interface-mode access",
+                    "admin@LEAF1# set interfaces ae0 unit 0 family ethernet-switching vlan members STAF",
+                  ].join('\n'),
+                },
+                {
+                  type: "table",
+                  caption: { id: "Mekanisme multihoming", en: "Multihoming mechanisms" },
+                  head: [
+                    { id: "Mekanisme", en: "Mechanism" },
+                    { id: "Fungsi", en: "Purpose" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Designated forwarder (DF)", en: "Designated forwarder (DF)" },
+                      {
+                        id: "Satu leaf meneruskan BUM dari fabric ke server",
+                        en: "One leaf forwards BUM from the fabric to the server",
+                      },
+                    ],
+                    [
+                      { id: "Local bias", en: "Local bias" },
+                      { id: "Leaf tidak mengembalikan BUM ke ESI yang sama", en: "A leaf does not send BUM back to the same ESI" },
+                    ],
+                    [
+                      { id: "Aliasing", en: "Aliasing" },
+                      { id: "Leaf lain membagi trafik ke kedua leaf", en: "Other leaves share traffic across both leaves" },
+                    ],
+                    [
+                      { id: "Mass withdrawal", en: "Mass withdrawal" },
+                      {
+                        id: "Satu pesan menarik semua MAC saat link ESI putus",
+                        en: "One message withdraws all MACs when the ESI link fails",
+                      },
+                    ],
+                  ],
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "ESI panjangnya 10 byte. Nilai nol berarti single-homed, dan nilai manual diawali `00`.",
+                      en: "An ESI is 10 bytes long. All zeros means single-homed, and manual values start with `00`.",
+                    },
+                    {
+                      id: "EVPN-VXLAN hanya mendukung mode **all-active**.",
+                      en: "EVPN-VXLAN supports only **all-active** mode.",
+                    },
+                    {
+                      id: "**Core isolation** aktif secara default. Jika sebuah leaf kehilangan semua sesi BGP EVPN, LACP menurunkan ESI-LAG-nya agar server memakai leaf lain.",
+                      en: "**Core isolation** is on by default. If a leaf loses all its EVPN BGP sessions, LACP brings its ESI-LAGs down so servers use the other leaf.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show bgp summary",
+              note: {
+                id: "Sesi overlay ke setiap spine dan jumlah rute EVPN.",
+                en: "Overlay sessions to each spine and the EVPN route count.",
+              },
+            },
+            {
+              cmd: "show route table bgp.evpn.0",
+              note: {
+                id: "Semua rute EVPN. Angka pertama di setiap rute adalah tipenya.",
+                en: "All EVPN routes. The first number in each route is its type.",
+              },
+            },
+            {
+              cmd: "show evpn database",
+              note: {
+                id: "MAC, IP, VNI, dan asalnya: port lokal, VTEP, atau ESI.",
+                en: "MACs, IPs, VNIs, and their source: a local port, a VTEP, or an ESI.",
+              },
+            },
+            {
+              cmd: "show evpn instance extensive",
+              note: { id: "ESI, DF, dan tetangga EVPN.", en: "ESIs, the DF, and EVPN neighbors." },
+            },
+            {
+              cmd: "show ethernet-switching vxlan-tunnel-end-point remote",
+              note: { id: "VTEP lain dan VNI yang dipakai bersama.", en: "Remote VTEPs and the VNIs you share with them." },
+            },
+            {
+              cmd: "show route table KANTOR.inet.0",
+              note: { id: "Rute VRF, termasuk prefix dari Type 5.", en: "VRF routes, including Type 5 prefixes." },
+            },
+          ],
+          takeaways: [
+            {
+              id: "Underlay menghubungkan loopback, overlay membagikan MAC dan IP.",
+              en: "The underlay connects loopbacks; the overlay shares MACs and IPs.",
+            },
+            {
+              id: "Type 2 untuk host, Type 3 untuk BUM, Type 5 untuk prefix.",
+              en: "Type 2 for hosts, Type 3 for BUM, Type 5 for prefixes.",
+            },
+            { id: "RD unik per leaf, RT sama.", en: "Unique RD per leaf, shared RT." },
+            {
+              id: "ESI dan LACP system ID harus sama di kedua leaf.",
+              en: "The ESI and LACP system ID must match on both leaves.",
+            },
+            { id: "Naikkan MTU underlay sebelum memakai VXLAN.", en: "Raise the underlay MTU before using VXLAN." },
+          ],
+          lab: {
+            title: { id: "Fabric EVPN-VXLAN dengan ESI-LAG", en: "An EVPN-VXLAN fabric with an ESI-LAG" },
+            goal: {
+              id: "Dua spine menjadi route reflector, dan dua leaf menjadi VTEP. SRV1 terhubung ke kedua leaf lewat satu LAG. SRV2 ada di VLAN 10 di LEAF1, dan SRV3 di VLAN 20 yang hanya ada di LEAF2, sehingga LEAF1 membutuhkan rute Type 5.",
+              en: "Two spines act as route reflectors, and two leaves act as VTEPs. SRV1 connects to both leaves over one LAG. SRV2 sits in VLAN 10 on LEAF1. SRV3 sits in VLAN 20, which exists only on LEAF2, so LEAF1 needs a Type 5 route.",
+            },
+            topology: {
+              height: 520,
+              nodes: [
+                {
+                  name: "SPINE1",
+                  type: "switch",
+                  x: 170,
+                  y: 65,
+                  notes: ["Lo0: 10.255.13.1"],
+                },
+                {
+                  name: "SPINE2",
+                  type: "switch",
+                  x: 630,
+                  y: 65,
+                  notes: ["Lo0: 10.255.13.2"],
+                },
+                {
+                  name: "LEAF1",
+                  type: "switch",
+                  x: 170,
+                  y: 290,
+                  notes: ["Lo0: 10.255.13.11"],
+                },
+                {
+                  name: "LEAF2",
+                  type: "switch",
+                  x: 630,
+                  y: 290,
+                  notes: ["Lo0: 10.255.13.12"],
+                },
+                {
+                  name: "SRV2",
+                  type: "server",
+                  x: 80,
+                  y: 460,
+                  notes: ["172.28.10.12/24"],
+                },
+                {
+                  name: "SRV1",
+                  type: "server",
+                  x: 400,
+                  y: 460,
+                  notes: ["172.28.10.11/24"],
+                },
+                {
+                  name: "SRV3",
+                  type: "server",
+                  x: 720,
+                  y: 460,
+                  notes: ["172.28.20.13/24"],
+                },
+              ],
+              links: [
+                {
+                  a: "SPINE1",
+                  b: "LEAF1",
+                  aPort: "et-0/0/0",
+                  bPort: "et-0/0/48",
+                  net: "10.13.11.0/30",
+                },
+                {
+                  a: "SPINE1",
+                  b: "LEAF2",
+                  aPort: "et-0/0/1",
+                  bPort: "et-0/0/48",
+                  net: "10.13.12.0/30",
+                },
+                {
+                  a: "SPINE2",
+                  b: "LEAF1",
+                  aPort: "et-0/0/0",
+                  bPort: "et-0/0/49",
+                  net: "10.13.21.0/30",
+                },
+                {
+                  a: "SPINE2",
+                  b: "LEAF2",
+                  aPort: "et-0/0/1",
+                  bPort: "et-0/0/49",
+                  net: "10.13.22.0/30",
+                },
+                {
+                  a: "LEAF1",
+                  b: "SRV1",
+                  aPort: "ge-0/0/1",
+                  net: "ae0, ESI",
+                },
+                {
+                  a: "LEAF2",
+                  b: "SRV1",
+                  aPort: "ge-0/0/1",
+                  net: "ae0, ESI",
+                },
+                {
+                  a: "LEAF1",
+                  b: "SRV2",
+                  aPort: "ge-0/0/2",
+                  net: "VLAN 10",
+                },
+                {
+                  a: "LEAF2",
+                  b: "SRV3",
+                  aPort: "ge-0/0/2",
+                  net: "VLAN 20",
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "LEAF1",
+                code: [
+                  "set system host-name LEAF1",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.13.11/32",
+                  "set interfaces et-0/0/48 description \"To SPINE1\"",
+                  "set interfaces et-0/0/48 mtu 9192",
+                  "set interfaces et-0/0/48 unit 0 family inet address 10.13.11.2/30",
+                  "set interfaces et-0/0/49 description \"To SPINE2\"",
+                  "set interfaces et-0/0/49 mtu 9192",
+                  "set interfaces et-0/0/49 unit 0 family inet address 10.13.21.2/30",
+                  "#",
+                  "set routing-options router-id 10.255.13.11",
+                  "set routing-options autonomous-system 65013",
+                  "set policy-options policy-statement LB then load-balance per-packet",
+                  "set routing-options forwarding-table export LB",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface et-0/0/48.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface et-0/0/49.0 interface-type p2p",
+                  "#",
+                  "set protocols bgp group OVERLAY type internal",
+                  "set protocols bgp group OVERLAY local-address 10.255.13.11",
+                  "set protocols bgp group OVERLAY family evpn signaling",
+                  "set protocols bgp group OVERLAY neighbor 10.255.13.1",
+                  "set protocols bgp group OVERLAY neighbor 10.255.13.2",
+                  "#",
+                  "set switch-options vtep-source-interface lo0.0",
+                  "set switch-options route-distinguisher 10.255.13.11:1",
+                  "set switch-options vrf-target target:65013:1",
+                  "set protocols evpn encapsulation vxlan",
+                  "set protocols evpn extended-vni-list all",
+                  "set vlans STAF vlan-id 10",
+                  "set vlans STAF vxlan vni 10010",
+                  "set vlans STAF l3-interface irb.10",
+                  "#",
+                  "set chassis aggregated-devices ethernet device-count 1",
+                  "set interfaces ge-0/0/1 description \"To SRV1\"",
+                  "set interfaces ge-0/0/1 ether-options 802.3ad ae0",
+                  "set interfaces ae0 esi 00:13:00:00:00:00:00:00:00:01",
+                  "set interfaces ae0 esi all-active",
+                  "set interfaces ae0 aggregated-ether-options lacp active",
+                  "set interfaces ae0 aggregated-ether-options lacp system-id 00:00:5e:00:53:01",
+                  "set interfaces ae0 unit 0 family ethernet-switching interface-mode access",
+                  "set interfaces ae0 unit 0 family ethernet-switching vlan members STAF",
+                  "set interfaces ge-0/0/2 description \"To SRV2\"",
+                  "set interfaces ge-0/0/2 unit 0 family ethernet-switching interface-mode access",
+                  "set interfaces ge-0/0/2 unit 0 family ethernet-switching vlan members STAF",
+                  "#",
+                  "set interfaces irb unit 10 family inet address 172.28.10.2/24 virtual-gateway-address 172.28.10.1",
+                  "set routing-instances KANTOR instance-type vrf",
+                  "set routing-instances KANTOR interface irb.10",
+                  "set routing-instances KANTOR route-distinguisher 10.255.13.11:100",
+                  "set routing-instances KANTOR vrf-target target:65013:100",
+                  "set routing-instances KANTOR protocols evpn ip-prefix-routes advertise direct-nexthop",
+                  "set routing-instances KANTOR protocols evpn ip-prefix-routes encapsulation vxlan",
+                  "set routing-instances KANTOR protocols evpn ip-prefix-routes vni 9001",
+                ].join('\n'),
+              },
+              {
+                device: "LEAF2",
+                code: [
+                  "set system host-name LEAF2",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.13.12/32",
+                  "set interfaces et-0/0/48 description \"To SPINE1\"",
+                  "set interfaces et-0/0/48 mtu 9192",
+                  "set interfaces et-0/0/48 unit 0 family inet address 10.13.12.2/30",
+                  "set interfaces et-0/0/49 description \"To SPINE2\"",
+                  "set interfaces et-0/0/49 mtu 9192",
+                  "set interfaces et-0/0/49 unit 0 family inet address 10.13.22.2/30",
+                  "#",
+                  "set routing-options router-id 10.255.13.12",
+                  "set routing-options autonomous-system 65013",
+                  "set policy-options policy-statement LB then load-balance per-packet",
+                  "set routing-options forwarding-table export LB",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface et-0/0/48.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface et-0/0/49.0 interface-type p2p",
+                  "#",
+                  "set protocols bgp group OVERLAY type internal",
+                  "set protocols bgp group OVERLAY local-address 10.255.13.12",
+                  "set protocols bgp group OVERLAY family evpn signaling",
+                  "set protocols bgp group OVERLAY neighbor 10.255.13.1",
+                  "set protocols bgp group OVERLAY neighbor 10.255.13.2",
+                  "#",
+                  "set switch-options vtep-source-interface lo0.0",
+                  "set switch-options route-distinguisher 10.255.13.12:1",
+                  "set switch-options vrf-target target:65013:1",
+                  "set protocols evpn encapsulation vxlan",
+                  "set protocols evpn extended-vni-list all",
+                  "set vlans STAF vlan-id 10",
+                  "set vlans STAF vxlan vni 10010",
+                  "set vlans STAF l3-interface irb.10",
+                  "set vlans DATABASE vlan-id 20",
+                  "set vlans DATABASE vxlan vni 10020",
+                  "set vlans DATABASE l3-interface irb.20",
+                  "#",
+                  "set chassis aggregated-devices ethernet device-count 1",
+                  "set interfaces ge-0/0/1 description \"To SRV1\"",
+                  "set interfaces ge-0/0/1 ether-options 802.3ad ae0",
+                  "set interfaces ae0 esi 00:13:00:00:00:00:00:00:00:01",
+                  "set interfaces ae0 esi all-active",
+                  "set interfaces ae0 aggregated-ether-options lacp active",
+                  "set interfaces ae0 aggregated-ether-options lacp system-id 00:00:5e:00:53:01",
+                  "set interfaces ae0 unit 0 family ethernet-switching interface-mode access",
+                  "set interfaces ae0 unit 0 family ethernet-switching vlan members STAF",
+                  "set interfaces ge-0/0/2 description \"To SRV3\"",
+                  "set interfaces ge-0/0/2 unit 0 family ethernet-switching interface-mode access",
+                  "set interfaces ge-0/0/2 unit 0 family ethernet-switching vlan members DATABASE",
+                  "#",
+                  "set interfaces irb unit 10 family inet address 172.28.10.3/24 virtual-gateway-address 172.28.10.1",
+                  "set interfaces irb unit 20 family inet address 172.28.20.3/24 virtual-gateway-address 172.28.20.1",
+                  "set routing-instances KANTOR instance-type vrf",
+                  "set routing-instances KANTOR interface irb.10",
+                  "set routing-instances KANTOR interface irb.20",
+                  "set routing-instances KANTOR route-distinguisher 10.255.13.12:100",
+                  "set routing-instances KANTOR vrf-target target:65013:100",
+                  "set routing-instances KANTOR protocols evpn ip-prefix-routes advertise direct-nexthop",
+                  "set routing-instances KANTOR protocols evpn ip-prefix-routes encapsulation vxlan",
+                  "set routing-instances KANTOR protocols evpn ip-prefix-routes vni 9001",
+                ].join('\n'),
+              },
+              {
+                device: "SPINE1",
+                code: [
+                  "set system host-name SPINE1",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.13.1/32",
+                  "set interfaces et-0/0/0 description \"To LEAF1\"",
+                  "set interfaces et-0/0/0 mtu 9192",
+                  "set interfaces et-0/0/0 unit 0 family inet address 10.13.11.1/30",
+                  "set interfaces et-0/0/1 description \"To LEAF2\"",
+                  "set interfaces et-0/0/1 mtu 9192",
+                  "set interfaces et-0/0/1 unit 0 family inet address 10.13.12.1/30",
+                  "#",
+                  "set routing-options router-id 10.255.13.1",
+                  "set routing-options autonomous-system 65013",
+                  "set policy-options policy-statement LB then load-balance per-packet",
+                  "set routing-options forwarding-table export LB",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface et-0/0/0.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface et-0/0/1.0 interface-type p2p",
+                  "#",
+                  "set protocols bgp group OVERLAY type internal",
+                  "set protocols bgp group OVERLAY local-address 10.255.13.1",
+                  "set protocols bgp group OVERLAY family evpn signaling",
+                  "set protocols bgp group OVERLAY cluster 10.255.13.1",
+                  "set protocols bgp group OVERLAY neighbor 10.255.13.11",
+                  "set protocols bgp group OVERLAY neighbor 10.255.13.12",
+                ].join('\n'),
+              },
+              {
+                device: "SPINE2",
+                code: [
+                  "set system host-name SPINE2",
+                  "set system services ssh root-login deny",
+                  "set interfaces lo0 unit 0 family inet address 10.255.13.2/32",
+                  "set interfaces et-0/0/0 description \"To LEAF1\"",
+                  "set interfaces et-0/0/0 mtu 9192",
+                  "set interfaces et-0/0/0 unit 0 family inet address 10.13.21.1/30",
+                  "set interfaces et-0/0/1 description \"To LEAF2\"",
+                  "set interfaces et-0/0/1 mtu 9192",
+                  "set interfaces et-0/0/1 unit 0 family inet address 10.13.22.1/30",
+                  "#",
+                  "set routing-options router-id 10.255.13.2",
+                  "set routing-options autonomous-system 65013",
+                  "set policy-options policy-statement LB then load-balance per-packet",
+                  "set routing-options forwarding-table export LB",
+                  "set protocols ospf area 0.0.0.0 interface lo0.0 passive",
+                  "set protocols ospf area 0.0.0.0 interface et-0/0/0.0 interface-type p2p",
+                  "set protocols ospf area 0.0.0.0 interface et-0/0/1.0 interface-type p2p",
+                  "#",
+                  "set protocols bgp group OVERLAY type internal",
+                  "set protocols bgp group OVERLAY local-address 10.255.13.2",
+                  "set protocols bgp group OVERLAY family evpn signaling",
+                  "set protocols bgp group OVERLAY cluster 10.255.13.2",
+                  "set protocols bgp group OVERLAY neighbor 10.255.13.11",
+                  "set protocols bgp group OVERLAY neighbor 10.255.13.12",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show bgp summary` di LEAF1 menampilkan sesi ke 10.255.13.1 dan 10.255.13.2 dengan tabel `bgp.evpn.0`.",
+                en: "`show bgp summary` on LEAF1 shows sessions to 10.255.13.1 and 10.255.13.2 with the `bgp.evpn.0` table.",
+              },
+              {
+                id: "`show ethernet-switching vxlan-tunnel-end-point remote` di LEAF1 menampilkan 10.255.13.12 dan VNI 10010.",
+                en: "`show ethernet-switching vxlan-tunnel-end-point remote` on LEAF1 shows 10.255.13.12 and VNI 10010.",
+              },
+              {
+                id: "`show evpn database` di LEAF1 menampilkan SRV1 dengan ESI 00:13:..:01 sebagai sumbernya.",
+                en: "`show evpn database` on LEAF1 shows SRV1 with ESI 00:13:..:01 as its source.",
+              },
+              {
+                id: "Ping dari SRV2 ke SRV3 berhasil. `show route table KANTOR.inet.0 172.28.20.0/24` di LEAF1 menampilkan rute dari EVPN.",
+                en: "Pings from SRV2 to SRV3 work. `show route table KANTOR.inet.0 172.28.20.0/24` on LEAF1 shows a route from EVPN.",
+              },
+              {
+                id: "Cabut link SRV1 ke LEAF1. SRV1 tetap terjangkau lewat LEAF2.",
+                en: "Unplug SRV1 from LEAF1. SRV1 stays reachable through LEAF2.",
+              },
+              {
+                id: "Matikan kedua uplink LEAF1. Core isolation menurunkan ae0 di LEAF1, sehingga SRV1 hanya memakai LEAF2.",
+                en: "Disable both LEAF1 uplinks. Core isolation takes ae0 down on LEAF1, so SRV1 uses only LEAF2.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: { id: "Apa tugas EVPN di fabric EVPN-VXLAN?", en: "What does EVPN do in an EVPN-VXLAN fabric?" },
+              options: [
+                { id: "Membungkus frame dalam paket UDP", en: "Wraps frames in UDP packets" },
+                { id: "Membagikan MAC dan IP lewat BGP", en: "Shares MACs and IPs through BGP" },
+                { id: "Mengenkripsi trafik antar leaf", en: "Encrypts traffic between leaves" },
+                { id: "Menghitung jalur terpendek antar spine", en: "Computes shortest paths between spines" },
+              ],
+              answer: 1,
+              why: {
+                id: "VXLAN adalah data plane yang membungkus frame, dan EVPN adalah control plane-nya.",
+                en: "VXLAN is the data plane that wraps frames, and EVPN is its control plane.",
+              },
+            },
+            {
+              q: { id: "Port UDP tujuan apa yang dipakai VXLAN?", en: "Which UDP destination port does VXLAN use?" },
+              options: [
+                { id: "3784", en: "3784" },
+                { id: "6081", en: "6081" },
+                { id: "4789", en: "4789" },
+                { id: "639", en: "639" },
+              ],
+              answer: 2,
+              why: {
+                id: "Port 639 adalah MSDP (TCP), 3784 adalah BFD, dan 6081 adalah Geneve.",
+                en: "Port 639 is MSDP (TCP), 3784 is BFD, and 6081 is Geneve.",
+              },
+            },
+            {
+              q: {
+                id: "Ping kecil antar host berhasil, tetapi transfer file macet lewat fabric. Apa penyebab yang paling mungkin?",
+                en: "Small pings between hosts work, but file transfers stall across the fabric. What is the likely cause?",
+              },
+              options: [
+                { id: "MTU underlay terlalu kecil", en: "The underlay MTU is too small" },
+                { id: "VNI lebih besar dari 4094", en: "The VNI is above 4094" },
+                { id: "RT berbeda di kedua leaf", en: "The RTs differ on the two leaves" },
+                { id: "Spine tidak punya VLAN itu", en: "The spine does not have that VLAN" },
+              ],
+              answer: 0,
+              why: {
+                id: "VXLAN menambah sekitar 50 byte, sehingga frame 1500 byte tidak muat di link dengan MTU 1500.",
+                en: "VXLAN adds about 50 bytes, so a 1500-byte frame does not fit on a 1500-byte MTU link.",
+              },
+            },
+            {
+              q: {
+                id: "Tipe rute mana yang membawa MAC dan IP sebuah host?",
+                en: "Which route type carries a host's MAC and IP?",
+              },
+              options: [
+                { id: "Type 3", en: "Type 3" },
+                { id: "Type 5", en: "Type 5" },
+                { id: "Type 1", en: "Type 1" },
+                { id: "Type 2", en: "Type 2" },
+              ],
+              answer: 3,
+              why: {
+                id: "`show evpn database` menampilkan hasilnya per MAC.",
+                en: "`show evpn database` shows the result per MAC.",
+              },
+            },
+            {
+              q: {
+                id: "Leaf tidak menerima rute Type 3 dari LEAF4. Trafik apa yang terganggu ke LEAF4?",
+                en: "A leaf has no Type 3 route from LEAF4. Which traffic to LEAF4 suffers?",
+              },
+              options: [
+                { id: "Trafik ke spine", en: "Traffic to the spine" },
+                { id: "BUM", en: "BUM" },
+                { id: "Hanya trafik antar VRF", en: "Traffic between VRFs only" },
+                { id: "Hanya trafik BGP", en: "BGP traffic only" },
+              ],
+              answer: 1,
+              why: {
+                id: "Type 3 membentuk daftar VTEP untuk ingress replication, termasuk ARP.",
+                en: "Type 3 builds the VTEP list for ingress replication, ARP included.",
+              },
+            },
+            {
+              q: {
+                id: "Tipe rute mana yang dipakai untuk memilih designated forwarder?",
+                en: "Which route type is used to elect the designated forwarder?",
+              },
+              options: [
+                { id: "Type 3", en: "Type 3" },
+                { id: "Type 4", en: "Type 4" },
+                { id: "Type 5", en: "Type 5" },
+                { id: "Type 2", en: "Type 2" },
+              ],
+              answer: 1,
+              why: {
+                id: "Hanya leaf dengan ESI yang sama yang mengimpor rute Type 4 itu.",
+                en: "Only leaves with the same ESI import that Type 4 route.",
+              },
+            },
+            {
+              q: { id: "Apa fungsi rute Type 5?", en: "What is a Type 5 route for?" },
+              options: [
+                { id: "Memilih route reflector", en: "Electing a route reflector" },
+                { id: "Memetakan VLAN ke VNI", en: "Mapping VLANs to VNIs" },
+                { id: "Mengiklankan prefix IP", en: "Advertising IP prefixes" },
+                { id: "Mengiklankan MAC host", en: "Advertising host MACs" },
+              ],
+              answer: 2,
+              why: {
+                id: "Type 5 menghubungkan subnet di satu VRF, termasuk rute dari luar fabric.",
+                en: "Type 5 connects subnets within a VRF, including routes from outside the fabric.",
+              },
+            },
+            {
+              q: {
+                id: "LEAF1 dan LEAF2 memakai RT yang berbeda untuk VNI yang sama. Apa akibatnya?",
+                en: "LEAF1 and LEAF2 use different RTs for the same VNI. What results?",
+              },
+              options: [
+                { id: "Rute EVPN tidak saling diimpor", en: "They do not import each other's EVPN routes" },
+                { id: "Sesi BGP di antara keduanya ditutup", en: "The BGP session between them closes" },
+                { id: "Kedua leaf memakai VNI yang lebih kecil", en: "Both leaves use the lower VNI" },
+                { id: "MAC host berpindah terus antar leaf", en: "Host MACs flap between the leaves" },
+              ],
+              answer: 0,
+              why: {
+                id: "Rute mungkin tetap ada di `bgp.evpn.0` atau disaring, tetapi tidak masuk ke tabel instance.",
+                en: "The routes may be filtered or stay in `bgp.evpn.0`, but they never enter the instance table.",
+              },
+            },
+            {
+              q: { id: "Nilai mana yang harus **berbeda** di setiap leaf?", en: "Which value must **differ** on each leaf?" },
+              options: [
+                { id: "VNI untuk VLAN yang sama", en: "The VNI for the same VLAN" },
+                { id: "Route distinguisher", en: "Route distinguisher" },
+                { id: "LACP system ID di ESI yang sama", en: "The LACP system ID on the same ESI" },
+                { id: "Route target", en: "Route target" },
+              ],
+              answer: 1,
+              why: {
+                id: "RD biasanya memakai alamat loopback leaf, sehingga selalu unik.",
+                en: "The RD usually contains the leaf's loopback, so it is always unique.",
+              },
+            },
+            {
+              q: {
+                id: "Interface apa yang biasa dipakai sebagai sumber VTEP di Junos?",
+                en: "Which interface is normally the VTEP source on Junos?",
+              },
+              options: [
+                { id: "`fxp0.0`", en: "`fxp0.0`" },
+                { id: "`ae0.0`", en: "`ae0.0`" },
+                { id: "`irb.0`", en: "`irb.0`" },
+                { id: "`lo0.0`", en: "`lo0.0`" },
+              ],
+              answer: 3,
+              why: {
+                id: "Loopback tetap aktif selama ada satu uplink yang hidup.",
+                en: "The loopback stays up as long as one uplink is alive.",
+              },
+            },
+            {
+              q: {
+                id: "Di desain ERB, di mana routing antar VLAN terjadi?",
+                en: "In an ERB design, where does inter-VLAN routing happen?",
+              },
+              options: [
+                { id: "Di firewall luar", en: "On an external firewall" },
+                { id: "Di route reflector", en: "On the route reflector" },
+                { id: "Di spine", en: "On the spines" },
+                { id: "Di leaf", en: "On the leaves" },
+              ],
+              answer: 3,
+              why: {
+                id: "Pada CRB, gateway ada di spine, sehingga trafik harus naik dulu.",
+                en: "With CRB, the gateway is on the spines, so traffic must go up first.",
+              },
+            },
+            {
+              q: { id: "Apa manfaat gateway yang sama di semua leaf?", en: "Why use the same gateway on all leaves?" },
+              options: [
+                { id: "Host bisa pindah leaf tanpa perubahan", en: "Hosts can move between leaves unchanged" },
+                { id: "MTU underlay bisa tetap 1500", en: "The underlay MTU can stay at 1500" },
+                { id: "Setiap leaf memakai VNI yang berbeda", en: "Each leaf can use a different VNI" },
+                { id: "Spine tidak membutuhkan OSPF lagi", en: "The spines no longer need OSPF" },
+              ],
+              answer: 0,
+              why: {
+                id: "Leaf mana pun menjawab ARP untuk alamat gateway itu.",
+                en: "Any leaf answers ARP for that gateway address.",
+              },
+            },
+            {
+              q: {
+                id: "Dua leaf memakai ESI yang sama, tetapi LACP system ID-nya berbeda. Apa gejala di server?",
+                en: "Two leaves share an ESI but use different LACP system IDs. What does the server see?",
+              },
+              options: [
+                { id: "Server kehilangan alamat IP-nya", en: "The server loses its IP address" },
+                { id: "Kedua leaf menjadi route reflector", en: "Both leaves become route reflectors" },
+                { id: "Semua VLAN berubah menjadi native", en: "All VLANs become native" },
+                { id: "Hanya sebagian link LAG yang aktif", en: "Only some LAG links come up" },
+              ],
+              answer: 3,
+              why: {
+                id: "Server mengira terhubung ke dua switch berbeda dan hanya menggabungkan link ke salah satunya.",
+                en: "The server thinks it faces two different switches and bundles links to only one of them.",
+              },
+            },
+            {
+              q: { id: "Apa arti ESI yang bernilai nol semua?", en: "What does an all-zero ESI mean?" },
+              options: [
+                { id: "Link itu dalam mode single-active", en: "The link is in single-active mode" },
+                { id: "ESI dibuat otomatis dari LACP", en: "The ESI is derived from LACP" },
+                { id: "Perangkat hanya terhubung ke satu leaf", en: "The device connects to one leaf only" },
+                { id: "Semua leaf boleh menjadi DF", en: "Every leaf may be the DF" },
+              ],
+              answer: 2,
+              why: {
+                id: "Nilai nol dicadangkan, jadi jangan dipakai untuk LAG multihoming.",
+                en: "Zero is reserved, so do not use it for a multihomed LAG.",
+              },
+            },
+            {
+              q: {
+                id: "Mode multihoming mana yang didukung EVPN-VXLAN di Junos?",
+                en: "Which multihoming mode does EVPN-VXLAN support on Junos?",
+              },
+              options: [
+                { id: "Single-active", en: "Single-active" },
+                { id: "Semua mode di atas", en: "All of the above" },
+                { id: "All-active", en: "All-active" },
+                { id: "Active-standby dengan VRRP", en: "Active-standby with VRRP" },
+              ],
+              answer: 2,
+              why: { id: "Single-active hanya berlaku untuk EVPN-MPLS.", en: "Single-active applies only to EVPN-MPLS." },
+            },
+            {
+              q: { id: "Apa tugas designated forwarder?", en: "What does the designated forwarder do?" },
+              options: [
+                {
+                  id: "Mengirim rute Type 5 mewakili seluruh leaf di fabric",
+                  en: "Sends Type 5 routes for all the leaves in the fabric",
+                },
+                { id: "Menyimpan salinan konfigurasi leaf yang lain", en: "Keeps a copy of the other leaf's configuration" },
+                {
+                  id: "Meneruskan semua trafik unicast untuk ESI itu sendirian",
+                  en: "Forwards all unicast traffic for the ESI by itself",
+                },
+                {
+                  id: "Meneruskan BUM dari fabric ke server multihomed",
+                  en: "Forwards BUM from the fabric to the multihomed server",
+                },
+              ],
+              answer: 3,
+              why: {
+                id: "Tanpa DF, server menerima dua salinan setiap broadcast.",
+                en: "Without a DF, the server would receive two copies of every broadcast.",
+              },
+            },
+            {
+              q: {
+                id: "Leaf kehilangan semua sesi BGP EVPN. Apa yang dilakukan core isolation?",
+                en: "A leaf loses all EVPN BGP sessions. What does core isolation do?",
+              },
+              options: [
+                { id: "Me-restart proses routing di leaf", en: "Restarts the routing process on the leaf" },
+                { id: "Menurunkan ESI-LAG lewat LACP", en: "Brings the ESI-LAGs down through LACP" },
+                { id: "Mematikan semua port, termasuk manajemen", en: "Shuts every port, management included" },
+                { id: "Memindahkan semua VLAN ke VNI 1", en: "Moves all VLANs to VNI 1" },
+              ],
+              answer: 1,
+              why: {
+                id: "Server lalu mengirim trafik lewat leaf lain yang masih terhubung ke fabric.",
+                en: "The server then sends traffic through the other leaf, which still reaches the fabric.",
+              },
+            },
+            {
+              q: { id: "Apa yang dimaksud aliasing pada EVPN?", en: "What is aliasing in EVPN?" },
+              options: [
+                {
+                  id: "Leaf jauh membagi trafik ke semua leaf di satu ESI",
+                  en: "Remote leaves share traffic across all leaves on an ESI",
+                },
+                { id: "Dua VLAN memakai VNI yang sama di satu leaf", en: "Two VLANs use the same VNI on one leaf" },
+                {
+                  id: "Satu host memakai dua alamat IP dalam satu subnet",
+                  en: "One host uses two IP addresses in one subnet",
+                },
+                { id: "Spine menyimpan nama lain untuk setiap leaf", en: "The spine keeps another name for each leaf" },
+              ],
+              answer: 0,
+              why: {
+                id: "Ini berjalan walau MAC server baru dipelajari oleh salah satu leaf.",
+                en: "It works even when only one of the leaves has learned the server's MAC.",
+              },
+            },
+            {
+              q: {
+                id: "Mengapa spine dikonfigurasi dengan `cluster` di group overlay IBGP?",
+                en: "Why do the spines have `cluster` in the IBGP overlay group?",
+              },
+              options: [
+                { id: "Agar menjadi VTEP untuk semua leaf", en: "To act as VTEPs for all leaves" },
+                { id: "Agar mengaktifkan ESI-LAG", en: "To enable ESI-LAGs" },
+                { id: "Agar menjadi route reflector", en: "To act as route reflectors" },
+                { id: "Agar memakai AS yang berbeda", en: "To use a different AS" },
+              ],
+              answer: 2,
+              why: {
+                id: "Tanpa itu, setiap leaf butuh sesi IBGP ke semua leaf lain.",
+                en: "Without it, each leaf would need an IBGP session to every other leaf.",
+              },
+            },
+            {
+              q: {
+                id: "Perintah mana yang menunjukkan apakah sebuah MAC berasal dari port lokal, VTEP, atau ESI?",
+                en: "Which command shows whether a MAC comes from a local port, a VTEP, or an ESI?",
+              },
+              options: [
+                { id: "`show evpn database`", en: "`show evpn database`" },
+                { id: "`show lacp statistics`", en: "`show lacp statistics`" },
+                { id: "`show vlans extensive`", en: "`show vlans extensive`" },
+                { id: "`show ospf database`", en: "`show ospf database`" },
+              ],
+              answer: 0,
+              why: { id: "Kolom `Active source` menampilkan asalnya.", en: "The `Active source` column shows the origin." },
+            },
+          ],
+        },
       ],
     },
   ],
@@ -25585,6 +30384,75 @@ window.STUDY_DATA = {
         },
       ],
       chapters: ["juniper-4", "juniper-5", "juniper-6", "juniper-7", "juniper-8"],
+    },
+    {
+      day: 41,
+      track: "juniper",
+      title: { id: "IGP, BGP, dan policy lanjutan", en: "Advanced IGPs, BGP, and policy" },
+      tasks: [
+        { id: "Lab Ch 9: multipath, add-path, dan overload", en: "Ch 9 lab: multipath, add-path, and overload" },
+        { id: "Selesaikan quiz Ch 9", en: "Finish the Ch 9 quiz" },
+      ],
+      chapters: ["juniper-9"],
+    },
+    {
+      day: 42,
+      track: "juniper",
+      title: { id: "Multicast di Junos", en: "Multicast on Junos" },
+      tasks: [
+        { id: "Lab Ch 10: anycast RP dengan MSDP", en: "Ch 10 lab: anycast RP with MSDP" },
+        { id: "Selesaikan quiz Ch 10", en: "Finish the Ch 10 quiz" },
+      ],
+      chapters: ["juniper-10"],
+    },
+    {
+      day: 43,
+      track: "juniper",
+      title: { id: "802.1X, voice, dan MSTP", en: "802.1X, voice, and MSTP" },
+      tasks: [
+        {
+          id: "Lab Ch 11: 802.1X dengan server RADIUS dan MSTP",
+          en: "Ch 11 lab: 802.1X with a RADIUS server, and MSTP",
+        },
+        { id: "Selesaikan quiz Ch 11", en: "Finish the Ch 11 quiz" },
+      ],
+      chapters: ["juniper-11"],
+    },
+    {
+      day: 44,
+      track: "juniper",
+      title: { id: "Class of Service", en: "Class of Service" },
+      tasks: [
+        {
+          id: "Lab Ch 12: klasifikasi, scheduler, dan rewrite di link WAN",
+          en: "Ch 12 lab: classification, schedulers, and rewrites on a WAN link",
+        },
+        { id: "Selesaikan quiz Ch 12", en: "Finish the Ch 12 quiz" },
+      ],
+      chapters: ["juniper-12"],
+    },
+    {
+      day: 45,
+      track: "juniper",
+      title: { id: "EVPN-VXLAN", en: "EVPN-VXLAN" },
+      tasks: [
+        {
+          id: "Lab Ch 13: fabric dua spine dan dua leaf dengan ESI-LAG",
+          en: "Ch 13 lab: a fabric of two spines and two leaves with an ESI-LAG",
+        },
+        { id: "Selesaikan quiz Ch 13", en: "Finish the Ch 13 quiz" },
+      ],
+      chapters: ["juniper-13"],
+    },
+    {
+      day: 46,
+      track: "juniper",
+      title: { id: "Latihan setara JNCIP-ENT", en: "JNCIP-ENT practice" },
+      tasks: [
+        { id: "Kerjakan quiz Ch 9 sampai 13 dalam mode Ujian", en: "Take the Ch 9 to 13 quizzes in Exam mode" },
+        { id: "Ulangi topik yang nilainya di bawah 80%", en: "Review topics where you scored below 80%" },
+      ],
+      chapters: ["juniper-9", "juniper-10", "juniper-11", "juniper-12", "juniper-13"],
     },
   ],
 };

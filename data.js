@@ -1975,8 +1975,8 @@ window.STUDY_DATA = {
                 {
                   type: "p",
                   text: {
-                    id: "Static route cocok untuk jaringan kecil atau jalur keluar tunggal. **Floating static route** diberi AD lebih tinggi dari rute utama, sehingga baru masuk ke tabel ketika rute utama hilang.",
-                    en: "Static routes suit small networks or a single exit path. A **floating static route** gets a higher AD than the primary route, so it enters the table only when the primary disappears.",
+                    id: "Static route cocok untuk jaringan kecil atau jalur keluar tunggal. **Floating static route** diberi AD lebih tinggi dari rute utama, sehingga baru masuk ke tabel ketika rute utama hilang. Pembahasan lengkap ada di Chapter 5.",
+                    en: "Static routes suit small networks or a single exit path. A **floating static route** gets a higher AD than the primary route, so it enters the table only when the primary disappears. Chapter 5 covers static routing in full.",
                   },
                 },
                 {
@@ -3637,6 +3637,877 @@ window.STUDY_DATA = {
               why: {
                 id: "NTP berjalan di UDP 123, jadi ACL atau routing yang memutus port itu mencegah sinkronisasi. Sinkronisasi awal juga butuh beberapa menit.",
                 en: "NTP runs on UDP 123, so an ACL or routing issue on that port prevents sync. Initial synchronization also takes a few minutes.",
+              },
+            },
+          ],
+        },
+        {
+          id: "ccna-5",
+          title: {
+            id: "Static Routing: default, floating, dan recursive",
+            en: "Static Routing: default, floating, and recursive",
+          },
+          summary: {
+            id: "Menulis, memilih, dan memeriksa static route: next hop, exit interface, default, floating, summary ke Null0, serta tracking dengan IP SLA.",
+            en: "Writing, choosing, and checking static routes: next hop, exit interface, default, floating, summary to Null0, and tracking with IP SLA.",
+          },
+          sections: [
+            {
+              title: { id: "Kapan memakai static route", en: "When to use a static route" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Static route** adalah rute yang ditulis sendiri oleh administrator. Router tidak bertukar informasi dengan router lain, sehingga tidak ada beban CPU dan bandwidth, tetapi rute juga tidak menyesuaikan diri saat topologi berubah.",
+                    en: "A **static route** is written by the administrator. Routers exchange no information, so there is no CPU or bandwidth cost, but the route does not adapt when the topology changes.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Static route dan dynamic routing", en: "Static routes versus dynamic routing" },
+                  head: [
+                    { id: "Aspek", en: "Aspect" },
+                    { id: "Static", en: "Static" },
+                    { id: "Dynamic (OSPF, IS-IS, EIGRP)", en: "Dynamic (OSPF, IS-IS, EIGRP)" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Konfigurasi", en: "Configuration" },
+                      { id: "Ditulis per tujuan di setiap router", en: "Written per destination on every router" },
+                      { id: "Router saling belajar", en: "Routers learn from each other" },
+                    ],
+                    [
+                      { id: "Saat link putus", en: "When a link fails" },
+                      { id: "Hanya hilang jika next hop tidak terjangkau", en: "Removed only if the next hop is unreachable" },
+                      { id: "Menghitung jalur baru", en: "Computes a new path" },
+                    ],
+                    [
+                      { id: "Administrative distance", en: "Administrative distance" },
+                      { id: "1", en: "1" },
+                      { id: "110, 115, 90", en: "110, 115, 90" },
+                    ],
+                    [
+                      { id: "Cocok untuk", en: "Good for" },
+                      { id: "Cabang satu jalur, default ke ISP", en: "Single-path branches, default to an ISP" },
+                      { id: "Jaringan dengan banyak jalur", en: "Networks with many paths" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Ingat arah balik. Ping hanya berhasil jika router **tujuan** juga punya rute kembali ke sumber. Ini penyebab paling sering static route \"tidak jalan\".",
+                    en: "Remember the return path. A ping works only if the **destination** router also has a route back to the source. This is the most common reason a static route \"does not work\".",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Tiga cara menulis next hop", en: "Three ways to write the next hop" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Bentuk umumnya `ip route <network> <mask> <tujuan> [AD]`. Tujuannya bisa berupa IP next hop, interface keluar, atau keduanya.",
+                    en: "The general form is `ip route <network> <mask> <target> [AD]`. The target can be a next-hop IP, an exit interface, or both.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Jenis static route menurut target", en: "Static route types by target" },
+                  head: [
+                    { id: "Jenis", en: "Type" },
+                    { id: "Contoh", en: "Example" },
+                    { id: "Catatan", en: "Notes" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Recursive", en: "Recursive" },
+                      { id: "`ip route 10.20.0.0 255.255.255.0 10.0.12.2`", en: "`ip route 10.20.0.0 255.255.255.0 10.0.12.2`" },
+                      { id: "Router mencari lagi jalur ke 10.0.12.2", en: "The router looks up 10.0.12.2 again" },
+                    ],
+                    [
+                      { id: "Directly attached", en: "Directly attached" },
+                      {
+                        id: "`ip route 10.20.0.0 255.255.255.0 Serial0/1/0`",
+                        en: "`ip route 10.20.0.0 255.255.255.0 Serial0/1/0`",
+                      },
+                      { id: "Aman di link point-to-point saja", en: "Safe only on point-to-point links" },
+                    ],
+                    [
+                      { id: "Fully specified", en: "Fully specified" },
+                      {
+                        id: "`ip route 10.20.0.0 255.255.255.0 Gi0/0/1 10.0.12.2`",
+                        en: "`ip route 10.20.0.0 255.255.255.0 Gi0/0/1 10.0.12.2`",
+                      },
+                      { id: "Interface dan next hop dikunci", en: "Interface and next hop are both fixed" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Jangan memakai interface Ethernet saja sebagai target. Router akan menganggap semua tujuan ada di segmen itu dan mengirim **ARP untuk setiap host tujuan**. Rute hanya jalan jika tetangga memakai proxy ARP, dan tabel ARP bisa membengkak.",
+                    en: "Do not use an Ethernet interface alone as the target. The router assumes every destination is on that segment and sends an **ARP for each destination host**. It works only if the neighbor runs proxy ARP, and the ARP table can grow very large.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Default, summary, dan host route", en: "Default, summary, and host routes" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Default route** (0.0.0.0/0) dipakai jika tidak ada rute lain yang cocok. **Summary route** menggabungkan beberapa subnet menjadi satu baris. **Host route** (/32 atau /128) menunjuk satu alamat dan selalu menang karena prefix-nya paling panjang.",
+                    en: "A **default route** (0.0.0.0/0) is used when nothing else matches. A **summary route** combines several subnets in one line. A **host route** (/32 or /128) points to one address and always wins because it has the longest prefix.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Default, summary, host, dan Null0", en: "Default, summary, host, and Null0" },
+                  code: [
+                    "R1(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+                    "R1(config)# ip route 10.20.0.0 255.255.252.0 10.0.12.2",
+                    "R1(config)# ip route 10.20.1.10 255.255.255.255 10.0.13.2",
+                    "R1(config)# ip route 10.0.0.0 255.0.0.0 Null0",
+                    "! IPv6",
+                    "R1(config)# ipv6 unicast-routing",
+                    "R1(config)# ipv6 route ::/0 2001:db8:ffff::1",
+                    "R1(config)# ipv6 route 2001:db8:20::/48 2001:db8:12::2",
+                  ].join('\n'),
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "**Null0** membuang paket. Rute ringkasan ke Null0 mencegah loop: jika ISP mengirim paket untuk 10.99.0.1 dan subnet itu tidak ada, R1 membuangnya, bukan mengembalikannya ke ISP lewat default route. Subnet yang benar-benar ada tetap menang karena lebih spesifik.",
+                    en: "**Null0** discards packets. A summary route to Null0 prevents a loop: if the ISP sends a packet for 10.99.0.1 and that subnet does not exist, R1 drops it instead of returning it to the ISP through the default route. Subnets that do exist still win because they are more specific.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Floating static dan tracking", en: "Floating static routes and tracking" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**Floating static route** adalah cadangan dengan AD lebih tinggi. Untuk mendampingi static route lain, cukup AD 2 sampai 254. Untuk mendampingi OSPF (110) atau IS-IS (115), AD harus lebih besar dari angka itu. AD 255 berarti rute tidak pernah dipakai.",
+                    en: "A **floating static route** is a backup with a higher AD. To back up another static route, any AD from 2 to 254 works. To back up OSPF (110) or IS-IS (115), the AD must exceed that number. AD 255 means the route is never used.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Masalahnya, router hanya mencabut static route jika interface keluar turun atau next hop tidak terjangkau. Jika ada switch di antara dua router, interface tetap **up** walaupun router lawan mati, dan trafik hilang. Solusinya **IP SLA** dengan **object tracking**.",
+                    en: "The catch is that a router removes a static route only when the exit interface goes down or the next hop becomes unreachable. With a switch between two routers, the interface stays **up** even if the far router dies, and traffic is lost. The fix is **IP SLA** with **object tracking**.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: { id: "Static route yang mengikuti hasil ping", en: "A static route that follows a ping result" },
+                  code: [
+                    "R1(config)# ip sla 1",
+                    "R1(config-ip-sla)# icmp-echo 10.0.12.2 source-interface GigabitEthernet0/0/1",
+                    "R1(config-ip-sla-echo)# frequency 5",
+                    "R1(config)# ip sla schedule 1 life forever start-time now",
+                    "R1(config)# track 1 ip sla 1 reachability",
+                    "!",
+                    "R1(config)# ip route 10.20.0.0 255.255.255.0 10.0.12.2 track 1",
+                    "R1(config)# ip route 10.20.0.0 255.255.255.0 10.0.13.2 10",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "Dua static route dengan prefix dan AD yang sama sama-sama masuk ke tabel, dan router membagi trafik di antara keduanya.",
+                      en: "Two static routes with the same prefix and AD both enter the table, and the router shares traffic between them.",
+                    },
+                    {
+                      id: "Kata kunci `permanent` menahan rute di tabel walaupun interface turun. Jangan dipakai bersama rute cadangan.",
+                      en: "The `permanent` keyword keeps the route in the table even when the interface goes down. Do not combine it with a backup route.",
+                    },
+                    {
+                      id: "Untuk VRF, tulis `ip route vrf NAMA ...`. Tanpa `vrf`, rute masuk ke tabel global.",
+                      en: "For a VRF, write `ip route vrf NAME ...`. Without `vrf`, the route goes into the global table.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "Troubleshooting static route", en: "Troubleshooting static routes" },
+              blocks: [
+                {
+                  type: "table",
+                  caption: { id: "Gejala dan penyebab", en: "Symptoms and causes" },
+                  head: [
+                    { id: "Gejala", en: "Symptom" },
+                    { id: "Penyebab yang sering", en: "Common cause" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Rute ada di `show run`, tidak ada di tabel", en: "Route is in `show run` but not in the table" },
+                      {
+                        id: "Next hop tidak terjangkau, interface down, atau AD kalah",
+                        en: "Next hop unreachable, interface down, or a losing AD",
+                      },
+                    ],
+                    [
+                      { id: "Rute ada, ping gagal", en: "Route is present, ping fails" },
+                      { id: "Tidak ada rute balik di router tujuan", en: "No return route on the destination router" },
+                    ],
+                    [
+                      { id: "Traceroute berulang di dua router", en: "Traceroute repeats between two routers" },
+                      { id: "Dua default route saling menunjuk", en: "Two default routes point at each other" },
+                    ],
+                    [
+                      { id: "Rute cadangan selalu aktif", en: "The backup route is always active" },
+                      { id: "AD cadangan lebih rendah dari rute utama", en: "The backup AD is lower than the primary's" },
+                    ],
+                  ],
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show ip route static",
+              note: {
+                id: "Hanya static route. Kode S; tanda `*` berarti kandidat default.",
+                en: "Static routes only. Code S; `*` marks the default candidate.",
+              },
+            },
+            {
+              cmd: "show ip route 10.20.0.50",
+              note: {
+                id: "Rute yang benar-benar dipakai untuk satu tujuan.",
+                en: "The route actually used for one destination.",
+              },
+            },
+            {
+              cmd: "show ip static route",
+              note: {
+                id: "Semua static route yang dikonfigurasi, termasuk yang tidak masuk ke tabel.",
+                en: "All configured static routes, including those not installed.",
+              },
+            },
+            {
+              cmd: "show ip cef 10.20.0.50 detail",
+              note: {
+                id: "Next hop dan interface akhir setelah pencarian recursive.",
+                en: "Final next hop and interface after the recursive lookup.",
+              },
+            },
+            {
+              cmd: "show track 1",
+              note: {
+                id: "Status up atau down dan rute yang memakai track ini.",
+                en: "Up or down state, and which routes use this track.",
+              },
+            },
+            {
+              cmd: "show ip sla statistics 1",
+              note: { id: "Hasil ping terakhir dan jumlah kegagalan.", en: "Latest ping result and failure count." },
+            },
+            {
+              cmd: "traceroute 10.20.0.1 source Loopback10",
+              note: {
+                id: "Jalur sebenarnya, dengan sumber LAN agar rute balik ikut diuji.",
+                en: "The real path, sourced from the LAN so the return route is tested too.",
+              },
+            },
+          ],
+          takeaways: [
+            {
+              id: "Static route punya AD 1 dan harus ada di kedua arah.",
+              en: "Static routes have AD 1 and must exist in both directions.",
+            },
+            {
+              id: "Di Ethernet, tulis IP next hop, bukan interface saja.",
+              en: "On Ethernet, write the next-hop IP, not just the interface.",
+            },
+            {
+              id: "AD floating static harus lebih tinggi dari rute utamanya.",
+              en: "A floating static's AD must be higher than the primary route's.",
+            },
+            {
+              id: "Interface yang up tidak menjamin router lawan hidup. Pakai IP SLA dan track.",
+              en: "An interface that is up does not prove the far router is alive. Use IP SLA and tracking.",
+            },
+            {
+              id: "Summary ke Null0 mencegah loop dengan default route.",
+              en: "A summary to Null0 prevents loops with a default route.",
+            },
+          ],
+          lab: {
+            title: { id: "Static route utama, cadangan, dan tracking", en: "Primary, backup, and tracked static routes" },
+            goal: {
+              id: "Kantor pusat (R1) dan cabang (R2) terhubung langsung. Jika jalur langsung gagal, trafik pindah lewat R3. IP SLA memeriksa jalur utama setiap 5 detik, dan rute 10.0.0.0/8 ke Null0 mencegah loop dengan ISP.",
+              en: "Headquarters (R1) and the branch (R2) have a direct link. If it fails, traffic moves through R3. IP SLA probes the primary path every 5 seconds, and the 10.0.0.0/8 route to Null0 prevents a loop with the ISP.",
+            },
+            topology: {
+              height: 360,
+              nodes: [
+                {
+                  name: "ISP",
+                  type: "cloud",
+                  x: 90,
+                  y: 90,
+                  notes: ["203.0.113.1"],
+                },
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 330,
+                  y: 90,
+                  notes: ["LAN 10.10.0.0/24", "Track 1"],
+                },
+                {
+                  name: "R2",
+                  type: "router",
+                  x: 680,
+                  y: 90,
+                  notes: ["LAN 10.20.0.0/24", "Track 1"],
+                },
+                {
+                  name: "R3",
+                  type: "router",
+                  x: 505,
+                  y: 280,
+                  notes: ["Backup path"],
+                },
+              ],
+              links: [
+                {
+                  a: "ISP",
+                  b: "R1",
+                  aPort: "Gi0/0/0",
+                  bPort: "Gi0/0/0",
+                  net: "203.0.113.0/30",
+                },
+                {
+                  a: "R1",
+                  b: "R2",
+                  aPort: "Gi0/0/1",
+                  bPort: "Gi0/0/0",
+                  net: "10.0.12.0/30",
+                },
+                {
+                  a: "R1",
+                  b: "R3",
+                  aPort: "Gi0/0/2",
+                  bPort: "Gi0/0/0",
+                  net: "10.0.13.0/30",
+                },
+                {
+                  a: "R2",
+                  b: "R3",
+                  aPort: "Gi0/0/1",
+                  bPort: "Gi0/0/1",
+                  net: "10.0.23.0/30",
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "R1",
+                code: [
+                  "hostname R1",
+                  "!",
+                  "interface Loopback10",
+                  " description HQ LAN",
+                  " ip address 10.10.0.1 255.255.255.0",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To ISP",
+                  " ip address 203.0.113.2 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description Primary link to R2",
+                  " ip address 10.0.12.1 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/2",
+                  " description Backup link to R3",
+                  " ip address 10.0.13.1 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "ip sla 1",
+                  " icmp-echo 10.0.12.2 source-interface GigabitEthernet0/0/1",
+                  " frequency 5",
+                  "ip sla schedule 1 life forever start-time now",
+                  "track 1 ip sla 1 reachability",
+                  "!",
+                  "ip route 0.0.0.0 0.0.0.0 203.0.113.1 name TO-ISP",
+                  "ip route 10.0.0.0 255.0.0.0 Null0 name NO-LOOP",
+                  "ip route 10.20.0.0 255.255.255.0 10.0.12.2 track 1 name BRANCH-PRIMARY",
+                  "ip route 10.20.0.0 255.255.255.0 10.0.13.2 10 name BRANCH-BACKUP",
+                ].join('\n'),
+              },
+              {
+                device: "R2",
+                code: [
+                  "hostname R2",
+                  "!",
+                  "interface Loopback10",
+                  " description Branch LAN",
+                  " ip address 10.20.0.1 255.255.255.0",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description Primary link to R1",
+                  " ip address 10.0.12.2 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description Backup link to R3",
+                  " ip address 10.0.23.1 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "ip sla 1",
+                  " icmp-echo 10.0.12.1 source-interface GigabitEthernet0/0/0",
+                  " frequency 5",
+                  "ip sla schedule 1 life forever start-time now",
+                  "track 1 ip sla 1 reachability",
+                  "!",
+                  "ip route 0.0.0.0 0.0.0.0 10.0.12.1 track 1 name PRIMARY",
+                  "ip route 0.0.0.0 0.0.0.0 10.0.23.2 10 name BACKUP",
+                ].join('\n'),
+              },
+              {
+                device: "R3",
+                code: [
+                  "hostname R3",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To R1",
+                  " ip address 10.0.13.2 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To R2",
+                  " ip address 10.0.23.2 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "ip route 0.0.0.0 0.0.0.0 10.0.13.1",
+                  "ip route 10.20.0.0 255.255.255.0 10.0.23.1",
+                ].join('\n'),
+              },
+              {
+                device: "ISP",
+                code: [
+                  "hostname ISP",
+                  "!",
+                  "interface Loopback100",
+                  " description Internet test address",
+                  " ip address 198.18.0.1 255.255.255.255",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To R1",
+                  " ip address 203.0.113.1 255.255.255.252",
+                  " no shutdown",
+                  "!",
+                  "! Lab only: a real ISP does not route private addresses, use NAT",
+                  "ip route 10.0.0.0 255.0.0.0 203.0.113.2",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show ip route static` di R1 menampilkan 10.20.0.0/24 lewat 10.0.12.2 dengan [1/0]. Rute lewat 10.0.13.2 belum terlihat.",
+                en: "`show ip route static` on R1 shows 10.20.0.0/24 via 10.0.12.2 with [1/0]. The route via 10.0.13.2 is not visible yet.",
+              },
+              {
+                id: "Dari R1, `ping 10.20.0.1 source Loopback10` berhasil. Dari R2, `ping 198.18.0.1 source Loopback10` berhasil.",
+                en: "From R1, `ping 10.20.0.1 source Loopback10` works. From R2, `ping 198.18.0.1 source Loopback10` works.",
+              },
+              {
+                id: "Hapus IP address di Gi0/0/0 milik R2. Interface R1 tetap up, tetapi `show track 1` menjadi Down dan rute pindah ke 10.0.13.2 dengan [10/0].",
+                en: "Remove the IP address from Gi0/0/0 on R2. R1's interface stays up, but `show track 1` goes Down and the route moves to 10.0.13.2 with [10/0].",
+              },
+              {
+                id: "Dari ISP, `traceroute 10.99.0.1` berhenti di R1. Hapus rute Null0, ulangi, dan lihat paket berputar antara R1 dan ISP.",
+                en: "From ISP, `traceroute 10.99.0.1` stops at R1. Remove the Null0 route, repeat it, and watch packets bounce between R1 and ISP.",
+              },
+              {
+                id: "Hapus rute 10.20.0.0/24 di R3 saat jalur cadangan aktif. Paket berputar antara R1 dan R3, karena default route R3 menunjuk ke R1.",
+                en: "Remove the 10.20.0.0/24 route on R3 while the backup path is active. Packets loop between R1 and R3, because R3's default route points at R1.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: {
+                id: "Berapa administrative distance default sebuah static route dengan IP next hop?",
+                en: "What is the default administrative distance of a static route with a next-hop IP?",
+              },
+              options: [
+                { id: "1", en: "1" },
+                { id: "110", en: "110" },
+                { id: "0", en: "0" },
+                { id: "5", en: "5" },
+              ],
+              answer: 0,
+              why: {
+                id: "AD 0 hanya untuk connected route. Karena AD-nya 1, static route mengalahkan semua routing protocol dengan prefix yang sama.",
+                en: "AD 0 is only for connected routes. With AD 1, a static route beats every routing protocol for the same prefix.",
+              },
+            },
+            {
+              q: {
+                id: "R1 punya rute ke LAN di belakang R2, tetapi ping dari LAN R1 gagal. `show ip route` di R1 benar. Apa yang diperiksa berikutnya?",
+                en: "R1 has a route to the LAN behind R2, but pings from R1's LAN fail. `show ip route` on R1 is correct. What do you check next?",
+              },
+              options: [
+                { id: "Hostname dan banner di router R2", en: "The hostname and banner on R2" },
+                { id: "Prioritas spanning tree di switch LAN", en: "The spanning tree priority on the LAN switch" },
+                { id: "Nomor process OSPF di router R1", en: "The OSPF process number on R1" },
+                { id: "Rute balik ke LAN R1 di router R2", en: "The return route to R1's LAN on R2" },
+              ],
+              answer: 3,
+              why: {
+                id: "Setiap arah dirutekan sendiri. Paket bisa tiba di tujuan tetapi balasannya dibuang karena R2 tidak tahu jalan pulang.",
+                en: "Each direction is routed separately. The packet may arrive, but the reply is dropped because R2 does not know the way back.",
+              },
+            },
+            {
+              q: {
+                id: "Apa risiko `ip route 10.20.0.0 255.255.0.0 GigabitEthernet0/0/1` pada link Ethernet?",
+                en: "What is the risk of `ip route 10.20.0.0 255.255.0.0 GigabitEthernet0/0/1` on an Ethernet link?",
+              },
+              options: [
+                {
+                  id: "Router mengirim ARP untuk setiap host tujuan",
+                  en: "The router sends an ARP for every destination host",
+                },
+                { id: "Rute memakai AD 200 dan tidak pernah aktif", en: "The route uses AD 200 and never becomes active" },
+                {
+                  id: "Router menolak perintah karena tidak ada mask",
+                  en: "The router rejects the command because it has no mask",
+                },
+                { id: "Interface berubah menjadi half duplex", en: "The interface changes to half duplex" },
+              ],
+              answer: 0,
+              why: {
+                id: "Tanpa next hop, tujuan dianggap terhubung langsung. Rute hanya berfungsi jika tetangga menjawab dengan proxy ARP.",
+                en: "Without a next hop, destinations are treated as directly connected. It works only if the neighbor answers with proxy ARP.",
+              },
+            },
+            {
+              q: { id: "Mana yang disebut fully specified static route?", en: "Which one is a fully specified static route?" },
+              options: [
+                {
+                  id: "`ip route 10.1.0.0 255.255.0.0 GigabitEthernet0/0/1 250`",
+                  en: "`ip route 10.1.0.0 255.255.0.0 GigabitEthernet0/0/1 250`",
+                },
+                {
+                  id: "`ip route 10.1.0.0 255.255.0.0 Null0 name BLACKHOLE`",
+                  en: "`ip route 10.1.0.0 255.255.0.0 Null0 name BLACKHOLE`",
+                },
+                {
+                  id: "`ip route 10.1.0.0 255.255.0.0 Gi0/0/1 10.0.12.2`",
+                  en: "`ip route 10.1.0.0 255.255.0.0 Gi0/0/1 10.0.12.2`",
+                },
+                {
+                  id: "`ip route 10.1.0.0 255.255.0.0 10.0.12.2 permanent`",
+                  en: "`ip route 10.1.0.0 255.255.0.0 10.0.12.2 permanent`",
+                },
+              ],
+              answer: 2,
+              why: {
+                id: "Fully specified menyebut interface keluar dan IP next hop sekaligus, sehingga rute tidak berpindah ke interface lain lewat pencarian recursive.",
+                en: "Fully specified names both the exit interface and the next-hop IP, so the route cannot move to another interface through a recursive lookup.",
+              },
+            },
+            {
+              q: {
+                id: "Rute utama adalah static route biasa. AD mana yang tepat untuk static route cadangan?",
+                en: "The primary is a normal static route. Which AD suits the backup static route?",
+              },
+              options: [
+                { id: "1", en: "1" },
+                { id: "10", en: "10" },
+                { id: "255", en: "255" },
+                { id: "0", en: "0" },
+              ],
+              answer: 1,
+              why: {
+                id: "AD harus lebih besar dari 1. AD 1 membuat keduanya aktif bersamaan, dan AD 255 membuat rute tidak pernah dipakai.",
+                en: "The AD must be above 1. AD 1 would make both active at once, and AD 255 means the route is never used.",
+              },
+            },
+            {
+              q: {
+                id: "Dua static route ke 10.20.0.0/24 memakai next hop berbeda dan AD yang sama. Apa hasilnya?",
+                en: "Two static routes to 10.20.0.0/24 use different next hops and the same AD. What happens?",
+              },
+              options: [
+                { id: "Keduanya ditolak karena bentrok", en: "Both are rejected as a conflict" },
+                { id: "Hanya rute yang ditulis pertama yang dipakai", en: "Only the route written first is used" },
+                { id: "Keduanya dipakai untuk load balancing", en: "Both are used for load balancing" },
+                { id: "Rute kedua menimpa rute pertama", en: "The second route overwrites the first" },
+              ],
+              answer: 2,
+              why: {
+                id: "Prefix, AD, dan metric yang sama berarti equal-cost. CEF membagi trafik, biasanya per pasangan sumber dan tujuan.",
+                en: "The same prefix, AD, and metric means equal cost. CEF shares traffic, normally per source and destination pair.",
+              },
+            },
+            {
+              q: {
+                id: "R1 dan R2 terhubung lewat switch. R2 mati listrik, tetapi static route di R1 tetap ada. Mengapa?",
+                en: "R1 and R2 connect through a switch. R2 loses power, but the static route on R1 stays. Why?",
+              },
+              options: [
+                { id: "Static route selalu bersifat permanen", en: "Static routes are always permanent" },
+                { id: "Interface R1 ke switch masih up", en: "R1's interface to the switch is still up" },
+                { id: "R1 masih menerima hello dari R2", en: "R1 still receives hellos from R2" },
+                { id: "ARP di R1 tidak pernah kedaluwarsa", en: "ARP entries on R1 never expire" },
+              ],
+              answer: 1,
+              why: {
+                id: "Next hop tetap dianggap terjangkau karena subnet-nya masih connected. IP SLA dengan track bisa mendeteksi kegagalan ini.",
+                en: "The next hop still looks reachable because its subnet is connected. IP SLA with tracking detects this failure.",
+              },
+            },
+            {
+              q: {
+                id: "Pada `ip route 0.0.0.0 0.0.0.0 203.0.113.1 track 1`, apa yang terjadi saat track 1 down?",
+                en: "With `ip route 0.0.0.0 0.0.0.0 203.0.113.1 track 1`, what happens when track 1 goes down?",
+              },
+              options: [
+                { id: "AD rute berubah menjadi 255 di konfigurasi", en: "The route's AD becomes 255 in the configuration" },
+                { id: "Interface keluar ikut dimatikan", en: "The exit interface is also shut down" },
+                {
+                  id: "Router mengirim trap lalu tetap memakai rute itu",
+                  en: "The router sends a trap and keeps using the route",
+                },
+                { id: "Rute dicabut dari routing table", en: "The route is removed from the routing table" },
+              ],
+              answer: 3,
+              why: {
+                id: "Setelah dicabut, floating static dengan AD lebih tinggi masuk ke tabel. Rute utama kembali saat track up lagi.",
+                en: "Once it is removed, the floating static with a higher AD enters the table. The primary returns when the track is up again.",
+              },
+            },
+            {
+              q: {
+                id: "Apa fungsi `ip route 10.0.0.0 255.0.0.0 Null0` di router yang punya default route ke ISP?",
+                en: "What does `ip route 10.0.0.0 255.0.0.0 Null0` do on a router with a default route to an ISP?",
+              },
+              options: [
+                { id: "Mengubah alamat 10.x menjadi IP publik", en: "Translates 10.x addresses to public IPs" },
+                {
+                  id: "Mengirim paket 10.x ke ISP dengan prioritas rendah",
+                  en: "Sends 10.x packets to the ISP at low priority",
+                },
+                {
+                  id: "Membuang paket ke subnet 10.x yang tidak ada",
+                  en: "Discards packets for 10.x subnets that do not exist",
+                },
+                {
+                  id: "Memblokir semua trafik dari jaringan 10.0.0.0/8",
+                  en: "Blocks all traffic from the 10.0.0.0/8 network",
+                },
+              ],
+              answer: 2,
+              why: {
+                id: "Tanpa rute ini, paket untuk subnet yang tidak ada berputar antara router dan ISP. Subnet yang ada tetap menang karena lebih spesifik.",
+                en: "Without it, packets for missing subnets bounce between the router and the ISP. Existing subnets still win because they are more specific.",
+              },
+            },
+            {
+              q: {
+                id: "Tabel berisi 0.0.0.0/0 via 203.0.113.1, 10.20.0.0/16 via 10.0.12.2, dan 10.20.1.10/32 via 10.0.13.2. Ke mana paket untuk 10.20.1.10 dikirim?",
+                en: "The table has 0.0.0.0/0 via 203.0.113.1, 10.20.0.0/16 via 10.0.12.2, and 10.20.1.10/32 via 10.0.13.2. Where does a packet for 10.20.1.10 go?",
+              },
+              options: [
+                { id: "10.0.13.2", en: "10.0.13.2" },
+                { id: "203.0.113.1", en: "203.0.113.1" },
+                { id: "Dibagi antara 10.0.12.2 dan 10.0.13.2", en: "Shared between 10.0.12.2 and 10.0.13.2" },
+                { id: "10.0.12.2", en: "10.0.12.2" },
+              ],
+              answer: 0,
+              why: {
+                id: "Prefix terpanjang selalu menang, dan /32 adalah yang terpanjang untuk IPv4.",
+                en: "The longest prefix always wins, and /32 is the longest in IPv4.",
+              },
+            },
+            {
+              q: {
+                id: "Apa arti `S*` di depan sebuah rute pada `show ip route`?",
+                en: "What does `S*` in front of a route in `show ip route` mean?",
+              },
+              options: [
+                { id: "Static route dengan load balancing", en: "A static route with load balancing" },
+                { id: "Static route yang menjadi default", en: "A static route that is the default" },
+                { id: "Static route yang dipelajari dari OSPF", en: "A static route learned from OSPF" },
+                { id: "Static route yang sedang down", en: "A static route that is down" },
+              ],
+              answer: 1,
+              why: {
+                id: "S berarti static dan tanda bintang berarti kandidat default route. Baris \"Gateway of last resort\" menampilkan yang terpilih.",
+                en: "S means static and the asterisk marks a candidate default. The \"Gateway of last resort\" line shows the chosen one.",
+              },
+            },
+            {
+              q: {
+                id: "Static route ada di running-config, tetapi tidak ada di `show ip route`. Next hop-nya 10.0.99.2. Penyebab paling mungkin?",
+                en: "A static route is in the running-config but not in `show ip route`. Its next hop is 10.0.99.2. What is the most likely cause?",
+              },
+              options: [
+                { id: "Router tidak punya rute ke 10.0.99.2", en: "The router has no route to 10.0.99.2" },
+                { id: "Router belum menyimpan konfigurasi ke NVRAM", en: "The configuration was not saved to NVRAM" },
+                { id: "Router belum di-reload setelah perubahan", en: "The router was not reloaded after the change" },
+                { id: "Static route butuh perintah `router static`", en: "Static routes need the `router static` command" },
+              ],
+              answer: 0,
+              why: {
+                id: "Static route recursive hanya dipasang jika next hop bisa ditemukan di routing table. Konfigurasi berlaku langsung tanpa reload.",
+                en: "A recursive static route is installed only if the next hop resolves in the routing table. Changes apply at once without a reload.",
+              },
+            },
+            {
+              q: { id: "Perintah mana yang membuat default route IPv6?", en: "Which command creates an IPv6 default route?" },
+              options: [
+                { id: "`ipv6 default-gateway 2001:db8:12::2/64`", en: "`ipv6 default-gateway 2001:db8:12::2/64`" },
+                { id: "`ipv6 route ::/0 2001:db8:12::2`", en: "`ipv6 route ::/0 2001:db8:12::2`" },
+                { id: "`ip route ::/0 2001:db8:12::2`", en: "`ip route ::/0 2001:db8:12::2`" },
+                { id: "`ipv6 route 0.0.0.0/0 2001:db8:12::2`", en: "`ipv6 route 0.0.0.0/0 2001:db8:12::2`" },
+              ],
+              answer: 1,
+              why: {
+                id: "Prefix ::/0 cocok dengan semua alamat IPv6. Perintah `ipv6 unicast-routing` juga dibutuhkan agar router meneruskan paket IPv6.",
+                en: "The ::/0 prefix matches every IPv6 address. `ipv6 unicast-routing` is also required for the router to forward IPv6 packets.",
+              },
+            },
+            {
+              q: {
+                id: "Empat LAN cabang, 10.20.0.0/24 sampai 10.20.3.0/24, ada di balik next hop yang sama. Static route tunggal mana yang paling tepat?",
+                en: "Four branch LANs, 10.20.0.0/24 through 10.20.3.0/24, sit behind the same next hop. Which single static route fits best?",
+              },
+              options: [
+                { id: "10.20.0.0 255.255.255.0", en: "10.20.0.0 255.255.255.0" },
+                { id: "10.20.0.0 255.255.252.0", en: "10.20.0.0 255.255.252.0" },
+                { id: "10.20.0.0 255.255.248.0", en: "10.20.0.0 255.255.248.0" },
+                { id: "10.20.0.0 255.255.254.0", en: "10.20.0.0 255.255.254.0" },
+              ],
+              answer: 1,
+              why: {
+                id: "Empat jaringan /24 membentuk satu /22. Mask /23 hanya mencakup dua LAN, dan /21 mencakup delapan.",
+                en: "Four /24 networks form one /22. A /23 covers only two LANs, and a /21 covers eight.",
+              },
+            },
+            {
+              q: {
+                id: "Router A punya default route ke B, dan B punya default route ke A. Apa yang terjadi pada paket ke tujuan yang tidak dikenal keduanya?",
+                en: "Router A has a default route to B, and B has a default route to A. What happens to a packet for a destination neither one knows?",
+              },
+              options: [
+                { id: "Berputar sampai TTL habis", en: "It loops until the TTL expires" },
+                { id: "Disimpan sampai rute ditemukan", en: "It is stored until a route is found" },
+                { id: "Dikirim sebagai broadcast ke semua port", en: "It is broadcast out of all ports" },
+                { id: "Dibuang langsung oleh router A", en: "Router A drops it at once" },
+              ],
+              answer: 0,
+              why: {
+                id: "Traceroute akan menampilkan A dan B bergantian. Perbaiki salah satu default route atau tambahkan summary ke Null0.",
+                en: "Traceroute shows A and B alternating. Correct one of the default routes or add a summary to Null0.",
+              },
+            },
+            {
+              q: {
+                id: "Situasi mana yang paling cocok untuk static route?",
+                en: "Which situation suits static routing best?",
+              },
+              options: [
+                { id: "Campus besar dengan banyak jalur redundan", en: "A large campus with many redundant paths" },
+                { id: "Provider dengan ratusan router inti", en: "A provider with hundreds of core routers" },
+                { id: "Data center yang sering menambah subnet", en: "A data center that adds subnets often" },
+                { id: "Cabang kecil dengan satu link ke kantor pusat", en: "A small branch with one link to headquarters" },
+              ],
+              answer: 3,
+              why: {
+                id: "Dengan satu jalur keluar, tidak ada alternatif yang perlu dihitung. Cabang cukup memakai satu default route.",
+                en: "With one exit, there is no alternative to compute. The branch needs only one default route.",
+              },
+            },
+            {
+              q: {
+                id: "Apa bahaya kata kunci `permanent` pada static route utama yang punya cadangan?",
+                en: "What is the danger of the `permanent` keyword on a primary static route that has a backup?",
+              },
+              options: [
+                { id: "Rute dikirim ke semua tetangga OSPF", en: "The route is sent to all OSPF neighbors" },
+                { id: "Rute mengabaikan longest prefix match", en: "The route ignores longest prefix match" },
+                {
+                  id: "Rute tetap di tabel saat interface down",
+                  en: "The route stays in the table when the interface is down",
+                },
+                { id: "Rute tidak bisa dihapus tanpa reload router", en: "The route cannot be deleted without a reload" },
+              ],
+              answer: 2,
+              why: {
+                id: "Karena rute utama tidak pernah dicabut, floating static tidak mendapat kesempatan masuk ke tabel.",
+                en: "Because the primary is never withdrawn, the floating static never gets a chance to enter the table.",
+              },
+            },
+            {
+              q: {
+                id: "`ip route vrf CUST-A 0.0.0.0 0.0.0.0 192.0.2.1` dipasang. Siapa yang memakai rute ini?",
+                en: "`ip route vrf CUST-A 0.0.0.0 0.0.0.0 192.0.2.1` is configured. Who uses this route?",
+              },
+              options: [
+                { id: "Semua trafik yang tidak punya rute lain", en: "All traffic that has no other route" },
+                { id: "Semua VRF kecuali CUST-A", en: "Every VRF except CUST-A" },
+                { id: "Hanya trafik yang dibuat router sendiri", en: "Only traffic the router itself creates" },
+                { id: "Hanya trafik di dalam VRF CUST-A", en: "Only traffic inside VRF CUST-A" },
+              ],
+              answer: 3,
+              why: {
+                id: "Setiap VRF punya routing table sendiri. Trafik di tabel global membutuhkan default route terpisah.",
+                en: "Each VRF has its own routing table. Traffic in the global table needs a separate default route.",
+              },
+            },
+            {
+              q: {
+                id: "Perintah mana yang menunjukkan next hop dan interface akhir yang dipakai CEF untuk 10.20.0.50?",
+                en: "Which command shows the final next hop and interface CEF uses for 10.20.0.50?",
+              },
+              options: [
+                { id: "`show running-config | include ip route`", en: "`show running-config | include ip route`" },
+                { id: "`show ip protocols 10.20.0.50`", en: "`show ip protocols 10.20.0.50`" },
+                { id: "`show ip interface brief`", en: "`show ip interface brief`" },
+                { id: "`show ip cef 10.20.0.50`", en: "`show ip cef 10.20.0.50`" },
+              ],
+              answer: 3,
+              why: {
+                id: "CEF menyimpan hasil pencarian recursive, sehingga menampilkan jalur yang benar-benar dipakai untuk meneruskan paket.",
+                en: "CEF stores the result of the recursive lookup, so it shows the path actually used to forward packets.",
+              },
+            },
+            {
+              q: {
+                id: "IP SLA melakukan ping ke 10.0.12.2, tetapi track tetap down walaupun ping manual berhasil. Apa yang paling mungkin terlewat?",
+                en: "IP SLA pings 10.0.12.2, but the track stays down although a manual ping works. What was most likely missed?",
+              },
+              options: [
+                { id: "`ip routing` pada interface keluar", en: "`ip routing` on the exit interface" },
+                { id: "`ip sla responder` di router lawan", en: "`ip sla responder` on the far router" },
+                {
+                  id: "`ip sla schedule 1 life forever start-time now`",
+                  en: "`ip sla schedule 1 life forever start-time now`",
+                },
+                { id: "`standby 1 track 1` di interface LAN", en: "`standby 1 track 1` on the LAN interface" },
+              ],
+              answer: 2,
+              why: {
+                id: "Operasi IP SLA tidak berjalan sebelum dijadwalkan. ICMP echo tidak membutuhkan responder di sisi lawan.",
+                en: "An IP SLA operation does not run until it is scheduled. ICMP echo needs no responder on the far side.",
               },
             },
           ],
@@ -10045,6 +10916,948 @@ window.STUDY_DATA = {
             },
           ],
         },
+        {
+          id: "ccnp-8",
+          title: { id: "IS-IS: Level 1, Level 2, dan NET", en: "IS-IS: Level 1, Level 2, and the NET" },
+          summary: {
+            id: "Routing link-state yang dipakai provider, data center, dan underlay SD-Access: NET, area dan level, metric, DIS, route leaking, dan troubleshooting.",
+            en: "The link-state protocol used by providers, data centers, and SD-Access underlays: the NET, areas and levels, metrics, the DIS, route leaking, and troubleshooting.",
+          },
+          sections: [
+            {
+              title: { id: "Mengenal IS-IS", en: "Getting to know IS-IS" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "**IS-IS** (Intermediate System to Intermediate System) adalah routing protocol **link-state** seperti OSPF. Setiap router mengirim **LSP** (link-state PDU), menyusun peta jaringan yang sama, lalu menghitung jalur terpendek dengan SPF. Bedanya, paket IS-IS berjalan **langsung di atas Layer 2**, bukan di dalam IP.",
+                    en: "**IS-IS** (Intermediate System to Intermediate System) is a **link-state** routing protocol like OSPF. Each router floods **LSPs** (link-state PDUs), builds the same map of the network, and computes shortest paths with SPF. The difference is that IS-IS packets run **directly over Layer 2**, not inside IP.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Cakupan ujian: IS-IS tidak tercantum di blueprint ENCOR v1.2. Di CCIE Enterprise, IS-IS muncul sebagai protokol underlay SD-Access, dan jalur Service Provider membahasnya lebih dalam.",
+                    en: "Exam scope: IS-IS is not listed on the ENCOR v1.2 blueprint. In CCIE Enterprise it appears as the SD-Access underlay protocol, and the Service Provider track covers it in more depth.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "IS-IS dan OSPF", en: "IS-IS versus OSPF" },
+                  head: [
+                    { id: "Aspek", en: "Aspect" },
+                    { id: "IS-IS", en: "IS-IS" },
+                    { id: "OSPF", en: "OSPF" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Dibawa oleh", en: "Carried by" },
+                      { id: "Frame Layer 2", en: "Layer 2 frames" },
+                      { id: "IP protocol 89", en: "IP protocol 89" },
+                    ],
+                    [
+                      { id: "Administrative distance", en: "Administrative distance" },
+                      { id: "115", en: "115" },
+                      { id: "110", en: "110" },
+                    ],
+                    [
+                      { id: "Backbone", en: "Backbone" },
+                      { id: "Rangkaian router Level 2 yang tersambung", en: "A connected chain of Level 2 routers" },
+                      { id: "Area 0", en: "Area 0" },
+                    ],
+                    [
+                      { id: "Batas area", en: "Area border" },
+                      { id: "Di link antar router", en: "On the link between routers" },
+                      { id: "Di dalam router (ABR)", en: "Inside the router (ABR)" },
+                    ],
+                    [
+                      { id: "Metric default", en: "Default metric" },
+                      { id: "10 per interface", en: "10 per interface" },
+                      { id: "Dari bandwidth", en: "From bandwidth" },
+                    ],
+                    [
+                      { id: "IPv4 dan IPv6", en: "IPv4 and IPv6" },
+                      { id: "Satu proses", en: "One process" },
+                      { id: "OSPFv2 dan OSPFv3", en: "OSPFv2 and OSPFv3" },
+                    ],
+                    [
+                      { id: "Router terpilih di LAN", en: "Elected LAN router" },
+                      { id: "DIS, tanpa cadangan", en: "DIS, no backup" },
+                      { id: "DR dan BDR", en: "DR and BDR" },
+                    ],
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "NET: identitas router", en: "The NET: a router's identity" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Setiap router IS-IS butuh **NET (Network Entity Title)**. Contoh `49.0001.0102.5500.2001.00` dibaca dari kanan ke kiri.",
+                    en: "Every IS-IS router needs a **NET (Network Entity Title)**. Read the example `49.0001.0102.5500.2001.00` from right to left.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Bagian NET", en: "Parts of a NET" },
+                  head: [
+                    { id: "Bagian", en: "Part" },
+                    { id: "Nilai", en: "Value" },
+                    { id: "Aturan", en: "Rule" },
+                  ],
+                  rows: [
+                    [
+                      { id: "NSEL", en: "NSEL" },
+                      { id: "`00`", en: "`00`" },
+                      { id: "Selalu 00 untuk router", en: "Always 00 for a router" },
+                    ],
+                    [
+                      { id: "System ID", en: "System ID" },
+                      { id: "`0102.5500.2001`", en: "`0102.5500.2001`" },
+                      { id: "6 byte, unik di seluruh domain", en: "6 bytes, unique across the domain" },
+                    ],
+                    [
+                      { id: "Area ID", en: "Area ID" },
+                      { id: "`49.0001`", en: "`49.0001`" },
+                      { id: "Sama untuk router Level 1 yang bertetangga", en: "The same for neighboring Level 1 routers" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Cara mudah membuat system ID: tulis loopback dengan tiga digit per oktet, lalu bagi per empat digit. Loopback 10.255.2.1 menjadi 010.255.002.001, lalu `0102.5500.2001`. Awalan **49** berarti alamat privat.",
+                    en: "An easy way to build the system ID: write the loopback with three digits per octet, then regroup in fours. Loopback 10.255.2.1 becomes 010.255.002.001, then `0102.5500.2001`. The **49** prefix means private addressing.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Level 1 dan Level 2", en: "Level 1 and Level 2" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Router **Level 1 (L1)** hanya mengenal rute di dalam area sendiri. Router **Level 2 (L2)** membentuk backbone antar area. Router **Level 1-2 (L1/L2)** menjalankan keduanya dengan dua database terpisah. Cisco memakai L1/L2 sebagai default.",
+                    en: "A **Level 1 (L1)** router knows only the routes in its own area. **Level 2 (L2)** routers form the backbone between areas. A **Level 1-2 (L1/L2)** router runs both, with two separate databases. Cisco defaults to L1/L2.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Kapan adjacency terbentuk", en: "When an adjacency forms" },
+                  head: [
+                    { id: "Router A", en: "Router A" },
+                    { id: "Router B", en: "Router B" },
+                    { id: "Area sama", en: "Same area" },
+                    { id: "Area berbeda", en: "Different area" },
+                  ],
+                  rows: [
+                    [
+                      { id: "L1", en: "L1" },
+                      { id: "L1", en: "L1" },
+                      { id: "Level 1", en: "Level 1" },
+                      { id: "Tidak ada", en: "None" },
+                    ],
+                    [
+                      { id: "L1", en: "L1" },
+                      { id: "L2", en: "L2" },
+                      { id: "Tidak ada", en: "None" },
+                      { id: "Tidak ada", en: "None" },
+                    ],
+                    [
+                      { id: "L1", en: "L1" },
+                      { id: "L1/L2", en: "L1/L2" },
+                      { id: "Level 1", en: "Level 1" },
+                      { id: "Tidak ada", en: "None" },
+                    ],
+                    [
+                      { id: "L2", en: "L2" },
+                      { id: "L2", en: "L2" },
+                      { id: "Level 2", en: "Level 2" },
+                      { id: "Level 2", en: "Level 2" },
+                    ],
+                    [
+                      { id: "L1/L2", en: "L1/L2" },
+                      { id: "L1/L2", en: "L1/L2" },
+                      { id: "Level 1 dan Level 2", en: "Level 1 and Level 2" },
+                      { id: "Level 2", en: "Level 2" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Router L1/L2 yang terhubung ke area lain memasang **attached bit (ATT)** di LSP Level 1. Router L1 lalu membuat **default route** ke router L1/L2 terdekat. Rute L1 otomatis masuk ke L2, tetapi rute L2 tidak masuk ke L1.",
+                    en: "An L1/L2 router connected to another area sets the **attached bit (ATT)** in its Level 1 LSP. L1 routers then install a **default route** to the nearest L1/L2 router. L1 routes enter L2 automatically, but L2 routes do not enter L1.",
+                  },
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Default route itu bisa memilih jalur yang tidak optimal jika ada dua router L1/L2. **Route leaking** memasukkan prefix L2 tertentu ke L1, dan rute itu tampil dengan kode `i ia`.",
+                    en: "That default route can pick a suboptimal path when there are two L1/L2 routers. **Route leaking** injects chosen L2 prefixes into L1, where they appear with code `i ia`.",
+                  },
+                },
+              ],
+            },
+            {
+              title: { id: "Konfigurasi IS-IS", en: "Configuring IS-IS" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "IS-IS tidak memakai perintah `network`. Aktifkan di setiap interface dengan `ip router isis`. Loopback cukup dijadikan `passive-interface`, dan prefix-nya tetap diiklankan.",
+                    en: "IS-IS has no `network` command. Enable it on each interface with `ip router isis`. A loopback only needs `passive-interface`, and its prefix is still advertised.",
+                  },
+                },
+                {
+                  type: "code",
+                  lang: "cli",
+                  title: {
+                    id: "Router L1/L2 dengan wide metric dan route leaking",
+                    en: "An L1/L2 router with wide metrics and route leaking",
+                  },
+                  code: [
+                    "R2(config)# router isis",
+                    "R2(config-router)# net 49.0001.0102.5500.2002.00",
+                    "R2(config-router)# is-type level-1-2",
+                    "R2(config-router)# metric-style wide",
+                    "R2(config-router)# log-adjacency-changes",
+                    "R2(config-router)# passive-interface Loopback0",
+                    "R2(config-router)# redistribute isis ip level-2 into level-1 distribute-list 100",
+                    "R2(config)# access-list 100 permit ip 172.16.4.0 0.0.0.255 any",
+                    "!",
+                    "R2(config)# interface GigabitEthernet0/0/1",
+                    "R2(config-if)# ip router isis",
+                    "R2(config-if)# isis network point-to-point",
+                    "R2(config-if)# isis circuit-type level-2-only",
+                    "R2(config-if)# isis metric 20",
+                  ].join('\n'),
+                },
+                {
+                  type: "list",
+                  items: [
+                    {
+                      id: "**Metric**: setiap interface bernilai 10, berapa pun bandwidth-nya. Atur `isis metric` sendiri agar link cepat lebih disukai.",
+                      en: "**Metric**: every interface costs 10 regardless of bandwidth. Set `isis metric` yourself so faster links are preferred.",
+                    },
+                    {
+                      id: "**Narrow metric** (default lama) hanya sampai 63 per link. **Wide metric** sampai 16 juta dan dibutuhkan oleh segment routing dan traffic engineering. Pakai gaya yang sama di semua router.",
+                      en: "**Narrow metrics** (the old default) stop at 63 per link. **Wide metrics** reach 16 million and are required by segment routing and traffic engineering. Use the same style on every router.",
+                    },
+                    {
+                      id: "**Overload bit**: `set-overload-bit on-startup 300` membuat router lain menghindari router ini sebagai jalur transit selama 300 detik setelah reload.",
+                      en: "**Overload bit**: `set-overload-bit on-startup 300` makes other routers avoid this one for transit for 300 seconds after a reload.",
+                    },
+                    {
+                      id: "Untuk IPv6, tambahkan `ipv6 router isis` di interface, dan `multi-topology` di `address-family ipv6` jika topologi IPv4 dan IPv6 berbeda.",
+                      en: "For IPv6, add `ipv6 router isis` on the interface, and `multi-topology` under `address-family ipv6` if the IPv4 and IPv6 topologies differ.",
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              title: { id: "DIS dan troubleshooting", en: "The DIS and troubleshooting" },
+              blocks: [
+                {
+                  type: "p",
+                  text: {
+                    id: "Di segmen broadcast, IS-IS memilih **DIS (Designated Intermediate System)** berdasarkan priority tertinggi (default 64), lalu MAC address tertinggi. Berbeda dengan DR di OSPF, tidak ada cadangan dan pemilihannya **preemptive**. Semua router di segmen tetap saling bertetangga. Untuk link yang hanya berisi dua router, pakai `isis network point-to-point`.",
+                    en: "On broadcast segments, IS-IS elects a **DIS (Designated Intermediate System)** by highest priority (default 64), then highest MAC address. Unlike the OSPF DR, there is no backup and the election is **preemptive**. All routers on the segment still become neighbors. For links with only two routers, use `isis network point-to-point`.",
+                  },
+                },
+                {
+                  type: "table",
+                  caption: { id: "Adjacency tidak terbentuk", en: "The adjacency does not form" },
+                  head: [
+                    { id: "Penyebab", en: "Cause" },
+                    { id: "Cara memeriksa", en: "How to check" },
+                  ],
+                  rows: [
+                    [
+                      { id: "Area berbeda pada router L1", en: "Different areas on L1 routers" },
+                      { id: "`show isis neighbors`, bandingkan `net`", en: "`show isis neighbors`, compare the `net`" },
+                    ],
+                    [
+                      { id: "Level tidak cocok", en: "Level mismatch" },
+                      { id: "`show clns interface`", en: "`show clns interface`" },
+                    ],
+                    [
+                      { id: "MTU berbeda (hello diisi sampai penuh)", en: "Different MTU (hellos are padded to full size)" },
+                      { id: "`show interfaces`, lihat MTU", en: "`show interfaces`, read the MTU" },
+                    ],
+                    [
+                      { id: "Tipe network berbeda", en: "Different network type" },
+                      { id: "Point-to-point di satu sisi saja", en: "Point-to-point on one side only" },
+                    ],
+                    [
+                      { id: "Autentikasi berbeda", en: "Authentication mismatch" },
+                      { id: "`debug isis adj-packets`", en: "`debug isis adj-packets`" },
+                    ],
+                    [
+                      { id: "System ID ganda", en: "Duplicate system ID" },
+                      { id: "Log `DUP_SYSTEM_ID`", en: "The `DUP_SYSTEM_ID` log message" },
+                    ],
+                  ],
+                },
+                {
+                  type: "p",
+                  text: {
+                    id: "Hello dan hold timer **tidak harus sama** antar tetangga. Default-nya hello 10 detik dan hold time 30 detik. Subnet IP tetap perlu cocok agar next hop bisa dipakai.",
+                    en: "Hello and hold timers **do not have to match** between neighbors. The defaults are a 10-second hello and a 30-second hold time. IP subnets must still match for the next hop to work.",
+                  },
+                },
+              ],
+            },
+          ],
+          verify: [
+            {
+              cmd: "show isis neighbors",
+              note: {
+                id: "Tetangga, tipe adjacency (L1, L2, L1L2), dan status UP.",
+                en: "Neighbors, adjacency type (L1, L2, L1L2), and the UP state.",
+              },
+            },
+            {
+              cmd: "show clns interface GigabitEthernet0/0/1",
+              note: {
+                id: "Level, metric, DIS, dan timer di satu interface.",
+                en: "Level, metric, DIS, and timers on one interface.",
+              },
+            },
+            {
+              cmd: "show isis database",
+              note: {
+                id: "Daftar LSP per level. Kolom ATT/P/OL menampilkan attached bit dan overload bit.",
+                en: "LSPs per level. The ATT/P/OL column shows the attached and overload bits.",
+              },
+            },
+            {
+              cmd: "show isis database detail R2.00-00",
+              note: {
+                id: "Isi satu LSP: tetangga dan prefix yang diiklankan.",
+                en: "One LSP in full: its neighbors and advertised prefixes.",
+              },
+            },
+            {
+              cmd: "show ip route isis",
+              note: {
+                id: "Rute IS-IS: `i L1`, `i L2`, atau `i ia` untuk rute yang di-leak.",
+                en: "IS-IS routes: `i L1`, `i L2`, or `i ia` for leaked routes.",
+              },
+            },
+            {
+              cmd: "show isis topology",
+              note: {
+                id: "Metric dan next hop ke setiap router di domain.",
+                en: "Metric and next hop to every router in the domain.",
+              },
+            },
+            {
+              cmd: "show ip protocols",
+              note: {
+                id: "Proses IS-IS, interface aktif, passive interface, dan redistribution.",
+                en: "The IS-IS process, active and passive interfaces, and redistribution.",
+              },
+            },
+          ],
+          takeaways: [
+            {
+              id: "IS-IS berjalan langsung di Layer 2 dan memakai AD 115.",
+              en: "IS-IS runs directly over Layer 2 and has AD 115.",
+            },
+            {
+              id: "NET terdiri dari area ID, system ID 6 byte, dan NSEL 00.",
+              en: "A NET is an area ID, a 6-byte system ID, and NSEL 00.",
+            },
+            {
+              id: "Adjacency L1 butuh area yang sama; adjacency L2 tidak.",
+              en: "L1 adjacencies need the same area; L2 adjacencies do not.",
+            },
+            {
+              id: "Router L1 keluar area lewat default route dari attached bit.",
+              en: "L1 routers leave the area through the default route created by the attached bit.",
+            },
+            {
+              id: "Semua interface bernilai 10, jadi atur metric dan pakai `metric-style wide`.",
+              en: "Every interface costs 10, so set metrics yourself and use `metric-style wide`.",
+            },
+          ],
+          lab: {
+            title: { id: "IS-IS dua area dengan route leaking", en: "Two-area IS-IS with route leaking" },
+            goal: {
+              id: "R1 dan R4 adalah router Level 1 di area yang berbeda. R2 dan R3 adalah router Level 1-2 yang membentuk backbone Level 2. R2 juga memasukkan 172.16.4.0/24 ke area 49.0001 lewat route leaking.",
+              en: "R1 and R4 are Level 1 routers in different areas. R2 and R3 are Level 1-2 routers that form the Level 2 backbone. R2 also leaks 172.16.4.0/24 into area 49.0001.",
+            },
+            topology: {
+              height: 360,
+              nodes: [
+                {
+                  name: "R1",
+                  type: "router",
+                  x: 150,
+                  y: 90,
+                  notes: ["Level 1", "LAN 172.16.1.0/24"],
+                },
+                {
+                  name: "R2",
+                  type: "router",
+                  x: 150,
+                  y: 275,
+                  notes: ["Level 1-2", "Lo0: 10.255.2.2"],
+                },
+                {
+                  name: "R3",
+                  type: "router",
+                  x: 650,
+                  y: 275,
+                  notes: ["Level 1-2", "Lo0: 10.255.2.3"],
+                },
+                {
+                  name: "R4",
+                  type: "router",
+                  x: 650,
+                  y: 90,
+                  notes: ["Level 1", "LAN 172.16.4.0/24"],
+                },
+              ],
+              links: [
+                {
+                  a: "R1",
+                  b: "R2",
+                  aPort: "Gi0/0/0",
+                  bPort: "Gi0/0/0",
+                  net: "10.1.12.0/30",
+                },
+                {
+                  a: "R2",
+                  b: "R3",
+                  aPort: "Gi0/0/1",
+                  bPort: "Gi0/0/1",
+                  net: "10.1.23.0/30",
+                },
+                {
+                  a: "R3",
+                  b: "R4",
+                  aPort: "Gi0/0/0",
+                  bPort: "Gi0/0/0",
+                  net: "10.1.34.0/30",
+                },
+              ],
+              zones: [
+                {
+                  x: 20,
+                  y: 10,
+                  w: 300,
+                  h: 340,
+                  label: { id: "Area 49.0001", en: "Area 49.0001" },
+                },
+                {
+                  x: 480,
+                  y: 10,
+                  w: 300,
+                  h: 340,
+                  label: { id: "Area 49.0002", en: "Area 49.0002" },
+                },
+              ],
+            },
+            configs: [
+              {
+                device: "R2",
+                code: [
+                  "hostname R2",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.2.2 255.255.255.255",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To R1",
+                  " ip address 10.1.12.2 255.255.255.252",
+                  " ip router isis",
+                  " isis network point-to-point",
+                  " isis circuit-type level-1",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To R3",
+                  " ip address 10.1.23.1 255.255.255.252",
+                  " ip router isis",
+                  " isis network point-to-point",
+                  " isis circuit-type level-2-only",
+                  " no shutdown",
+                  "!",
+                  "access-list 100 permit ip 172.16.4.0 0.0.0.255 any",
+                  "!",
+                  "router isis",
+                  " net 49.0001.0102.5500.2002.00",
+                  " is-type level-1-2",
+                  " metric-style wide",
+                  " log-adjacency-changes",
+                  " passive-interface Loopback0",
+                  " redistribute isis ip level-2 into level-1 distribute-list 100",
+                ].join('\n'),
+              },
+              {
+                device: "R1",
+                code: [
+                  "hostname R1",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.2.1 255.255.255.255",
+                  "!",
+                  "interface Loopback10",
+                  " description LAN",
+                  " ip address 172.16.1.1 255.255.255.0",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To R2",
+                  " ip address 10.1.12.1 255.255.255.252",
+                  " ip router isis",
+                  " isis network point-to-point",
+                  " no shutdown",
+                  "!",
+                  "router isis",
+                  " net 49.0001.0102.5500.2001.00",
+                  " is-type level-1",
+                  " metric-style wide",
+                  " log-adjacency-changes",
+                  " passive-interface Loopback0",
+                  " passive-interface Loopback10",
+                ].join('\n'),
+              },
+              {
+                device: "R3",
+                code: [
+                  "hostname R3",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.2.3 255.255.255.255",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To R4",
+                  " ip address 10.1.34.1 255.255.255.252",
+                  " ip router isis",
+                  " isis network point-to-point",
+                  " isis circuit-type level-1",
+                  " no shutdown",
+                  "!",
+                  "interface GigabitEthernet0/0/1",
+                  " description To R2",
+                  " ip address 10.1.23.2 255.255.255.252",
+                  " ip router isis",
+                  " isis network point-to-point",
+                  " isis circuit-type level-2-only",
+                  " no shutdown",
+                  "!",
+                  "router isis",
+                  " net 49.0002.0102.5500.2003.00",
+                  " is-type level-1-2",
+                  " metric-style wide",
+                  " log-adjacency-changes",
+                  " passive-interface Loopback0",
+                ].join('\n'),
+              },
+              {
+                device: "R4",
+                code: [
+                  "hostname R4",
+                  "!",
+                  "interface Loopback0",
+                  " ip address 10.255.2.4 255.255.255.255",
+                  "!",
+                  "interface Loopback10",
+                  " description LAN",
+                  " ip address 172.16.4.1 255.255.255.0",
+                  "!",
+                  "interface GigabitEthernet0/0/0",
+                  " description To R3",
+                  " ip address 10.1.34.2 255.255.255.252",
+                  " ip router isis",
+                  " isis network point-to-point",
+                  " no shutdown",
+                  "!",
+                  "router isis",
+                  " net 49.0002.0102.5500.2004.00",
+                  " is-type level-1",
+                  " metric-style wide",
+                  " log-adjacency-changes",
+                  " passive-interface Loopback0",
+                  " passive-interface Loopback10",
+                ].join('\n'),
+              },
+            ],
+            tests: [
+              {
+                id: "`show isis neighbors` di R2 menampilkan R1 sebagai L1 dan R3 sebagai L2, keduanya UP.",
+                en: "`show isis neighbors` on R2 shows R1 as L1 and R3 as L2, both UP.",
+              },
+              {
+                id: "`show ip route isis` di R1 menampilkan default route `i*L1` dan 172.16.4.0/24 dengan kode `i ia`.",
+                en: "`show ip route isis` on R1 shows the default route `i*L1` and 172.16.4.0/24 with code `i ia`.",
+              },
+              {
+                id: "`show ip route isis` di R4 hanya menampilkan default route untuk area lain, karena R3 tidak melakukan route leaking.",
+                en: "`show ip route isis` on R4 shows only a default route for the other area, because R3 leaks nothing.",
+              },
+              {
+                id: "Dari R1, `ping 172.16.4.1 source Loopback10` berhasil.",
+                en: "From R1, `ping 172.16.4.1 source Loopback10` works.",
+              },
+              {
+                id: "Ganti area di `net` milik R1 menjadi 49.0009. Adjacency L1 dengan R2 putus. Kembalikan setelahnya.",
+                en: "Change the area in R1's `net` to 49.0009. The L1 adjacency with R2 drops. Restore it afterwards.",
+              },
+            ],
+          },
+          quiz: [
+            {
+              q: { id: "Di mana paket IS-IS dibawa?", en: "What carries IS-IS packets?" },
+              options: [
+                { id: "UDP port 520", en: "UDP port 520" },
+                { id: "TCP port 179", en: "TCP port 179" },
+                { id: "IP protocol 89", en: "IP protocol 89" },
+                { id: "Langsung di dalam frame Layer 2", en: "Layer 2 frames directly" },
+              ],
+              answer: 3,
+              why: {
+                id: "Karena tidak memakai IP, IS-IS tidak bisa diserang dari jaringan jauh lewat paket IP dan bisa membawa IPv4 maupun IPv6.",
+                en: "Because it does not use IP, IS-IS cannot be attacked with IP packets from remote networks, and it can carry both IPv4 and IPv6.",
+              },
+            },
+            {
+              q: {
+                id: "Pada NET `49.0002.0102.5500.2004.00`, bagian mana yang merupakan system ID?",
+                en: "In the NET `49.0002.0102.5500.2004.00`, which part is the system ID?",
+              },
+              options: [
+                { id: "`2004.00`", en: "`2004.00`" },
+                { id: "`49.0002`", en: "`49.0002`" },
+                { id: "`0102.5500.2004`", en: "`0102.5500.2004`" },
+                { id: "`0002.0102.5500`", en: "`0002.0102.5500`" },
+              ],
+              answer: 2,
+              why: {
+                id: "System ID selalu 6 byte tepat sebelum NSEL 00. Semua yang ada di kirinya adalah area ID.",
+                en: "The system ID is always the 6 bytes just before NSEL 00. Everything to its left is the area ID.",
+              },
+            },
+            {
+              q: {
+                id: "Berapa administrative distance default IS-IS di Cisco?",
+                en: "What is the default administrative distance of IS-IS on Cisco?",
+              },
+              options: [
+                { id: "170", en: "170" },
+                { id: "120", en: "120" },
+                { id: "115", en: "115" },
+                { id: "110", en: "110" },
+              ],
+              answer: 2,
+              why: {
+                id: "Jika prefix yang sama dipelajari dari OSPF (110) dan IS-IS (115), rute OSPF yang masuk ke tabel.",
+                en: "If the same prefix comes from OSPF (110) and IS-IS (115), the OSPF route enters the table.",
+              },
+            },
+            {
+              q: {
+                id: "Dua router L1 terhubung langsung. R1 memakai area 49.0001 dan R2 memakai 49.0002. Apa hasilnya?",
+                en: "Two L1 routers are directly connected. R1 uses area 49.0001 and R2 uses 49.0002. What happens?",
+              },
+              options: [
+                { id: "Tidak ada adjacency yang terbentuk", en: "No adjacency forms" },
+                { id: "Terbentuk adjacency Level 2", en: "A Level 2 adjacency forms" },
+                { id: "R2 otomatis pindah ke area 49.0001", en: "R2 moves to area 49.0001 automatically" },
+                { id: "Terbentuk adjacency Level 1", en: "A Level 1 adjacency forms" },
+              ],
+              answer: 0,
+              why: {
+                id: "Level 1 mewajibkan area yang sama. Jika keduanya L1/L2, akan terbentuk adjacency Level 2.",
+                en: "Level 1 requires the same area. If both were L1/L2, a Level 2 adjacency would form.",
+              },
+            },
+            {
+              q: {
+                id: "Dua router L1/L2 berada di area berbeda. Adjacency apa yang terbentuk?",
+                en: "Two L1/L2 routers are in different areas. Which adjacency forms?",
+              },
+              options: [
+                { id: "Level 1 saja", en: "Level 1 only" },
+                { id: "Level 2 saja", en: "Level 2 only" },
+                { id: "Level 1 dan Level 2", en: "Level 1 and Level 2" },
+                { id: "Tidak ada", en: "None" },
+              ],
+              answer: 1,
+              why: {
+                id: "Level 1 gagal karena area berbeda, sedangkan Level 2 tidak memeriksa area.",
+                en: "Level 1 fails because the areas differ, while Level 2 does not check the area.",
+              },
+            },
+            {
+              q: {
+                id: "Bagaimana router L1 mencapai tujuan di area lain secara default?",
+                en: "How does an L1 router reach destinations in other areas by default?",
+              },
+              options: [
+                {
+                  id: "Lewat default route ke router L1/L2 terdekat",
+                  en: "Through a default route to the nearest L1/L2 router",
+                },
+                { id: "Lewat LSA tipe 3 yang dibuat oleh ABR", en: "Through type 3 LSAs created by an ABR" },
+                {
+                  id: "Lewat semua prefix L2 yang disalin otomatis ke L1",
+                  en: "Through all L2 prefixes copied into L1 automatically",
+                },
+                { id: "Lewat static route yang wajib ditulis manual", en: "Through static routes that must be typed in" },
+              ],
+              answer: 0,
+              why: {
+                id: "Router L1/L2 memasang attached bit, dan router L1 membuat default route darinya. Area L1 mirip totally stubby area di OSPF.",
+                en: "The L1/L2 router sets the attached bit, and L1 routers build a default route from it. An L1 area resembles an OSPF totally stubby area.",
+              },
+            },
+            {
+              q: {
+                id: "Apa arti kode `i ia` pada `show ip route`?",
+                en: "What does the code `i ia` in `show ip route` mean?",
+              },
+              options: [
+                { id: "Rute L2 yang di-leak ke L1", en: "An L2 route leaked into L1" },
+                { id: "Rute eksternal dari BGP", en: "An external route from BGP" },
+                { id: "Rute L1 di area yang sama", en: "An L1 route in the same area" },
+                { id: "Rute yang sedang tidak aktif", en: "An inactive route" },
+              ],
+              answer: 0,
+              why: {
+                id: "ia berarti inter-area. Rute L1 biasa tampil sebagai i L1 dan rute backbone sebagai i L2.",
+                en: "ia means inter-area. Normal L1 routes show as i L1 and backbone routes as i L2.",
+              },
+            },
+            {
+              q: {
+                id: "Link 1 Gbps dan 100 Gbps sama-sama memakai metric default. Berapa metric keduanya di IS-IS?",
+                en: "A 1 Gbps link and a 100 Gbps link both use the default metric. What are their IS-IS metrics?",
+              },
+              options: [
+                { id: "1 dan 1", en: "1 and 1" },
+                { id: "100 dan 1", en: "100 and 1" },
+                { id: "Keduanya 10", en: "Both are 10" },
+                { id: "1000 dan 10", en: "1000 and 10" },
+              ],
+              answer: 2,
+              why: {
+                id: "IS-IS tidak menghitung metric dari bandwidth. Tanpa pengaturan manual, jalur dipilih berdasarkan jumlah hop.",
+                en: "IS-IS does not derive metrics from bandwidth. Without manual settings, paths are chosen by hop count.",
+              },
+            },
+            {
+              q: { id: "Mengapa `metric-style wide` dianjurkan?", en: "Why is `metric-style wide` recommended?" },
+              options: [
+                { id: "LSP dikirim dengan TCP agar lebih andal", en: "LSPs are sent over TCP for reliability" },
+                { id: "Metric per link bisa lebih besar dari 63", en: "Link metrics can exceed 63" },
+                { id: "Adjacency L1 bisa melewati batas area", en: "L1 adjacencies can cross area borders" },
+                { id: "Hello dikirim lebih jarang untuk menghemat CPU", en: "Hellos are sent less often to save CPU" },
+              ],
+              answer: 1,
+              why: {
+                id: "Wide metric juga dibutuhkan segment routing dan traffic engineering. Router narrow dan wide tidak saling memahami prefix, jadi samakan di semua router.",
+                en: "Segment routing and traffic engineering also need wide metrics. Narrow-only and wide-only routers do not understand each other's prefixes, so keep the style the same everywhere.",
+              },
+            },
+            {
+              q: {
+                id: "Perintah apa yang mengaktifkan IS-IS IPv4 di sebuah interface?",
+                en: "Which command enables IPv4 IS-IS on an interface?",
+              },
+              options: [
+                { id: "`ip router isis`", en: "`ip router isis`" },
+                { id: "`isis enable ipv4 unicast`", en: "`isis enable ipv4 unicast`" },
+                { id: "`network 10.0.0.0 0.0.0.255 area 0`", en: "`network 10.0.0.0 0.0.0.255 area 0`" },
+                { id: "`ip isis neighbor 10.0.12.2`", en: "`ip isis neighbor 10.0.12.2`" },
+              ],
+              answer: 0,
+              why: {
+                id: "IS-IS tidak memakai perintah network. Prefix interface ikut diiklankan begitu IS-IS aktif di interface itu.",
+                en: "IS-IS does not use a network command. The interface prefix is advertised as soon as IS-IS is enabled there.",
+              },
+            },
+            {
+              q: {
+                id: "Router dengan priority lebih tinggi bergabung ke LAN yang sudah punya DIS. Apa yang terjadi?",
+                en: "A router with a higher priority joins a LAN that already has a DIS. What happens?",
+              },
+              options: [
+                { id: "Router baru menjadi backup DIS", en: "The new router becomes the backup DIS" },
+                { id: "Router baru langsung menjadi DIS", en: "The new router becomes the DIS at once" },
+                { id: "DIS lama bertahan sampai mati", en: "The old DIS stays until it fails" },
+                { id: "Semua adjacency di LAN dibangun ulang", en: "All adjacencies on the LAN are rebuilt" },
+              ],
+              answer: 1,
+              why: {
+                id: "Pemilihan DIS bersifat preemptive, berbeda dengan DR di OSPF. IS-IS tidak punya backup DIS.",
+                en: "DIS election is preemptive, unlike the OSPF DR. IS-IS has no backup DIS.",
+              },
+            },
+            {
+              q: {
+                id: "Ping antar dua router berhasil, tetapi adjacency IS-IS tidak naik. Satu sisi memakai MTU 1500 dan sisi lain 9000. Mengapa?",
+                en: "Pings between two routers work, but the IS-IS adjacency does not come up. One side has MTU 1500 and the other 9000. Why?",
+              },
+              options: [
+                { id: "Ping mengubah MTU secara otomatis", en: "Ping changes the MTU automatically" },
+                { id: "MTU menentukan area ID", en: "The MTU sets the area ID" },
+                { id: "IS-IS hanya berjalan di MTU 1500", en: "IS-IS runs only at MTU 1500" },
+                { id: "Hello diisi sampai ukuran MTU penuh", en: "Hellos are padded to the full MTU" },
+              ],
+              answer: 3,
+              why: {
+                id: "Hello padding membuat perbedaan MTU terdeteksi lebih awal, karena hello yang besar dibuang oleh sisi dengan MTU kecil.",
+                en: "Hello padding exposes MTU mismatches early, because the large hellos are dropped by the side with the small MTU.",
+              },
+            },
+            {
+              q: {
+                id: "R1 memakai hello interval 10 detik dan R2 memakai 3 detik. Apa akibatnya pada adjacency IS-IS?",
+                en: "R1 uses a 10-second hello interval and R2 uses 3 seconds. What happens to the IS-IS adjacency?",
+              },
+              options: [
+                { id: "Adjacency gagal karena timer berbeda", en: "The adjacency fails because timers differ" },
+                { id: "R2 mengikuti nilai R1", en: "R2 adopts R1's value" },
+                { id: "Adjacency tetap terbentuk", en: "The adjacency still forms" },
+                { id: "Adjacency hanya terbentuk di Level 2", en: "The adjacency forms only at Level 2" },
+              ],
+              answer: 2,
+              why: {
+                id: "Setiap router mengirim hold time-nya sendiri di dalam hello, dan tetangga memakai nilai itu. Ini berbeda dengan OSPF.",
+                en: "Each router sends its own hold time in its hellos, and the neighbor uses that value. This differs from OSPF.",
+              },
+            },
+            {
+              q: {
+                id: "Sebuah router butuh waktu mengisi tabel BGP setelah reload. Fitur IS-IS mana yang mencegah trafik transit lewat router itu sementara waktu?",
+                en: "A router needs time to fill its BGP table after a reload. Which IS-IS feature keeps transit traffic away from it meanwhile?",
+              },
+              options: [
+                { id: "Hello padding", en: "Hello padding" },
+                { id: "Circuit type", en: "Circuit type" },
+                { id: "Attached bit", en: "Attached bit" },
+                { id: "Overload bit", en: "Overload bit" },
+              ],
+              answer: 3,
+              why: {
+                id: "`set-overload-bit on-startup` membuat router lain tetap bisa mencapai prefix milik router itu, tetapi tidak memakainya sebagai transit.",
+                en: "With `set-overload-bit on-startup`, other routers can still reach that router's own prefixes but do not use it for transit.",
+              },
+            },
+            {
+              q: { id: "Apa syarat backbone Level 2 di IS-IS?", en: "What is required of the IS-IS Level 2 backbone?" },
+              options: [
+                { id: "Semua router L2 harus berada di area 49.0000", en: "All L2 routers must be in area 49.0000" },
+                { id: "Semua router L2 harus terhubung ke DIS yang sama", en: "All L2 routers must share one DIS" },
+                { id: "Semua router L2 harus menjalankan OSPF area 0", en: "All L2 routers must run OSPF area 0" },
+                { id: "Semua router L2 tersambung tanpa terputus", en: "All L2 routers must be contiguous" },
+              ],
+              answer: 3,
+              why: {
+                id: "Backbone IS-IS adalah rangkaian adjacency L2, dan boleh melintasi beberapa area. Jika terputus, area di kedua sisi tidak saling menjangkau.",
+                en: "The IS-IS backbone is a chain of L2 adjacencies and may span several areas. If it breaks, areas on each side lose contact.",
+              },
+            },
+            {
+              q: {
+                id: "Di antara dua router core hanya dibutuhkan adjacency Level 2. Perintah interface mana yang tepat?",
+                en: "Only a Level 2 adjacency is needed between two core routers. Which interface command is right?",
+              },
+              options: [
+                { id: "`isis priority 0 level-2`", en: "`isis priority 0 level-2`" },
+                { id: "`isis circuit-type level-2-only`", en: "`isis circuit-type level-2-only`" },
+                { id: "`isis metric 2 level-2`", en: "`isis metric 2 level-2`" },
+                { id: "`is-type level-2-only`", en: "`is-type level-2-only`" },
+              ],
+              answer: 1,
+              why: {
+                id: "circuit-type berlaku per interface. is-type ditulis di bawah router isis dan berlaku untuk seluruh router.",
+                en: "circuit-type applies per interface. is-type is written under router isis and applies to the whole router.",
+              },
+            },
+            {
+              q: {
+                id: "Prefix yang sama dipelajari sebagai rute L1 dengan metric 50 dan rute L2 dengan metric 20. Mana yang dipakai?",
+                en: "The same prefix is learned as an L1 route with metric 50 and an L2 route with metric 20. Which is used?",
+              },
+              options: [
+                { id: "Rute L1", en: "Rute L1" },
+                { id: "Keduanya, dengan load balancing", en: "Both, with load balancing" },
+                { id: "Tidak ada, karena bentrok", en: "Neither, because they conflict" },
+                { id: "Rute L2", en: "Rute L2" },
+              ],
+              answer: 0,
+              why: {
+                id: "Router lebih menyukai rute L1 daripada L2 tanpa melihat metric. Metric hanya dibandingkan di dalam level yang sama.",
+                en: "Routers prefer L1 routes over L2 routes regardless of metric. Metrics are compared only within the same level.",
+              },
+            },
+            {
+              q: {
+                id: "Apa fungsi `passive-interface Loopback0` di bawah `router isis`?",
+                en: "What does `passive-interface Loopback0` do under `router isis`?",
+              },
+              options: [
+                { id: "Menunda pengiriman LSP sampai loopback dipakai", en: "Delays LSPs until the loopback is used" },
+                {
+                  id: "Mengiklankan prefix loopback tanpa mengirim hello",
+                  en: "Advertises the loopback prefix without sending hellos",
+                },
+                { id: "Menjadikan loopback sebagai sumber system ID", en: "Makes the loopback the source of the system ID" },
+                {
+                  id: "Menghapus prefix loopback dari database IS-IS",
+                  en: "Removes the loopback prefix from the IS-IS database",
+                },
+              ],
+              answer: 1,
+              why: {
+                id: "Prefix loopback dibutuhkan sebagai tujuan sesi iBGP atau RLOC, tetapi tidak ada tetangga di balik loopback.",
+                en: "The loopback prefix is needed as an iBGP peer address or RLOC, but there is no neighbor behind a loopback.",
+              },
+            },
+            {
+              q: {
+                id: "Dua router tidak sengaja memakai system ID yang sama di area yang sama. Apa gejalanya?",
+                en: "Two routers accidentally use the same system ID in one area. What is the symptom?",
+              },
+              options: [
+                { id: "Metric semua link menjadi 63", en: "Every link metric becomes 63" },
+                { id: "Area otomatis dibagi menjadi dua", en: "The area splits in two automatically" },
+                { id: "Router kedua menjadi backup DIS", en: "The second router becomes the backup DIS" },
+                { id: "LSP keduanya terus saling menimpa", en: "Their LSPs keep overwriting each other" },
+              ],
+              answer: 3,
+              why: {
+                id: "System ID mengidentifikasi pemilik LSP. Router lain melihat isi yang berganti-ganti, sehingga SPF berjalan terus dan rute tidak stabil.",
+                en: "The system ID identifies the LSP owner. Other routers see its contents keep changing, so SPF runs constantly and routes are unstable.",
+              },
+            },
+            {
+              q: {
+                id: "Mengapa link antar dua router Ethernet sebaiknya memakai `isis network point-to-point` di kedua sisi?",
+                en: "Why should an Ethernet link between two routers use `isis network point-to-point` on both sides?",
+              },
+              options: [
+                { id: "Metric link menjadi nol", en: "The link metric becomes zero" },
+                { id: "IPv6 aktif tanpa konfigurasi", en: "IPv6 works without configuration" },
+                { id: "Tidak perlu memilih DIS", en: "No DIS election is needed" },
+                { id: "Area kedua router boleh berbeda di L1", en: "The routers may use different L1 areas" },
+              ],
+              answer: 2,
+              why: {
+                id: "Database juga lebih sederhana karena tidak ada pseudonode. Kedua sisi harus sama, karena format hello-nya berbeda.",
+                en: "The database is also simpler because there is no pseudonode. Both sides must match, because the hello formats differ.",
+              },
+            },
+          ],
+        },
       ],
     },
     {
@@ -11072,8 +12885,8 @@ window.STUDY_DATA = {
                 {
                   type: "p",
                   text: {
-                    id: "Underlay hanya bertugas membawa paket antar **RLOC** (Loopback0 setiap node). Rancang sebagai jaringan **routed access** point-to-point dengan IS-IS atau OSPF, MTU 9100, dan loopback /32 yang tidak diringkas di dalam site. **LAN Automation** bisa membangunnya otomatis memakai IS-IS dan PnP dari seed device.",
-                    en: "The underlay only carries packets between **RLOCs** (each node's Loopback0). Design it as a point-to-point **routed access** network with IS-IS or OSPF, an MTU of 9100, and /32 loopbacks that are not summarized inside the site. **LAN Automation** can build it automatically with IS-IS and PnP from a seed device.",
+                    id: "Underlay hanya bertugas membawa paket antar **RLOC** (Loopback0 setiap node). Rancang sebagai jaringan **routed access** point-to-point dengan IS-IS atau OSPF, MTU 9100, dan loopback /32 yang tidak diringkas di dalam site. **LAN Automation** bisa membangunnya otomatis memakai IS-IS dan PnP dari seed device. Dasar IS-IS dibahas di CCNP Chapter 8.",
+                    en: "The underlay only carries packets between **RLOCs** (each node's Loopback0). Design it as a point-to-point **routed access** network with IS-IS or OSPF, an MTU of 9100, and /32 loopbacks that are not summarized inside the site. **LAN Automation** can build it automatically with IS-IS and PnP from a seed device. CCNP Chapter 8 covers IS-IS basics.",
                   },
                 },
                 {
@@ -15024,8 +16837,9 @@ window.STUDY_DATA = {
           en: "Predict the chosen route using longest prefix match",
         },
         { id: "Lab: floating static route sebagai cadangan", en: "Lab: a floating static route as backup" },
+        { id: "Baca Ch 5 dan selesaikan quiz-nya", en: "Read Ch 5 and finish its quiz" },
       ],
-      chapters: ["ccna-3"],
+      chapters: ["ccna-3", "ccna-5"],
     },
     {
       day: 7,
@@ -15134,15 +16948,16 @@ window.STUDY_DATA = {
     {
       day: 15,
       track: "ccnp",
-      title: { id: "EIGRP dan OSPF multi-area", en: "EIGRP and multi-area OSPF" },
+      title: { id: "EIGRP, OSPF multi-area, dan IS-IS", en: "EIGRP, multi-area OSPF, and IS-IS" },
       tasks: [
         {
           id: "Lab: OSPFv2 dan OSPFv3 dengan 3 area dan summarization",
           en: "Lab: OSPFv2 and OSPFv3 with 3 areas and summarization",
         },
         { id: "Bandingkan LSA tipe 1 sampai 7", en: "Compare LSA types 1 through 7" },
+        { id: "Lab dan quiz Ch 8: IS-IS dua area", en: "Ch 8 lab and quiz: two-area IS-IS" },
       ],
-      chapters: ["ccnp-3"],
+      chapters: ["ccnp-3", "ccnp-8"],
     },
     {
       day: 16,

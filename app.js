@@ -332,6 +332,153 @@
       </figure>`,
   };
 
+  /* ---------- Lab: gambar topologi dan konfigurasi ---------- */
+
+  const ICONS = {
+    router: '<circle cx="11" cy="11" r="9"/><path d="M11 9V4M9 6l2-2 2 2M11 13v5M9 16l2 2 2-2M5 11h4M7 9l2 2-2 2M17 11h-4M15 9l-2 2 2 2"/>',
+    switch: '<rect x="1.5" y="4" width="19" height="14" rx="1.5"/><path d="M5 9h11M14 7l2 2-2 2M17 14H6M8 12l-2 2 2 2"/>',
+    pc: '<rect x="2" y="3" width="18" height="12" rx="1.5"/><path d="M8 19h6M11 15v4"/>',
+    server: '<rect x="4" y="2" width="14" height="18" rx="1.5"/><path d="M4 8h14M4 14h14M7 5h2M7 11h2M7 17h2"/>',
+    cloud: '<path d="M6 17a4 4 0 0 1-.5-8A6 6 0 0 1 17 8a4.5 4.5 0 0 1-.5 9z"/>',
+    controller: '<circle cx="11" cy="11" r="3"/><path d="M11 2v6M11 14v6M2 11h6M14 11h6"/>',
+  };
+  const BOX_LINE = 17;
+
+  function nodeBox(n) {
+    const notes = n.notes ?? [];
+    const w = Math.max(n.name.length * 10.5 + 50, ...notes.map((x) => x.length * 7.3 + 24));
+    return { w, h: 34 + notes.length * BOX_LINE + (notes.length ? 6 : 0) };
+  }
+
+  // Titik tempat garis keluar dari kotak perangkat.
+  function edgePoint(from, box, to) {
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    const k = Math.min(box.w / 2 / Math.abs(dx || 1e-6), box.h / 2 / Math.abs(dy || 1e-6));
+    return { x: from.x + dx * k, y: from.y + dy * k };
+  }
+
+  function linkLine(link, nodes) {
+    const a = nodes.get(link.a);
+    const b = nodes.get(link.b);
+    const shift = link.shift ?? 0; // geser garis untuk link paralel
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    const move = (p) => ({ x: p.x - ((b.y - a.y) / len) * shift, y: p.y + ((b.x - a.x) / len) * shift });
+    return { p1: move(edgePoint(a, nodeBox(a), b)), p2: move(edgePoint(b, nodeBox(b), a)) };
+  }
+
+  const overlaps = (a, b, gap = 0) =>
+    Math.abs(a.x - b.x) < (a.w + b.w) / 2 + gap && Math.abs(a.y - b.y) < (a.h + b.h) / 2 + gap;
+
+  function lineHitsBox({ p1, p2 }, box) {
+    const steps = Math.ceil(Math.hypot(p2.x - p1.x, p2.y - p1.y) / 4);
+    for (let k = 0; k <= steps; k += 1) {
+      const point = { x: p1.x + ((p2.x - p1.x) * k) / steps, y: p1.y + ((p2.y - p1.y) * k) / steps, w: 0, h: 0 };
+      if (overlaps(point, box)) return true;
+    }
+    return false;
+  }
+
+  // Menaruh nama port dan subnet di samping kabelnya, pada posisi yang tidak
+  // menutupi perangkat, kabel lain, atau label yang sudah ditempatkan.
+  function placeLabels(topology, lines) {
+    const devices = topology.nodes.map((n) => ({ x: n.x, y: n.y, ...nodeBox(n) }));
+    const placed = (topology.zones ?? []).map((z) => {
+      const w = t(z.label).length * 7.8;
+      return { x: z.x + 12 + w / 2, y: z.y + 15, w, h: 16 };
+    });
+    const wanted = topology.links.flatMap((l, k) => [
+      { value: l.aPort, line: lines[k], at: 0, cls: 'port' },
+      { value: l.bPort, line: lines[k], at: 1, cls: 'port' },
+    ]).concat(topology.links.map((l, k) => ({ value: l.net, line: lines[k], at: 0.5, cls: 'net' })))
+      .filter((x) => x.value);
+
+    return wanted.map(({ value, line, at, cls }) => {
+      const { p1, p2 } = line;
+      const span = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+      const u = { x: (p2.x - p1.x) / span, y: (p2.y - p1.y) / span };
+      const w = value.length * 7.2;
+      const h = 15;
+      const clear = (w / 2) * Math.abs(u.y) + (h / 2) * Math.abs(u.x) + 3;
+      const up = u.x >= 0 ? 1 : -1; // sisi atas kabel
+      let best = null;
+      for (let d = 0; d <= span * 0.5; d += 4) {
+        for (const side of [up, -up]) {
+          for (const dir of at === 0.5 ? [1, -1] : [at ? -1 : 1]) {
+            const along = at * span + d * dir;
+            const box = {
+              x: p1.x + u.x * along + u.y * clear * side,
+              y: p1.y + u.y * along - u.x * clear * side,
+              w, h,
+            };
+            const cost = d
+              + (side === (cls === 'net' ? -up : up) ? 0 : 6)
+              + devices.filter((o) => overlaps(box, o, 3)).length * 1000
+              + placed.filter((o) => overlaps(box, o, 2)).length * 1000
+              + lines.filter((o) => lineHitsBox(o, box)).length * 300
+              + lines.filter((o) => o !== line && lineHitsBox(o, { ...box, w: w + 32, h: h + 16 })).length * 40
+              + (Math.abs(box.x - 400) + w / 2 > 396 || box.y < 10 || box.y > topology.height - 10 ? 1000 : 0);
+            if (!best || cost < best.cost) best = { cost, box };
+          }
+        }
+      }
+      placed.push(best.box);
+      return `<text class="topo-${cls}" x="${best.box.x.toFixed(1)}" y="${(best.box.y + 4.5).toFixed(1)}" text-anchor="middle">${esc(value)}</text>`;
+    });
+  }
+
+  function topologyHtml(c, active) {
+    const { topology, configs } = c.lab;
+    const nodes = new Map(topology.nodes.map((n) => [n.name, n]));
+    const lines = topology.links.map((l) => linkLine(l, nodes));
+    const configured = new Set(configs.map((x) => x.device));
+    const summary = topology.links
+      .map((l) => `${l.a} ${l.aPort ?? ''} - ${l.b} ${l.bPort ?? ''} ${l.net ?? ''}`.replace(/\s+/g, ' ').trim()).join('; ');
+    return `
+      <div class="topo" tabindex="0" role="region" aria-label="${ui('topology')}">
+        <svg viewBox="0 0 800 ${topology.height}" role="img" aria-label="${esc(`${ui('topology')}: ${summary}`)}">
+          ${(topology.zones ?? []).map((z) => `<rect class="topo-zone" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="8"/><text class="topo-zone-label" x="${z.x + 12}" y="${z.y + 20}">${esc(t(z.label))}</text>`).join('')}
+          ${lines.map(({ p1, p2 }, k) => `<line class="topo-link ${topology.links[k].kind ?? ''}" x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}"/>`).join('')}
+          ${placeLabels(topology, lines).join('')}
+          ${topology.nodes.map((n) => {
+            const { w, h } = nodeBox(n);
+            const x = n.x - w / 2;
+            const y = n.y - h / 2;
+            const can = configured.has(n.name);
+            return `
+              <g class="topo-node ${can ? 'can' : ''} ${n.name === active ? 'active' : ''}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" ${can ? `data-action="lab-device" data-device="${esc(n.name)}"` : ''}>
+                <rect width="${w.toFixed(1)}" height="${h}" rx="5"/>
+                <svg class="topo-icon" x="9" y="6" width="22" height="22" viewBox="0 0 22 22">${ICONS[n.type]}</svg>
+                <text class="topo-name" x="38" y="23">${esc(n.name)}</text>
+                ${(n.notes ?? []).map((line, k) => `<text class="topo-note" x="12" y="${23 + (k + 1) * BOX_LINE}">${esc(line)}</text>`).join('')}
+              </g>`;
+          }).join('')}
+        </svg>
+      </div>`;
+  }
+
+  const labDevice = new Map(); // perangkat yang konfigurasinya sedang dibuka, per chapter
+
+  function labHtml(c) {
+    const { lab } = c;
+    const active = lab.configs.find((x) => x.device === labDevice.get(c.id)) ?? lab.configs[0];
+    return `
+      <div class="prose"><p><strong>${esc(t(lab.title))}.</strong> ${rich(t(lab.goal))}</p></div>
+      <figure>
+        ${topologyHtml(c, active.device)}
+        <figcaption class="mt-2">${ui('topologyHint')}</figcaption>
+      </figure>
+      <h3>${ui('sampleConfig')}</h3>
+      <div class="grid gap-3">
+        <div><div class="seg" role="group" aria-label="${ui('device')}">
+          ${lab.configs.map((x) => `<button type="button" data-action="lab-device" data-device="${esc(x.device)}" aria-pressed="${x === active}">${esc(x.device)}</button>`).join('')}
+        </div></div>
+        ${blocks.code({ title: active.title ?? { id: active.device, en: active.device }, lang: active.lang ?? 'cli', code: active.code })}
+      </div>
+      <h3>${ui('labTest')}</h3>
+      <div class="prose"><ul style="margin-top:0">${lab.tests.map((x) => `<li>${rich(t(x))}</li>`).join('')}</ul></div>`;
+  }
+
   function viewChapter(c) {
     const i = chapters.indexOf(c);
     const prev = chapters[i - 1];
@@ -339,7 +486,7 @@
     const read = Boolean(state.read[c.id]);
     const toc = [
       ...c.sections.map((s, n) => [`s-${n}`, t(s.title)]),
-      ['s-verify', ui('verify')], ['s-key', ui('takeaways')],
+      ['s-lab', ui('lab')], ['s-verify', ui('verify')], ['s-key', ui('takeaways')],
     ];
     return `
       <div class="chapter-grid has-toc" data-track="${c.track.id}">
@@ -354,6 +501,10 @@
               <h2>${esc(t(s.title))}</h2>
               ${s.blocks.map((b) => blocks[b.type](b)).join('')}
             </section>`).join('')}
+          <section class="grid gap-5 min-w-0" id="s-lab" data-anchor="s-lab" data-id="${c.id}">
+            <h2>${ui('lab')}</h2>
+            <div id="labBody" class="grid gap-5">${labHtml(c)}</div>
+          </section>
           <section class="grid gap-4 min-w-0" id="s-verify" data-anchor="s-verify">
             <h2>${ui('verify')}</h2>
             <div class="table-wrap" tabindex="0" role="region" aria-label="${ui('verify')}"><table class="data-table">
@@ -748,6 +899,15 @@
       el.setAttribute('aria-pressed', String(read));
       el.textContent = ui(read ? 'markedRead' : 'markRead');
       renderNav();
+    },
+
+    'lab-device'(el) {
+      const c = chapterById.get(el.closest('#s-lab').dataset.id);
+      const scroll = $('.topo').scrollLeft;
+      labDevice.set(c.id, el.dataset.device);
+      refreshKeepingPlace(() => { $('#labBody').innerHTML = labHtml(c); });
+      $('.topo').scrollLeft = scroll;
+      $('#labBody .seg [aria-pressed="true"]').focus({ preventScroll: true });
     },
 
     jump(el, event) {

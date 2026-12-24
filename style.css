@@ -213,6 +213,24 @@
   .tk-s { color: #a5d99a; }
   .tk-x { color: #f49a8c; }
 
+  /* ---------- Topologi lab ---------- */
+  .topo { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+  .topo > svg { display: block; width: 100%; min-width: 42rem; height: auto; font-family: var(--sans); }
+  .topo-zone { fill: var(--sunken); opacity: .55; }
+  .topo-zone-label { fill: var(--soft); font-size: 14px; font-weight: 600; }
+  .topo-link { stroke: var(--soft); stroke-width: 2; }
+  .topo-link.tunnel { stroke: var(--cable); stroke-width: 2.5; stroke-dasharray: 8 5; }
+  .topo-port, .topo-net { font-size: 13px; paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+  .topo-port { fill: var(--ink); }
+  .topo-net { fill: var(--cable); font-weight: 600; }
+  .topo-node > rect { fill: var(--panel); stroke: var(--soft); stroke-width: 1.5; }
+  .topo-node.can { cursor: pointer; }
+  .topo-node.can:hover > rect { fill: var(--sunken); }
+  .topo-node.active > rect { stroke: var(--cable); stroke-width: 3; }
+  .topo-icon { fill: none; stroke: var(--cable); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .topo-name { fill: var(--ink); font-size: 15px; font-weight: 700; }
+  .topo-note { fill: var(--soft); font-size: 13px; }
+
   .takeaways { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1.4rem 1.5rem 1.5rem; }
   .takeaways ol { counter-reset: k; display: grid; gap: .7rem; margin-top: 1rem; }
   .takeaways li { counter-increment: k; display: grid; grid-template-columns: 1.6rem 1fr; }

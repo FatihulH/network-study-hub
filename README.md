@@ -10,6 +10,7 @@ Aplikasi belajar CCNA, CCNP ENCOR, dan CCIE Enterprise dalam bahasa Indonesia da
 ├── app.js        navigasi, bahasa, quiz, dan penyimpanan progres
 ├── data.js       semua teks: UI, teori, soal, dan roadmap { id, en }
 ├── .nojekyll     membuat GitHub Pages menyajikan file apa adanya
+├── tools/update-quiz.js   memeriksa dan memasang kumpulan soal baru
 └── README.md
 ```
 
@@ -44,7 +45,22 @@ Semua soal ada di `data.js`, di dalam `quiz` milik setiap chapter:
 }
 ```
 
-Tambahkan soal di akhir daftar. Jika jumlah soal sebuah chapter berubah, jawaban quiz yang sedang berjalan untuk chapter itu dimulai ulang; skor terbaik tetap tersimpan.
+Setelah mengubah soal, isi `quizVersion` di awal `data.js` dengan tanggal hari itu. Quiz yang sedang berjalan akan dimulai ulang dengan soal baru; skor terbaik tetap tersimpan.
+
+### Mengganti banyak soal sekaligus
+
+Siapkan satu folder berisi `ccna-1.txt` sampai `ccie-4.txt` dengan format berikut, lalu jalankan `node tools/update-quiz.js <folder> <YYYY-MM-DD>`. Tambahkan `--add` untuk menambah soal tanpa menghapus yang lama.
+
+```
+? Pertanyaan || Question
++ Opsi benar || Correct option
+- Opsi salah || Wrong option
+- 192.168.1.1
+- Opsi salah || Wrong option
+! Penjelasan || Explanation
+```
+
+Opsi yang sama di kedua bahasa cukup ditulis sekali. Script menolak soal yang tidak lengkap atau sudah pernah dipakai (menurut riwayat Git), dan mengacak posisi jawaban.
 
 ## Progres
 

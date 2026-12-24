@@ -313,6 +313,30 @@
 }
 
 @media print {
-  .topbar, .sidebar, .toc, .cli-head button, .no-print { display: none !important; }
+  .topbar, .sidebar, .update, .toc, .cli-head button, .no-print { display: none !important; }
   .shell { display: block; }
 }
+
+/* ---------- Pemberitahuan versi baru ---------- */
+
+.update {
+  position: fixed;
+  z-index: 60;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 26rem;
+  margin-left: auto;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 6px 24px rgb(0 0 0 / .18);
+}
+.update[hidden] { display: none; }
+.update .btn { flex: none; }

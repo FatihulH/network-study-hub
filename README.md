@@ -23,6 +23,10 @@ Aplikasi belajar CCNA, CCNP ENCOR, dan CCIE Enterprise dalam bahasa Indonesia da
 
 `.nojekyll` adalah file tersembunyi. Aplikasi tetap berjalan jika file itu tidak ikut terunggah.
 
+## Pembaruan langsung terlihat
+
+GitHub Pages meminta browser menyimpan file selama 10 menit. Karena itu `index.html` menanyakan versi terbaru `style.css`, `data.js`, dan `app.js` ke server setiap kali halaman dibuka. File yang tidak berubah tidak diunduh ulang. Tab yang sudah lama terbuka menampilkan tombol **Muat ulang** jika ada versi baru.
+
 ## Mencoba di komputer sendiri
 
 Buka `index.html` langsung di browser, atau jalankan `python3 -m http.server` lalu buka `http://localhost:8000`. Koneksi internet dibutuhkan untuk memuat Tailwind CSS dan font.

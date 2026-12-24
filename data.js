@@ -16,6 +16,8 @@ window.STUDY_DATA = {
   quizVersion: "2026-12-24",
   ui: {
     skip: { id: "Lewati ke konten", en: "Skip to content" },
+    updateReady: { id: "Ada materi atau soal baru.", en: "New material or questions are available." },
+    updateReload: { id: "Muat ulang", en: "Reload" },
     openMenu: { id: "Buka menu", en: "Open menu" },
     closeMenu: { id: "Tutup menu", en: "Close menu" },
     language: { id: "Pilih bahasa", en: "Choose language" },

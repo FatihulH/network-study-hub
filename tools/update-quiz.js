@@ -84,9 +84,11 @@ function shuffle(list) {
   return a;
 }
 
-// Posisi jawaban benar dibagi rata di A, B, C, dan D.
+// Posisi jawaban benar dibagi rata di A, B, C, dan D. Titik awalnya acak, agar sisa pembagian
+// (misalnya 5 soal) tidak selalu jatuh di A.
 function finish(questions) {
-  const positions = shuffle(questions.map((_, i) => i % 4));
+  const start = Math.floor(Math.random() * 4);
+  const positions = shuffle(questions.map((_, i) => (start + i) % 4));
   return questions.map((item, i) => {
     const options = shuffle(item.wrong);
     options.splice(positions[i], 0, item.correct[0]);
